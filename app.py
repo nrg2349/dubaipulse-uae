@@ -1382,18 +1382,24 @@ with tab_main_ask:
     if active_lang == "en" and detected_lang != "en":
         effective_lang = detected_lang
 
-    # Run Agent Smart Assist (autonomous tool-chain + multi-turn chat memory + optional live Gemini key)
+    # Run Agent Smart Assist — cached per (query, lang, origin, dest) so clicking Translate/Follow-up NEVER changes the answer!
     _chat_hist = st.session_state.setdefault("dp_chat_history", [])
-    assist_res = agent_smart_assist(
-        query=active_query,
-        spots=CATALOG,
-        origin_coords=(orig_meta["lat"], orig_meta["lon"]),
-        origin_name=picked_origin,
-        force_lang=effective_lang,
-        pending_route=st.session_state.get("pending_route"),
-        gemini_api_key=active_gemini_key or None,
-        chat_history=_chat_hist,
-    )
+    _assist_cache_key = (active_query, effective_lang, picked_origin, picked_dest, bool(active_gemini_key))
+    if ask_btn or route_go_btn or st.session_state.get("dp_cached_assist_key") != _assist_cache_key:
+        assist_res = agent_smart_assist(
+            query=active_query,
+            spots=CATALOG,
+            origin_coords=(orig_meta["lat"], orig_meta["lon"]),
+            origin_name=picked_origin,
+            force_lang=effective_lang,
+            pending_route=st.session_state.get("pending_route"),
+            gemini_api_key=active_gemini_key or None,
+            chat_history=_chat_hist,
+        )
+        st.session_state["dp_cached_assist_key"] = _assist_cache_key
+        st.session_state["dp_cached_assist_val"] = assist_res
+    else:
+        assist_res = st.session_state["dp_cached_assist_val"]
 
     spot = assist_res["matched_spot"]
     guide = assist_res["guide"]
@@ -1547,7 +1553,8 @@ with tab_main_ask:
                     unsafe_allow_html=True,
                 )
             else:
-                if st.button("🌐 Translate to English", key=f"tr_en_btn_{_ans_hash}", type="secondary"):
+                if st.button("🌐 Translate to English", key="dp_translate_to_en_btn", type="secondary"):
+                    _translated_ok = False
                     try:
                         import urllib.request as _treq, urllib.parse as _tp, json as _tj
                         _t_payload = _tj.dumps({
@@ -1557,7 +1564,7 @@ with tab_main_ask:
                             try:
                                 _t_url = f"https://generativelanguage.googleapis.com/v1beta/models/{_tm}:generateContent?key={_tp.quote(active_gemini_key)}"
                                 _r = _treq.Request(_t_url, data=_t_payload, headers={"Content-Type": "application/json"}, method="POST")
-                                with _treq.urlopen(_r, timeout=10) as _resp:
+                                with _treq.urlopen(_r, timeout=12) as _resp:
                                     _d = _tj.loads(_resp.read().decode("utf-8"))
                                     _c = _d.get("candidates") or []
                                     if _c:
@@ -1565,12 +1572,16 @@ with tab_main_ask:
                                         if _p and (_p[0].get("text") or "").strip():
                                             _tr_cache[_ans_hash] = (_p[0].get("text") or "").strip()
                                             st.session_state["skip_voice_autoplay_once"] = True
-                                            st.rerun()
+                                            _translated_ok = True
                                             break
                             except Exception:
                                 continue
                     except Exception:
-                        st.caption("Translation temporarily unavailable — please try again.")
+                        _translated_ok = False
+                    if _translated_ok:
+                        st.rerun()
+                    else:
+                        st.caption("Translation temporarily unavailable — please click again.")
         # Clean inline Chat Continuation bar right under the answer (remembered across turns!)
         def _send_chat_followup():
             _rep = (st.session_state.get("dp_followup_input") or "").strip()
@@ -1580,6 +1591,7 @@ with tab_main_ask:
                 st.session_state["dp_followup_input"] = ""
         def _reset_chat_topic():
             st.session_state["dp_chat_history"] = []
+            st.session_state["dp_cached_assist_key"] = None
             st.session_state["copilot_text_input"] = ""
             st.session_state["copilot_query"] = ""
             st.session_state["dp_followup_input"] = ""
