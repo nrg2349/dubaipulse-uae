@@ -2561,7 +2561,11 @@ def _external_live_fallback(query, lang="en", api_key_override=None):
             "If a specific live ticket price, opening hour, or temporary closure is uncertain, say so clearly "
             "and advise checking the official UAE venue website or u.ae. "
             "Never invent addresses, phone numbers, or visa rules. "
-            f"Respond in language code '{lang}'. Question: {query}"
+            "CRITICAL LANGUAGE RULE: ALWAYS detect and respond in the EXACT SAME language (and natural tone) as the user's question — "
+            "whether it is English, Malayalam, Manglish, Hindi, Hinglish, Marathi, Tamil, Telugu, Kannada, Gujarati, Bengali, Punjabi, "
+            "Arabic, Urdu, French, Spanish, German, Russian, Chinese, Japanese, Korean, Portuguese, Tagalog, or ANY other language in the world! "
+            f"(Preferred fallback language if the question is ambiguous: '{lang}'.) "
+            f"Question: {query}"
         )
         payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
         # Put fastest verified model FIRST (gemini-3.1-flash-lite responded fastest live!)
