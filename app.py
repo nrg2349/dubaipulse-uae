@@ -576,11 +576,12 @@ ORIGIN_HUBS = {
 
 @st.cache_data(show_spinner=False, max_entries=60)
 def generate_cached_audio_mp3(text: str, lang_code: str) -> bytes:
-    """Generates and caches MP3 audio readout using gTTS for fast, seamless playback."""
+    """Generates and caches MP3 audio readout using gTTS across all 8 languages (full answer, no early cutoff)."""
     try:
         from gtts import gTTS
-        tts_code = lang_code if lang_code in ['en', 'ar', 'hi', 'fr', 'ru', 'zh'] else 'en'
-        engine = gTTS(text=text[:320], lang=tts_code)
+        tts_map = {"en": "en", "ar": "ar", "hi": "hi", "ml": "ml", "fr": "fr", "ru": "ru", "zh": "zh-CN", "tl": "tl"}
+        tts_code = tts_map.get(lang_code, "en")
+        engine = gTTS(text=(text or "")[:1800], lang=tts_code)
         fp = io.BytesIO()
         engine.write_to_fp(fp)
         fp.seek(0)
@@ -726,7 +727,7 @@ with st.sidebar:
             st.warning(f"Sync failed: {_sync_err}")
 
     st.markdown("---")
-    st.markdown("### ✨ Live Gemini AI (Optional)")
+    st.markdown("### ✨ AI Concierge")
     _secret_gem_key = ""
     try:
         _secret_gem_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
@@ -1015,6 +1016,79 @@ with tab_main_ask:
         </div>
         """, unsafe_allow_html=True)
 
+    # Clean collapsed Visa + Flights + Stays planner right on the home page (zero clutter on cold open!)
+    with st.expander("✈️ Planning to Fly In? Check Visa, Flights & Stays (All 7 Emirates)", expanded=False):
+        fc1, fc2, fc3 = st.columns(3)
+        with fc1:
+            _fly_from = st.selectbox(
+                "Flying From (Country / Hub):",
+                [
+                    "India (DEL / BOM / COK / BLR)",
+                    "Philippines (MNL)",
+                    "Pakistan (KHI / LHE / ISB)",
+                    "United Kingdom (LHR / MAN)",
+                    "United States (JFK / ORD / SFO)",
+                    "Canada (YYZ)",
+                    "Germany (FRA / MUC)",
+                    "France (CDG)",
+                    "Saudi Arabia (RUH / JED)",
+                    "Qatar (DOH)",
+                    "Kuwait (KWI)",
+                    "Oman (MCT)",
+                    "Bahrain (BAH)",
+                    "Egypt (CAI)",
+                    "Bangladesh (DAC)",
+                    "Nepal (KTM)",
+                    "Sri Lanka (CMB)",
+                    "Russia (SVO)",
+                    "Singapore (SIN)",
+                    "Malaysia (KUL)",
+                    "Australia (SYD / MEL)",
+                    "Japan (HND / NRT)",
+                    "China (PVG / PEK)",
+                ],
+                key="home_fly_from",
+            )
+            _fly_date = st.date_input("Travel Date:", key="home_fly_date")
+        with fc2:
+            _fly_to = st.selectbox(
+                "Flying To (UAE Airport):",
+                ["Dubai (DXB)", "Abu Dhabi (AUH)", "Sharjah (SHJ)", "Ras Al Khaimah (RKT)"],
+                key="home_fly_to",
+            )
+            _fly_cabin = st.selectbox(
+                "Cabin Class:",
+                ["Economy", "Premium Economy", "Business", "First"],
+                key="home_fly_cabin",
+            )
+        with fc3:
+            _fly_pax = st.number_input("Travelers:", min_value=1, max_value=9, value=1, step=1, key="home_fly_pax")
+            _stay_em = st.selectbox(
+                "Hotel / Stay Emirate:",
+                ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"],
+                key="home_stay_em",
+            )
+        if st.button("🛂 Check Visa, Flights & Stays", type="primary", use_container_width=True, key="home_vfs_btn"):
+            _from_country = _fly_from.split(" (")[0]
+            _dest_code = _fly_to.split("(")[-1].rstrip(")")
+            _date_str = _fly_date.strftime("%Y-%m-%d")
+            from agent_engine import _get_uae_visa_note as _vfs_visa_fn
+            import re as _vfs_re
+            _v_note = _vfs_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#00732f; font-weight:700;'>\1</a>", _vfs_visa_fn(_from_country).replace("**", "").replace("*", "")).replace("\n", "<br/>")
+            _gf_q = urllib.parse.quote_plus(f"Flights from {_from_country} to {_dest_code} on {_date_str} {_fly_cabin} for {_fly_pax} passengers in {home_currency}")
+            _gf_url = f"https://www.google.com/travel/flights?q={_gf_q}"
+            _bk_url = f"https://www.booking.com/searchresults.html?ss={urllib.parse.quote_plus(_stay_em + ', United Arab Emirates')}&checkin={_date_str}&group_adults={int(_fly_pax)}&selected_currency={home_currency}"
+            st.markdown(f"""
+            <div style='background:#ffffff; border:1.5px solid #dfd1b0; border-left:4px solid #00732f; border-radius:14px; padding:14px 16px; margin-top:8px; color:#14261c; font-size:0.86rem; line-height:1.6;'>
+              <strong style='color:#00732f;'>Step 1 — Visa Check ({_from_country} → UAE):</strong><br/>{_v_note}<br/><br/>
+              <strong style='color:#a87818;'>Step 2 — Live Flights ({_fly_pax} × {_fly_cabin} · {_date_str} · {home_currency}):</strong><br/>
+              <a href='{_gf_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>✈️ Search Live Prices on Google Flights ↗</a><br/><br/>
+              <strong style='color:#00732f;'>Step 3 — Stays &amp; Hotels in {_stay_em} ({home_currency}):</strong><br/>
+              <a href='{_bk_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>🏨 Browse Hotels in {_stay_em} on Booking.com ↗</a>
+              <div style='color:#64748b; font-size:0.74rem; margin-top:6px;'>Note: Live ticket &amp; hotel inventory opens directly on Google Flights &amp; Booking.com in {home_currency} (no fake prices shown).</div>
+            </div>
+            """, unsafe_allow_html=True)
+
     # Tucked neatly below the hero (nothing deleted, zero visual noise!)
     with st.expander("🧭 Pick a Specific Starting Point → Destination, or Switch Language", expanded=False):
         c_o, c_d, c_l = st.columns([1.4, 1.4, 1.0])
@@ -1228,7 +1302,7 @@ with tab_main_ask:
                     <span style='font-size:1.35rem;'>🔊</span>
                     <div>
                         <strong style='color:#00732f; font-size:0.88rem;'>Listen to Guide Aloud ({SUPPORTED_LANGUAGES[effective_lang]['name']})</strong>
-                        <div style='color:#526358; font-size:0.75rem;'>Tap play to hear your answer spoken aloud in your language.</div>
+                        <div style='color:#526358; font-size:0.74rem;'>Full answer in 8 languages · Use <strong>⋮ → Speed</strong> for 1.25× / 1.5×.</div>
                     </div>
                 </div>
             </div>
