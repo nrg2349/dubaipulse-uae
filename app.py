@@ -1219,18 +1219,54 @@ with tab_main_ask:
         with em_all_cols[idx]:
             st.button(em_n, key=f"hero_em_{idx}", type=("primary" if em_n == _hero_em else "secondary"), on_click=_select_hero_emirate, args=(em_n,), use_container_width=True)
 
-    # Centered "Already in the UAE?" button neatly beneath the 7 Emirates
+    # Centered 2-pill row beneath the 7 Emirates (Route & Language | Official Passes & Promotions)
     st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
-    _rt_l, _rt_m, _rt_r = st.columns([1.0, 2.2, 1.0])
-    with _rt_m:
+    _rt_l, _rt_m1, _rt_m2, _rt_r = st.columns([0.5, 1.85, 1.45, 0.5], gap="small")
+    with _rt_m1:
         st.button(
-            "📍 Already in the UAE? Starting Point → Destination & Language",
+            "📍 Already in the UAE? Route & Language",
             key="drawer_btn_route",
             type=("primary" if st.session_state.get("home_drawer") == "route" else "secondary"),
             on_click=_toggle_home_drawer,
             args=("route",),
             use_container_width=True,
         )
+    with _rt_m2:
+        st.button(
+            "🎟️ Official Passes & Promotions",
+            key="drawer_btn_passes",
+            type=("primary" if st.session_state.get("home_drawer") == "passes" else "secondary"),
+            on_click=_toggle_home_drawer,
+            args=("passes",),
+            use_container_width=True,
+        )
+
+    if _active_drawer == "passes":
+        with st.container(border=True):
+            st.markdown("<div style='font-weight:700; color:#006b3c; margin-bottom:8px;'>🎟️ Official UAE Passes & Promotions (Verified Sources)</div>", unsafe_allow_html=True)
+            st.markdown("""
+            <div class='dp-essentials-grid'>
+              <div style='background:#f4f5f2; border:1px solid #e4e7e2; border-radius:12px; padding:13px 14px;'>
+                <div style='font-size:0.7rem; font-weight:700; color:#006b3c; text-transform:uppercase; letter-spacing:0.05em;'>Dubai · Official City Pass</div>
+                <strong style='color:#161b18; font-size:0.92rem; display:block; margin:4px 0;'>Go Dubai / Dubai Pass</strong>
+                <div style='color:#525d56; font-size:0.8rem; line-height:1.45;'>Save up to 60% on 33+ top attractions (Burj Khalifa, Desert Safari, Frame &amp; more).</div>
+                <a href='https://www.visitdubai.com/en/deals-and-offers' target='_blank' style='display:inline-block; margin-top:8px; color:#006b3c; font-weight:700; font-size:0.8rem; text-decoration:underline;'>Visit Dubai Official Offers ↗</a>
+              </div>
+              <div style='background:#f4f5f2; border:1px solid #e4e7e2; border-radius:12px; padding:13px 14px;'>
+                <div style='font-size:0.7rem; font-weight:700; color:#006b3c; text-transform:uppercase; letter-spacing:0.05em;'>Abu Dhabi · Theme Parks &amp; Culture</div>
+                <strong style='color:#161b18; font-size:0.92rem; display:block; margin:4px 0;'>Yas Multi-Park &amp; Cultural Pass</strong>
+                <div style='color:#525d56; font-size:0.8rem; line-height:1.45;'>Multi-park access across Ferrari World, Warner Bros., Yas Waterworld &amp; SeaWorld + Yas Express.</div>
+                <a href='https://www.yasisland.com/en/packages-and-offers' target='_blank' style='display:inline-block; margin-top:8px; color:#006b3c; font-weight:700; font-size:0.8rem; text-decoration:underline;'>Yas Island Official Passes ↗</a>
+              </div>
+              <div style='background:#f4f5f2; border:1px solid #e4e7e2; border-radius:12px; padding:13px 14px;'>
+                <div style='font-size:0.7rem; font-weight:700; color:#9c7a3c; text-transform:uppercase; letter-spacing:0.05em;'>Sharjah · Family Value</div>
+                <strong style='color:#161b18; font-size:0.92rem; display:block; margin:4px 0;'>Sharjah Museums Authority Pass</strong>
+                <div style='color:#525d56; font-size:0.8rem; line-height:1.45;'>Affordable family access across Sharjah's heritage forts &amp; Islamic Civilization Museum.</div>
+                <a href='https://www.sharjahmuseums.ae/' target='_blank' style='display:inline-block; margin-top:8px; color:#006b3c; font-weight:700; font-size:0.8rem; text-decoration:underline;'>Sharjah Museums Official ↗</a>
+              </div>
+            </div>
+            <div style='color:#525d56; font-size:0.78rem; margin-top:10px;'>For full attraction audits, live advisories &amp; emergency desks, open the <strong>Safety &amp; Essentials → Live Gov Feeds &amp; Offers</strong> tab at the top.</div>
+            """, unsafe_allow_html=True)
 
     # Keep route/language state always initialized even when drawer is closed
     saved_orig = st.session_state.get("copilot_origin_choice", all_place_names[0])
@@ -1793,6 +1829,23 @@ with tab_main_ask:
                     <strong>Shoes:</strong> {sb_c['dress_code']['shoes']}
                 </div>
                 """, unsafe_allow_html=True)
+
+    # Quiet, high-trust Official UAE Government & Tourism Portals footer strip (zero clutter!)
+    st.markdown("""
+    <div style='margin-top:28px; padding:16px 18px; background:#ffffff; border:1px solid #e4e7e2; border-radius:14px; text-align:center;'>
+      <div style='font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#9c7a3c; margin-bottom:10px;'>Official UAE Government &amp; Tourism Portals</div>
+      <div style='display:flex; flex-wrap:wrap; justify-content:center; gap:8px;'>
+        <a href='https://u.ae/en/information-and-services/visiting-and-exploring-the-uae' target='_blank' style='background:#f4f5f2; color:#161b18; border:1px solid #dfe3de; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:600; text-decoration:none;'>🏛️ UAE Official (u.ae) ↗</a>
+        <a href='https://www.visitdubai.com/' target='_blank' style='background:#f4f5f2; color:#006b3c; border:1px solid #c8dfd1; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:600; text-decoration:none;'>Visit Dubai ↗</a>
+        <a href='https://visitabudhabi.ae/' target='_blank' style='background:#f4f5f2; color:#006b3c; border:1px solid #c8dfd1; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:600; text-decoration:none;'>Visit Abu Dhabi ↗</a>
+        <a href='https://www.visitsharjah.com/' target='_blank' style='background:#f4f5f2; color:#006b3c; border:1px solid #c8dfd1; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:600; text-decoration:none;'>Visit Sharjah ↗</a>
+        <a href='https://icp.gov.ae/' target='_blank' style='background:#f4f5f2; color:#161b18; border:1px solid #dfe3de; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:600; text-decoration:none;'>🛂 ICP Visa Portal ↗</a>
+        <a href='https://www.gdrfad.gov.ae/' target='_blank' style='background:#f4f5f2; color:#161b18; border:1px solid #dfe3de; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:600; text-decoration:none;'>GDRFA Dubai ↗</a>
+        <a href='https://www.planetpayment.ae/' target='_blank' style='background:#fef7e6; color:#8a6412; border:1px solid #f0d799; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:600; text-decoration:none;'>💰 Planet VAT Refund ↗</a>
+      </div>
+      <div style='color:#6b756f; font-size:0.72rem; margin-top:8px;'>All external links open official UAE government &amp; tourism portals directly · Emergency SOS: <strong>999</strong> · Dubai Tourist Police: <strong>901</strong></div>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════
 # TAB 1: TRIP WIZARD (MULTI-EMIRATE FILTERED & BALANCED)
