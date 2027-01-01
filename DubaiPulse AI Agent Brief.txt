@@ -1,0 +1,68 @@
+========================================================================
+AI AGENT BRIEF: DUBAI PULSE — UAE AGENTIC AI TOURIST COPILOT
+========================================================================
+Author: Rahul Gokuldas Nair
+Competition: Create AI Agents Championship (Submission Deadline: Jan 4)
+Mentorship Session: Shashikanta Lenka | Dec 12, 2026 at 9:30 PM
+
+1. THE PROBLEM
+--------------
+First-time and transit tourists visiting the UAE juggle 5-6 separate apps
+(Google Maps, Careem, transit apps, currency converters, travel blogs)
+and still risk costly mistakes: AED 400 jaywalking fines, Abu Dhabi's
+0 km/h speed-camera tolerance vs. Dubai's 20 km/h buffer, blocked
+WhatsApp voice calls (BOTIM needed), Sharjah dry-emirate rules, and
+extreme 40C+ summer heat. Meanwhile, official UAE apps cover only one
+emirate at a time, and local SME restaurants lose 15%-30% to foreign
+booking/delivery platforms.
+
+2. WHAT DUBAI PULSE DOES (BUILT PROTOTYPE)
+------------------------------------------
+DubaiPulse is a calm, all-7-Emirate AI travel buddy designed so any
+newcomer feels relaxed and safe from landing to departure.
+
+Key Capabilities Already Built (Working UI on Streamlit):
+- 330+ Location-to-Location Route & Guide (Metro, Taxi/Careem, Car
+  with Salik/Darb tolls & radar rules, Intercity Bus, AC Walkways).
+- UAE Law & Fine-Prevention Guardrails (dress code, photography/drone
+  rules, Sharjah alcohol law, BOTIM VoIP, Makani 10-digit SOS).
+- 20-Hour Airport Layover Planner (DXB & AUH with 90-min return buffer).
+- Wearable Health & Climate Gating (Apple Watch/Garmin/Fitbit presets
+  cross-checked with UAE heat to suggest chill indoor vs. active spots).
+- Flights & Booking + Live AED & Home Currency Conversion.
+- 8+ Language Support with Spoken Audio Readout + Zero-PII Privacy.
+- Curated UAE Data: 320 attractions, 150 eateries, 2,695 tourist Q&As,
+  and 60 real Wikimedia Commons landmark photographs.
+
+3. BUSINESS MODEL & UNIT ECONOMICS (FROM SESSION 5 WORKBOOK)
+------------------------------------------------------------
+- Who Pays (B2B2C): Tourists use DubaiPulse free. UAE restaurants pay
+  AED 99/month (or AED 5 per redeemed tourist perk) from their marketing
+  budget; hotels pay AED 199/month for concierge licensing; tour
+  operators pay 10% per confirmed booking.
+- Fully Loaded Cost per Successful Task: ~$0.16 USD (~AED 0.57)
+  ($140/month across 900 successful tasks, factoring in 100 failed runs
+  and 4 hrs/month of human verification).
+- Active Validation Experiment (By Dec 15): Showing the landmark
+  restaurant guide to 6 Dubai restaurants for a free 2-week pilot
+  (no money taken during championship) and tracking signed LOIs.
+
+4. HONEST CURRENT STATE & WHAT I NEED HELP WITH
+-----------------------------------------------
+I am from a non-technical background and designed the UAE product logic,
+rules, and datasets while using Google Antigravity as my coding
+assistant. Right now, the app works using rule-based Python calculators
+and local datasets—it is NOT yet connected to a live LLM backend.
+
+3 Questions for Our 30-Minute Session:
+1. Connecting a Live AI Brain: What is the simplest, most reliable way
+   for me to connect my existing Python tools to a live AI model (like
+   Gemini or Claude) so it handles any unexpected tourist question live?
+2. Keeping UAE Facts 100% Accurate: How should I structure my 320
+   spots, 150 eateries, and ~2,700 Q&As so the live AI never guesses
+   or makes up fines, prices, or opening hours—and how should I plug
+   in live weather and partner updates?
+3. Winning the Championship Demo: With 17 tabs currently in the app,
+   what should I simplify or spotlight for my 2-minute demo video, and
+   what proof from my Dec 15 restaurant pilot will matter most to judges?
+========================================================================

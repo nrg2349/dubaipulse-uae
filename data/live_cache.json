@@ -1,0 +1,137 @@
+{
+  "last_sync_local": "2027-01-01 11:58:17",
+  "last_sync_utc": "2027-01-01T06:28:17Z",
+  "orchestration_schedule": {
+    "weather": "Every 2 hours (Open-Meteo)",
+    "forex": "Every 6 hours (ExchangeRate-API)",
+    "events_and_gov": "Every 6 hours (Curated + Web Fallback)",
+    "eateries_and_rules": "Daily verification"
+  },
+  "weather_summary": "7/7 Emirates live",
+  "weather_by_emirate": {
+    "Dubai": {
+      "temp_c": 21.4,
+      "humidity_pct": 72,
+      "wind_kmh": 19.7,
+      "condition": "Clear sky",
+      "today_max_c": 22.5,
+      "today_min_c": 19.6,
+      "tomorrow": {
+        "date": "2027-01-02",
+        "temp_max_c": 21.0,
+        "temp_min_c": 19.7,
+        "condition": "Clear sky"
+      },
+      "source": "Open-Meteo Live Weather API",
+      "status": "LIVE"
+    },
+    "Abu Dhabi": {
+      "temp_c": 20.7,
+      "humidity_pct": 68,
+      "wind_kmh": 9.3,
+      "condition": "Light drizzle",
+      "today_max_c": 21.8,
+      "today_min_c": 19.0,
+      "tomorrow": {
+        "date": "2027-01-02",
+        "temp_max_c": 20.8,
+        "temp_min_c": 18.2,
+        "condition": "Partly cloudy"
+      },
+      "source": "Open-Meteo Live Weather API",
+      "status": "LIVE"
+    },
+    "Sharjah": {
+      "temp_c": 21.6,
+      "humidity_pct": 66,
+      "wind_kmh": 15.3,
+      "condition": "Light rain",
+      "today_max_c": 22.3,
+      "today_min_c": 19.4,
+      "tomorrow": {
+        "date": "2027-01-02",
+        "temp_max_c": 21.5,
+        "temp_min_c": 17.9,
+        "condition": "Partly cloudy"
+      },
+      "source": "Open-Meteo Live Weather API",
+      "status": "LIVE"
+    },
+    "Ras Al Khaimah": {
+      "temp_c": 21.5,
+      "humidity_pct": 72,
+      "wind_kmh": 8.0,
+      "condition": "Light rain",
+      "today_max_c": 23.6,
+      "today_min_c": 19.1,
+      "tomorrow": {
+        "date": "2027-01-02",
+        "temp_max_c": 21.7,
+        "temp_min_c": 18.3,
+        "condition": "Rain showers"
+      },
+      "source": "Open-Meteo Live Weather API",
+      "status": "LIVE"
+    },
+    "Fujairah": {
+      "temp_c": 22.8,
+      "humidity_pct": 73,
+      "wind_kmh": 9.1,
+      "condition": "Clear sky",
+      "today_max_c": 24.2,
+      "today_min_c": 20.6,
+      "tomorrow": {
+        "date": "2027-01-02",
+        "temp_max_c": 21.8,
+        "temp_min_c": 18.6,
+        "condition": "Clear sky"
+      },
+      "source": "Open-Meteo Live Weather API",
+      "status": "LIVE"
+    },
+    "Ajman": {
+      "temp_c": 21.7,
+      "humidity_pct": 64,
+      "wind_kmh": 15.3,
+      "condition": "Light rain",
+      "today_max_c": 22.0,
+      "today_min_c": 19.6,
+      "tomorrow": {
+        "date": "2027-01-02",
+        "temp_max_c": 21.6,
+        "temp_min_c": 16.5,
+        "condition": "Partly cloudy"
+      },
+      "source": "Open-Meteo Live Weather API",
+      "status": "LIVE"
+    },
+    "Umm Al Quwain": {
+      "temp_c": 21.6,
+      "humidity_pct": 67,
+      "wind_kmh": 17.7,
+      "condition": "Light rain",
+      "today_max_c": 21.9,
+      "today_min_c": 19.9,
+      "tomorrow": {
+        "date": "2027-01-02",
+        "temp_max_c": 21.8,
+        "temp_min_c": 16.7,
+        "condition": "Partly cloudy"
+      },
+      "source": "Open-Meteo Live Weather API",
+      "status": "LIVE"
+    }
+  },
+  "forex": {
+    "spot_rates": {
+      "USD": 3.6725,
+      "EUR": 3.88261,
+      "GBP": 4.66216,
+      "INR": 0.03922,
+      "SAR": 0.97933
+    },
+    "source": "ExchangeRate-API (open.er-api.com)",
+    "provider_updated": "Fri, 01 Jan 2027 00:02:31 +0000",
+    "status": "LIVE"
+  }
+}
