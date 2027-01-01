@@ -1358,10 +1358,12 @@ with tab_main_ask:
         price_note = "Free entry" if spot.get("price_aed", 0) == 0 else f"AED {spot.get('price_aed', 0)} (~{convert_aed(float(spot.get('price_aed', 0)), home_currency, rate_mode):,.2f} {home_currency})"
         taxi_aed_s = float(transit.get("taxi_fare_aed", 20))
         taxi_home_s = convert_aed(taxi_aed_s, home_currency, rate_mode)
+        _dc_raw = comp.get("dress_code")
+        _dc_txt = _dc_raw.get("women", "Normal modest holiday wear is welcome") if isinstance(_dc_raw, dict) else (_dc_raw or "Normal modest holiday wear is welcome")
         direct_ans = (
             f"For **{spot['name']}** ({spot['emirate']}): Entry is **{price_note}**. "
             f"From **{picked_origin}**, it's **{transit.get('distance_km', 5)} km** (~{transit.get('drive_mins', 12)} mins by taxi for ~AED {taxi_aed_s:,.0f} / ~{taxi_home_s:,.2f} {home_currency}, or ~AED {transit.get('metro_fare_aed', 5)} by Metro). "
-            f"Weather check: {weather.get('temp_c', 26)}°C — {comp.get('dress_code', 'Normal modest holiday wear is welcome')}."
+            f"Weather check: {weather.get('temp_c', 26)}°C — {_dc_txt}."
         )
     
     # Visual & must-explore metadata
