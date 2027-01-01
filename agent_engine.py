@@ -3000,21 +3000,24 @@ def agentic_search_with_fallback(query, lang="en", spots=None, emirate_hint=None
             follow_up_options=follow_opts,
         )
 
-    # ── STEP 1.09: WHEN GEMINI IS LIVE, ROUTE CREATIVE / OPEN-ENDED REQUESTS DIRECTLY TO GEMINI ──
-    # (Prevents "anniversary dinner" from returning McDonald's or "souvenirs under 200 AED" from returning the currency FAQ!)
+    # ── STEP 1.09: WHEN GEMINI IS LIVE, ROUTE MULTILINGUAL / CODE-MIXED / CREATIVE REQUESTS DIRECTLY TO GEMINI ──
+    # (Prevents Hinglish/Manglish/non-English or creative trips from getting hijacked by the English-only 2,695-row Q&A DB!)
     has_live_gemini = bool((gemini_api_key or os.environ.get("GEMINI_API_KEY", "")).strip())
     creative_open_kws = (
         "romantic", "anniversary", "honeymoon", "proposal", "souvenir", "gift", "parents",
         "kids", "toddler", "family friendly", "hidden gem", "sunset", "best view", "photo spot",
         "recommend", "suggest", "idea", "ideas", "rainy", "birthday", "surprise", "luxury",
         "nightlife", "rooftop", "weekend", "chill", "relaxing", "shopping list", "pack", "packing",
+        "vacation", "jana hai", "jaana hai", "kijiye", "chahiye", "batao", "kaise", "kitna",
+        "din ka", "ghumne", "safar", "venam", "pokanam", "engane", "evide", "yathra", "cheyyan",
     )
-    if has_live_gemini and any(ck in q_low for ck in creative_open_kws):
+    _is_non_english_query = (lang and lang != "en") or any(ord(ch) > 127 for ch in q_clean)
+    if has_live_gemini and (_is_non_english_query or any(ck in q_low for ck in creative_open_kws)):
         gem_res = _external_live_fallback(q_clean, lang=lang, api_key_override=gemini_api_key)
         if gem_res and gem_res.get("source_type") == "LIVE_LLM_FALLBACK":
-            trace.append({"step": "Step 1 • Safety/Rule Check", "status": "OK", "detail": "No strict legal/transit/visa rule conflict — safe for creative AI planning."})
-            trace.append({"step": "Step 2 • Intent Route", "status": "GEMINI", "detail": "Creative/personal request routed directly to grounded Gemini 2.0 Flash."})
-            trace.append({"step": "Step 3 • Live Gemini AI", "status": "HIT", "detail": "Generated personalized answer grounded with live 7-Emirate weather, forex & UAE laws."})
+            trace.append({"step": "Step 1 • Safety/Rule Check", "status": "OK", "detail": "No strict legal/transit/visa rule conflict — safe for grounded AI planning."})
+            trace.append({"step": "Step 2 • Intent Route", "status": "GEMINI", "detail": "Multilingual/code-mixed or open-ended request routed directly to grounded Gemini."})
+            trace.append({"step": "Step 3 • Live Gemini AI", "status": "HIT", "detail": "Generated personalized Visa-First answer grounded with live 7-Emirate weather, forex & UAE laws."})
             return _finish(
                 gem_res["answer"],
                 gem_res["source_label"],
