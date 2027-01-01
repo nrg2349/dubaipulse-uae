@@ -2538,7 +2538,7 @@ def _build_live_uae_context_brief():
     )
 
 
-def _external_live_fallback(query, lang="en", api_key_override=None):
+def _external_live_fallback(query, lang="en", api_key_override=None, chat_history=None):
     """
     Step 3 External Fallback:
     1. If GEMINI_API_KEY is available (override / env var), calls Gemini REST API grounded with live UAE context.
@@ -2548,9 +2548,17 @@ def _external_live_fallback(query, lang="en", api_key_override=None):
     api_key = (api_key_override or os.environ.get("GEMINI_API_KEY", "")).strip()
     if api_key:
         uae_ctx = _build_live_uae_context_brief()
+        hist_block = ""
+        if chat_history:
+            lines = []
+            for _h in chat_history[-6:]:
+                role_lbl = "Traveler" if _h.get("role") == "user" else "DubaiPulse"
+                lines.append(f"{role_lbl}: {(_h.get('text') or '')[:450]}")
+            if lines:
+                hist_block = "\nRECENT CONVERSATION CONTEXT (use this to continue naturally):\n" + "\n".join(lines) + "\n"
         prompt = (
             "You are DubaiPulse, a friendly, practical, zero-hallucination UAE travel companion covering all 7 Emirates. "
-            f"{uae_ctx}\n"
+            f"{uae_ctx}{hist_block}\n"
             "IMPORTANT WARM STYLE & VISA-FIRST RULE: Write warmly, simply, and conversationally — like a friendly Emirati concierge. "
             "If the visitor is travelling from another country/city into the UAE (e.g., India, Delhi, Kerala, Pakistan, Philippines, UK, etc.), "
             "ALWAYS structure your answer in this exact simple order (in the same language they asked in): "
@@ -2649,7 +2657,7 @@ def _external_live_fallback(query, lang="en", api_key_override=None):
     return None
 
 
-def agentic_search_with_fallback(query, lang="en", spots=None, emirate_hint=None, pending_route=None, gemini_api_key=None):
+def agentic_search_with_fallback(query, lang="en", spots=None, emirate_hint=None, pending_route=None, gemini_api_key=None, chat_history=None):
     """
     Shashikanta Lenka's 5-Step Intelligent Search Agent with Fallback:
       Step 1: Search local verified data (live cache, eateries, FAQ, 2,695-row Q&A DB, 320-spot catalog).
@@ -3012,8 +3020,9 @@ def agentic_search_with_fallback(query, lang="en", spots=None, emirate_hint=None
         "din ka", "ghumne", "safar", "venam", "pokanam", "engane", "evide", "yathra", "cheyyan",
     )
     _is_non_english_query = (lang and lang != "en") or any(ord(ch) > 127 for ch in q_clean)
-    if has_live_gemini and (_is_non_english_query or any(ck in q_low for ck in creative_open_kws)):
-        gem_res = _external_live_fallback(q_clean, lang=lang, api_key_override=gemini_api_key)
+    _is_short_followup = bool(chat_history) and len(q_clean.split()) <= 8
+    if has_live_gemini and (_is_non_english_query or _is_short_followup or any(ck in q_low for ck in creative_open_kws)):
+        gem_res = _external_live_fallback(q_clean, lang=lang, api_key_override=gemini_api_key, chat_history=chat_history)
         if gem_res and gem_res.get("source_type") == "LIVE_LLM_FALLBACK":
             trace.append({"step": "Step 1 • Safety/Rule Check", "status": "OK", "detail": "No strict legal/transit/visa rule conflict — safe for grounded AI planning."})
             trace.append({"step": "Step 2 • Intent Route", "status": "GEMINI", "detail": "Multilingual/code-mixed or open-ended request routed directly to grounded Gemini."})
@@ -3463,7 +3472,7 @@ def generate_universal_traveler_guide(spot, transit, comp, weather, lang="en", o
     return guide
 
 
-def agent_smart_assist(query, spots, origin_coords=None, origin_name=None, force_lang=None, pending_route=None, gemini_api_key=None):
+def agent_smart_assist(query, spots, origin_coords=None, origin_name=None, force_lang=None, pending_route=None, gemini_api_key=None, chat_history=None):
     """
     All-in-one Agentic Copilot Orchestrator:
     1. Parses natural language tourist query in any language / Hinglish.
@@ -3553,6 +3562,7 @@ def agent_smart_assist(query, spots, origin_coords=None, origin_name=None, force
         emirate_hint=matched_spot.get("emirate", "Dubai"),
         pending_route=pending_route,
         gemini_api_key=gemini_api_key,
+        chat_history=chat_history,
     )
     direct_ans = search_result.get("answer") if search_result.get("source_type") not in ("EMPTY", "NOT_FOUND") else None
     chain_steps.append({

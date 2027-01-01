@@ -1382,7 +1382,8 @@ with tab_main_ask:
     if active_lang == "en" and detected_lang != "en":
         effective_lang = detected_lang
 
-    # Run Agent Smart Assist (autonomous tool-chain + conversational route memory + optional live Gemini key)
+    # Run Agent Smart Assist (autonomous tool-chain + multi-turn chat memory + optional live Gemini key)
+    _chat_hist = st.session_state.setdefault("dp_chat_history", [])
     assist_res = agent_smart_assist(
         query=active_query,
         spots=CATALOG,
@@ -1391,6 +1392,7 @@ with tab_main_ask:
         force_lang=effective_lang,
         pending_route=st.session_state.get("pending_route"),
         gemini_api_key=active_gemini_key or None,
+        chat_history=_chat_hist,
     )
 
     spot = assist_res["matched_spot"]
@@ -1522,6 +1524,14 @@ with tab_main_ask:
             f"</div></div>"
         )
         st.markdown(_card_html, unsafe_allow_html=True)
+        # Save this turn into lightweight Zero-PII session chat memory (last 6 messages)
+        if typed_q and direct_ans:
+            _last_u = _chat_hist[-2]["text"] if len(_chat_hist) >= 2 and _chat_hist[-2].get("role") == "user" else None
+            if _last_u != typed_q:
+                _chat_hist.append({"role": "user", "text": typed_q})
+                _chat_hist.append({"role": "assistant", "text": direct_ans})
+                if len(_chat_hist) > 6:
+                    del _chat_hist[:-6]
         # 1-tap Translate to English button (shown automatically on any non-English answer!)
         _has_non_ascii_ans = any(ord(ch) > 127 for ch in (direct_ans or "")) and effective_lang != "en" or any(ord(ch) > 1400 for ch in (direct_ans or ""))
         if _has_non_ascii_ans and active_gemini_key:
@@ -1554,12 +1564,33 @@ with tab_main_ask:
                                         _p = (_c[0].get("content") or {}).get("parts") or []
                                         if _p and (_p[0].get("text") or "").strip():
                                             _tr_cache[_ans_hash] = (_p[0].get("text") or "").strip()
+                                            st.session_state["skip_voice_autoplay_once"] = True
                                             st.rerun()
                                             break
                             except Exception:
                                 continue
                     except Exception:
                         st.caption("Translation temporarily unavailable — please try again.")
+        # Clean inline Chat Continuation bar right under the answer (remembered across turns!)
+        def _send_chat_followup():
+            _rep = (st.session_state.get("dp_followup_input") or "").strip()
+            if _rep:
+                st.session_state["copilot_text_input"] = _rep
+                st.session_state["copilot_query"] = _rep
+                st.session_state["dp_followup_input"] = ""
+        def _reset_chat_topic():
+            st.session_state["dp_chat_history"] = []
+            st.session_state["copilot_text_input"] = ""
+            st.session_state["copilot_query"] = ""
+            st.session_state["dp_followup_input"] = ""
+            st.session_state["dp_first_question_greeted"] = False
+        _fc_in, _fc_go, _fc_rst = st.columns([3.4, 0.9, 0.85], gap="small")
+        with _fc_in:
+            st.text_input("Continue chat", key="dp_followup_input", label_visibility="collapsed", placeholder="Reply to continue (e.g., 'beaches & parks', 'budget hotels', 'pure veg')...")
+        with _fc_go:
+            st.button("Reply", key="dp_followup_send", type="primary", on_click=_send_chat_followup, use_container_width=True)
+        with _fc_rst:
+            st.button("↺ New", key="dp_followup_reset", type="secondary", on_click=_reset_chat_topic, use_container_width=True)
         _fu_opts = search_result.get("follow_up_options") or []
         if _fu_opts:
             def _pick_followup(choice_text):
@@ -1621,7 +1652,8 @@ with tab_main_ask:
             _clean_spoken = _aud_re.sub(r"[*_`#•↗]+", " ", _clean_spoken)
             _clean_spoken = _aud_re.sub(r"\s+", " ", _clean_spoken).strip()
             audio_mp3_data = generate_cached_audio_mp3(_clean_spoken, effective_lang)
-            _should_autoplay = bool(st.session_state.pop("voice_autoplay_reply", False))
+            _skip_auto = bool(st.session_state.pop("skip_voice_autoplay_once", False))
+            _should_autoplay = bool(st.session_state.pop("voice_autoplay_reply", False)) and not _skip_auto
             if audio_mp3_data:
                 _b64_mp3 = _aud_b64.b64encode(audio_mp3_data).decode("ascii")
                 _auto_attr = "autoplay" if _should_autoplay else ""
