@@ -1430,6 +1430,17 @@ with tab_main_ask:
             f"<div style='margin-top:10px; background:#f3ead6; border:1px solid #dfd1b0; border-radius:10px; padding:8px 12px; font-size:0.8rem; color:#2b3e32;'>{_tip_html}</div>"
             if _tip_html else ""
         )
+        # Add warm Arabic "Marhaba!" greeting on the user's VERY FIRST question in the session
+        _first_q_key = "dp_first_question_greeted"
+        _greet_banner = ""
+        if not st.session_state.get(_first_q_key, False) or st.session_state.get("dp_last_greeted_q") == active_query:
+            st.session_state[_first_q_key] = True
+            st.session_state["dp_last_greeted_q"] = active_query
+            _greet_banner = (
+                "<div style='font-family:\"Cairo\",sans-serif; font-size:0.95rem; font-weight:700; color:#006b3c; margin-bottom:6px;'>"
+                "مرحباً! Marhaba! <span style='font-family:\"Plus Jakarta Sans\",sans-serif; font-weight:600; color:#9c7a3c; font-size:0.84rem;'>— Welcome to DubaiPulse</span>"
+                "</div>"
+            )
         _card_html = (
             f"<div style='background:#ffffff; border:1px solid #e4e7e2; border-top:4px solid {_badge_col}; border-radius:18px; padding:20px 22px; margin-top:16px; margin-bottom:10px; box-shadow:0 10px 26px rgba(22,27,24,0.06);'>"
             f"<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;'>"
@@ -1441,6 +1452,7 @@ with tab_main_ask:
             f"<span style='background:#fafaf8; color:{_badge_col}; border:1px solid {_badge_col}; border-radius:99px; padding:4px 12px; font-size:0.72rem; font-weight:700;'>{_badge_txt}</span>"
             f"</div>"
             f"<div style='background:#fafaf8; border-left:4px solid {_badge_col}; padding:14px 18px; border-radius:10px;'>"
+            f"{_greet_banner}"
             f"<p style='color:#161b18; font-size:1.0rem; line-height:1.68; margin:0; font-weight:500;'>{_ans_html}</p>"
             f"</div>"
             f"{_signpost_block}"
