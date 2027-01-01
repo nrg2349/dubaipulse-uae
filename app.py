@@ -695,12 +695,37 @@ ORIGIN_HUBS = {
 
 @st.cache_data(show_spinner=False, max_entries=60)
 def generate_cached_audio_mp3(text: str, lang_code: str) -> bytes:
-    """Generates and caches MP3 audio readout using gTTS across all 8 languages (full answer, no early cutoff)."""
+    """Generates and caches MP3 audio readout using gTTS across 24+ languages with automatic script detection."""
     try:
         from gtts import gTTS
-        tts_map = {"en": "en", "ar": "ar", "hi": "hi", "ml": "ml", "fr": "fr", "ru": "ru", "zh": "zh-CN", "tl": "tl"}
-        tts_code = tts_map.get(lang_code, "en")
-        engine = gTTS(text=(text or "")[:1800], lang=tts_code)
+        sample = (text or "")[:1800]
+        # Auto-detect script directly from answer text so TTS always matches the written language!
+        auto_code = None
+        for ch in sample:
+            cp = ord(ch)
+            if 0x0D00 <= cp <= 0x0D7F: auto_code = "ml"; break
+            if 0x0900 <= cp <= 0x097F: auto_code = "hi"; break
+            if 0x0B80 <= cp <= 0x0BFF: auto_code = "ta"; break
+            if 0x0C00 <= cp <= 0x0C7F: auto_code = "te"; break
+            if 0x0C80 <= cp <= 0x0CFF: auto_code = "kn"; break
+            if 0x0980 <= cp <= 0x09FF: auto_code = "bn"; break
+            if 0x0A80 <= cp <= 0x0AFF: auto_code = "gu"; break
+            if 0x0A00 <= cp <= 0x0A7F: auto_code = "pa"; break
+            if 0x0600 <= cp <= 0x06FF: auto_code = "ar"; break
+            if 0x0400 <= cp <= 0x04FF: auto_code = "ru"; break
+            if 0x3040 <= cp <= 0x30FF: auto_code = "ja"; break
+            if 0xAC00 <= cp <= 0xD7AF: auto_code = "ko"; break
+            if 0x4E00 <= cp <= 0x9FFF: auto_code = "zh-CN"; break
+            if 0x0E00 <= cp <= 0x0E7F: auto_code = "th"; break
+        tts_map = {
+            "en": "en", "ar": "ar", "hi": "hi", "mr": "mr", "ml": "ml",
+            "ta": "ta", "te": "te", "kn": "kn", "bn": "bn", "gu": "gu",
+            "pa": "pa", "ur": "ur", "fr": "fr", "es": "es", "de": "de",
+            "pt": "pt", "ru": "ru", "zh": "zh-CN", "ja": "ja", "ko": "ko",
+            "th": "th", "tl": "tl", "it": "it", "tr": "tr",
+        }
+        tts_code = auto_code or tts_map.get(lang_code, "en")
+        engine = gTTS(text=sample, lang=tts_code)
         fp = io.BytesIO()
         engine.write_to_fp(fp)
         fp.seek(0)
@@ -1015,20 +1040,16 @@ with tab_main_ask:
     _hr = _dt_now.now().hour
     _greet_word = "Good morning" if _hr < 12 else ("Good afternoon" if _hr < 17 else "Good evening")
 
-    # Voice callback — auto-detects ANY spoken language via Gemini audio when live, else selected-language Google STT!
-    def _on_voice_input_recorded():
-        aud = st.session_state.get("copilot_voice_mic")
+    # Shared high-accuracy multilingual voice transcriber (used by BOTH main Ask mic & Follow-up mic!)
+    def _transcribe_audio_obj(aud, cur_lang="en"):
         if aud is None:
-            return
-        cur_lang = st.session_state.get("copilot_lang_selector") or st.session_state.get("copilot_lang", "en")
+            return ""
         lang_map = {
             "ar": "ar-AE", "hi": "hi-IN", "ml": "ml-IN", "ru": "ru-RU",
             "zh": "zh-CN", "fr": "fr-FR", "tl": "fil-PH", "en": "en-US"
         }
         spoken_txt = ""
         wav_bytes = aud.getvalue()
-
-        # 1) Primary (auto-detects ANY language & code-mixed Manglish/Hinglish!): Gemini multimodal audio
         import os as _os_v
         _g_key = (st.session_state.get("gemini_api_key_input") or _os_v.environ.get("GEMINI_API_KEY", "")).strip()
         if not _g_key:
@@ -1047,7 +1068,8 @@ with tab_main_ask:
                             "text": (
                                 "Transcribe this spoken audio accurately in the exact language spoken. "
                                 "The speaker may use Malayalam, Manglish (Malayalam + English), Hindi, Hinglish, "
-                                "Arabic, Urdu, Tamil, Russian, Chinese, French, Tagalog, or English. "
+                                "Marathi, Tamil, Telugu, Kannada, Bengali, Gujarati, Arabic, Urdu, French, Spanish, "
+                                "German, Russian, Chinese, Japanese, Korean, Tagalog, or English. "
                                 "Return ONLY the transcribed text, with no quotes or extra commentary."
                             )
                         },
@@ -1071,8 +1093,6 @@ with tab_main_ask:
                                     break
                 except Exception:
                     continue
-
-        # 2) Fallback: Google Speech Recognition (try selected language, then Malayalam/Hindi/English)
         if not spoken_txt and wav_bytes:
             try:
                 import speech_recognition as sr
@@ -1089,7 +1109,14 @@ with tab_main_ask:
                         continue
             except Exception:
                 spoken_txt = ""
+        return spoken_txt
 
+    def _on_voice_input_recorded():
+        aud = st.session_state.get("copilot_voice_mic")
+        if aud is None:
+            return
+        cur_lang = st.session_state.get("copilot_lang_selector") or st.session_state.get("copilot_lang", "en")
+        spoken_txt = _transcribe_audio_obj(aud, cur_lang)
         if spoken_txt:
             _det_l = detect_tourist_language(spoken_txt)
             if _det_l and _det_l != "en":
@@ -1582,13 +1609,27 @@ with tab_main_ask:
                         st.rerun()
                     else:
                         st.caption("Translation temporarily unavailable — please click again.")
-        # Clean inline Chat Continuation bar right under the answer (remembered across turns!)
+        # Clean inline Chat Continuation bar right under the answer (Type OR Speak + Reply + New!)
         def _send_chat_followup():
             _rep = (st.session_state.get("dp_followup_input") or "").strip()
             if _rep:
                 st.session_state["copilot_text_input"] = _rep
                 st.session_state["copilot_query"] = _rep
                 st.session_state["dp_followup_input"] = ""
+        def _on_followup_voice():
+            _aud = st.session_state.get("dp_followup_mic")
+            if _aud is None:
+                return
+            _cur_l = st.session_state.get("copilot_lang_selector") or st.session_state.get("copilot_lang", "en")
+            _txt = _transcribe_audio_obj(_aud, _cur_l)
+            if _txt:
+                _dl = detect_tourist_language(_txt)
+                if _dl and _dl != "en":
+                    st.session_state["copilot_lang"] = _dl
+                st.session_state["copilot_text_input"] = _txt
+                st.session_state["copilot_query"] = _txt
+                st.session_state["voice_autoplay_reply"] = True
+                st.session_state["voice_status_msg"] = f"Heard: \"{_txt}\""
         def _reset_chat_topic():
             st.session_state["dp_chat_history"] = []
             st.session_state["dp_cached_assist_key"] = None
@@ -1596,9 +1637,11 @@ with tab_main_ask:
             st.session_state["copilot_query"] = ""
             st.session_state["dp_followup_input"] = ""
             st.session_state["dp_first_question_greeted"] = False
-        _fc_in, _fc_go, _fc_rst = st.columns([3.4, 0.9, 0.85], gap="small")
+        _fc_in, _fc_mic, _fc_go, _fc_rst = st.columns([2.9, 1.2, 0.85, 0.75], gap="small")
         with _fc_in:
-            st.text_input("Continue chat", key="dp_followup_input", label_visibility="collapsed", placeholder="Reply to continue (e.g., 'beaches & parks', 'budget hotels', 'pure veg')...")
+            st.text_input("Continue chat", key="dp_followup_input", label_visibility="collapsed", placeholder="Reply or speak to continue (e.g., 'beaches & parks', 'budget hotels')...")
+        with _fc_mic:
+            st.audio_input("Speak reply", key="dp_followup_mic", label_visibility="collapsed", on_change=_on_followup_voice)
         with _fc_go:
             st.button("Reply", key="dp_followup_send", type="primary", on_click=_send_chat_followup, use_container_width=True)
         with _fc_rst:
