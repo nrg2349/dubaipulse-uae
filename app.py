@@ -1028,45 +1028,64 @@ with tab_main_ask:
         spoken_txt = ""
         wav_bytes = aud.getvalue()
 
-        # 1) Primary (auto-detects ANY language!): Gemini multimodal audio transcription when API key is live
+        # 1) Primary (auto-detects ANY language & code-mixed Manglish/Hinglish!): Gemini multimodal audio
         _g_key = (st.session_state.get("gemini_api_key_input") or os.environ.get("GEMINI_API_KEY", "")).strip()
         if not _g_key:
             try:
                 _g_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
             except Exception:
                 _g_key = ""
-        if _g_key:
-            try:
-                import base64 as _vb64, urllib.request as _vreq, urllib.parse as _vp, json as _vj
-                _b64_wav = _vb64.b64encode(wav_bytes).decode("ascii")
-                _v_payload = _vj.dumps({
-                    "contents": [{
-                        "parts": [
-                            {"text": "Transcribe this spoken audio accurately in the exact language spoken (e.g., English, Hindi, Malayalam, Arabic, Urdu, Tamil, Russian, Chinese, French, Tagalog). Return ONLY the transcribed text, nothing else."},
-                            {"inline_data": {"mime_type": "audio/wav", "data": _b64_wav}},
-                        ]
-                    }]
-                }).encode("utf-8")
-                _v_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={_vp.quote(_g_key)}"
-                _req = _vreq.Request(_v_url, data=_v_payload, headers={"Content-Type": "application/json"}, method="POST")
-                with _vreq.urlopen(_req, timeout=10) as _resp:
-                    _data = _vj.loads(_resp.read().decode("utf-8"))
-                    _cands = _data.get("candidates") or []
-                    if _cands:
-                        _parts = (_cands[0].get("content") or {}).get("parts") or []
-                        if _parts:
-                            spoken_txt = (_parts[0].get("text") or "").strip().strip('"').strip("'")
-            except Exception:
-                spoken_txt = ""
+        _mime = (getattr(aud, "type", None) or "audio/wav").split(";")[0].strip()
+        if _g_key and wav_bytes:
+            import base64 as _vb64, urllib.request as _vreq, urllib.parse as _vp, json as _vj
+            _b64_wav = _vb64.b64encode(wav_bytes).decode("ascii")
+            _v_payload = _vj.dumps({
+                "contents": [{
+                    "parts": [
+                        {
+                            "text": (
+                                "Transcribe this spoken audio accurately in the exact language spoken. "
+                                "The speaker may use Malayalam, Manglish (Malayalam + English), Hindi, Hinglish, "
+                                "Arabic, Urdu, Tamil, Russian, Chinese, French, Tagalog, or English. "
+                                "Return ONLY the transcribed text, with no quotes or extra commentary."
+                            )
+                        },
+                        {"inline_data": {"mime_type": _mime, "data": _b64_wav}},
+                    ]
+                }]
+            }).encode("utf-8")
+            for _m_name in ("gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-flash-latest"):
+                try:
+                    _v_url = f"https://generativelanguage.googleapis.com/v1beta/models/{_m_name}:generateContent?key={_vp.quote(_g_key)}"
+                    _req = _vreq.Request(_v_url, data=_v_payload, headers={"Content-Type": "application/json"}, method="POST")
+                    with _vreq.urlopen(_req, timeout=15) as _resp:
+                        _data = _vj.loads(_resp.read().decode("utf-8"))
+                        _cands = _data.get("candidates") or []
+                        if _cands:
+                            _parts = (_cands[0].get("content") or {}).get("parts") or []
+                            if _parts:
+                                _txt = (_parts[0].get("text") or "").strip().strip('"').strip("'")
+                                if _txt:
+                                    spoken_txt = _txt
+                                    break
+                except Exception:
+                    continue
 
-        # 2) Fallback: Google Speech Recognition in the selected language
-        if not spoken_txt:
+        # 2) Fallback: Google Speech Recognition (try selected language, then Malayalam/Hindi/English)
+        if not spoken_txt and wav_bytes:
             try:
                 import speech_recognition as sr
                 rec = sr.Recognizer()
                 with sr.AudioFile(io.BytesIO(wav_bytes)) as src_f:
                     audio_data = rec.record(src_f)
-                    spoken_txt = rec.recognize_google(audio_data, language=lang_map.get(cur_lang, "en-US"))
+                for _try_lang in [lang_map.get(cur_lang, "en-US"), "ml-IN", "hi-IN", "en-IN"]:
+                    try:
+                        _t = rec.recognize_google(audio_data, language=_try_lang)
+                        if _t:
+                            spoken_txt = _t
+                            break
+                    except Exception:
+                        continue
             except Exception:
                 spoken_txt = ""
 
