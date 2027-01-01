@@ -415,7 +415,7 @@ section[data-testid="stSidebar"] {
 }
 .banner-warning {
     background: #fffbeb;
-    border: 1px solid #fde68a;
+    border: 1px solid #f0d799;
     border-left: 4px solid #b45309;
     border-radius: 10px;
     padding: 12px 16px;
@@ -453,8 +453,8 @@ section[data-testid="stSidebar"] {
     text-align: center;
     color: #161b18;
 }
-.stat-val { font-size: 1.6rem; font-weight: 800; color: #38bdf8; }
-.stat-lbl { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+.stat-val { font-size: 1.6rem; font-weight: 800; color: #006b3c; }
+.stat-lbl { font-size: 0.75rem; color: #525d56; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
 
 /* Stars */
 .stars { color: #f59e0b; }
@@ -463,14 +463,14 @@ section[data-testid="stSidebar"] {
 .hero-title {
     font-size: 2.6rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+    background: linear-gradient(135deg, #006b3c 0%, #818cf8 50%, #34d399 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1.2;
     margin-bottom: 0.2rem;
 }
 .hero-sub {
-    color: #94a3b8;
+    color: #525d56;
     font-size: 1.0rem;
     margin-bottom: 1.2rem;
 }
@@ -555,7 +555,7 @@ section[data-testid="stSidebar"] {
     gap: 14px;
     padding: 14px 18px;
     margin: 8px 0;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.85) 100%);
+    background: linear-gradient(135deg, #f4f5f2 0%, #eef1ec 100%);
     border: 1px solid rgba(129, 140, 248, 0.3);
     border-radius: 12px;
     position: relative;
@@ -590,13 +590,13 @@ section[data-testid="stSidebar"] {
     letter-spacing: 0.08em;
 }
 .agent-step-action {
-    color: #e2e8f0;
+    color: #26302a;
     font-size: 0.88rem;
     font-weight: 500;
     margin-top: 3px;
 }
 .agent-step-result {
-    color: #94a3b8;
+    color: #525d56;
     font-size: 0.82rem;
     margin-top: 4px;
     line-height: 1.35;
@@ -604,7 +604,7 @@ section[data-testid="stSidebar"] {
 
 /* Layover Phase Cards */
 .layover-phase {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(20, 30, 50, 0.9) 100%);
+    background: linear-gradient(135deg, #f4f5f2 0%, rgba(20, 30, 50, 0.9) 100%);
     border: 1px solid rgba(56, 189, 248, 0.25);
     border-radius: 16px;
     padding: 20px;
@@ -619,7 +619,7 @@ section[data-testid="stSidebar"] {
     left: 0;
     width: 4px;
     height: 100%;
-    background: linear-gradient(180deg, #38bdf8 0%, #818cf8 100%);
+    background: linear-gradient(180deg, #006b3c 0%, #818cf8 100%);
     border-radius: 4px 0 0 4px;
 }
 .layover-phase-header {
@@ -631,7 +631,7 @@ section[data-testid="stSidebar"] {
 
 /* Friction Card */
 .friction-card {
-    background: linear-gradient(135deg, rgba(20, 26, 48, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(20, 26, 48, 0.95) 0%, #f4f5f2 100%);
     border: 1px solid rgba(245, 158, 11, 0.25);
     border-radius: 14px;
     padding: 18px;
@@ -645,7 +645,7 @@ section[data-testid="stSidebar"] {
 
 /* Data Governance Shield */
 .gov-shield {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, #f4f5f2 100%);
     border: 1px solid rgba(16, 185, 129, 0.3);
     border-radius: 14px;
     padding: 18px;
@@ -817,7 +817,7 @@ with st.sidebar:
     )
 
     if rate_mode == "Personal Realized Rate":
-        st.markdown("<small style='color:#94a3b8;'>Custom forex card multiplier (1 AED = X units):</small>", unsafe_allow_html=True)
+        st.markdown("<small style='color:#525d56;'>Custom forex card multiplier (1 AED = X units):</small>", unsafe_allow_html=True)
         for ccy in SPOT_RATES:
             st.session_state["personal_rates"][ccy] = st.number_input(
                 f"1 AED → {ccy}",
@@ -876,7 +876,7 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("""
-    <div style='color:#94a3b8; font-size:0.72rem; text-align:center; line-height:1.4;'>
+    <div style='color:#525d56; font-size:0.72rem; text-align:center; line-height:1.4;'>
         <strong>UAE AI Agent Challenge</strong><br/>
         Agentic Copilot v3.0<br/>
         By Rahul Gokuldas Nair
@@ -1520,9 +1520,9 @@ with tab_main_ask:
                 f"<a href='{mm_route['careem_url']}' target='_blank' style='background:#a87818; color:#ffffff; padding:8px 15px; border-radius:99px; font-weight:700; font-size:0.78rem; text-decoration:none;'>🚕 Book Careem</a>"
                 f"</div>"
                 f"</div>"
-                f"<div style='background:rgba(15,23,42,0.75); border-left:4px solid #34d399; border-radius:8px; padding:12px 14px; margin-top:12px;'>"
+                f"<div style='background:#f4f5f2; border-left:4px solid #34d399; border-radius:8px; padding:12px 14px; margin-top:12px;'>"
                 f"<strong style='color:#34d399; font-size:0.9rem;'>🧭 Step-by-Step Directions (How to Reach):</strong>"
-                f"<div style='color:#e2e8f0; font-size:0.86rem; line-height:1.55; margin-top:6px;'>{_steps_html}</div>"
+                f"<div style='color:#26302a; font-size:0.86rem; line-height:1.55; margin-top:6px;'>{_steps_html}</div>"
                 f"</div>"
                 f"</div>",
                 unsafe_allow_html=True,
@@ -1597,56 +1597,56 @@ with tab_main_ask:
         dynamic_taxi_text = f"By Taxi / Careem: Takes ~{transit.get('drive_mins', 10)} mins, costs around <strong>AED {guide_taxi_aed:,.0f} (~{guide_taxi_home:,.2f} {home_currency})</strong>."
 
         blueprint_top_html = f"""
-    <div style='background:linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.95) 100%); border:2px solid #38bdf8; border-radius:18px; padding:22px; margin-top:14px; box-shadow:0 8px 32px rgba(56,189,248,0.15);'>
+    <div style='background:linear-gradient(135deg, #f4f5f2 0%, #eef1ec 100%); border:2px solid #006b3c; border-radius:18px; padding:22px; margin-top:14px; box-shadow:0 8px 32px rgba(56,189,248,0.15);'>
     <div style='display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;'>
     <div style='flex:1; min-width:300px;'>
     <div style='display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;'>
-    <span style='background:#38bdf8; color:#0f172a; font-size:0.75rem; font-weight:800; padding:4px 10px; border-radius:6px; letter-spacing:0.04em;'>{dynamic_price_badge}</span>
+    <span style='background:#006b3c; color:#0f172a; font-size:0.75rem; font-weight:800; padding:4px 10px; border-radius:6px; letter-spacing:0.04em;'>{dynamic_price_badge}</span>
     <span style='background:rgba(129,140,248,0.2); color:#a5b4fc; font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:6px;'>📍 {spot["emirate"]} · Spot #{spot["id"]}</span>
     <span style='background:rgba(52,211,153,0.15); color:#6ee7b7; font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:6px;'>⭐ {spot.get("rating", 4.9)} / 5.0</span>
-    <span style='background:rgba(251,191,36,0.15); color:#fbbf24; font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:6px;'>🕒 {timings}</span>
+    <span style='background:rgba(251,191,36,0.15); color:#b45309; font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:6px;'>🕒 {timings}</span>
     </div>
-    <h2 style='color:#f8fafc; margin:4px 0 8px 0; font-size:1.8rem; font-weight:800;'>{guide["title"]}</h2>
-    <div style='color:#cbd5e1; font-size:0.95rem; line-height:1.5; margin-bottom:12px;'>{guide["greeting"]}</div>
-    <div style='background:rgba(15,23,42,0.6); border-left:4px solid #38bdf8; padding:10px 14px; border-radius:6px; color:#e2e8f0; font-size:0.9rem;'>
+    <h2 style='color:#161b18; margin:4px 0 8px 0; font-size:1.8rem; font-weight:800;'>{guide["title"]}</h2>
+    <div style='color:#3f4b44; font-size:0.95rem; line-height:1.5; margin-bottom:12px;'>{guide["greeting"]}</div>
+    <div style='background:#f4f5f2; border-left:4px solid #006b3c; padding:10px 14px; border-radius:6px; color:#26302a; font-size:0.9rem;'>
     💡 <strong>Summary:</strong> {guide["what_it_is"]}
     </div>
     </div>
     <div style='width:320px; max-width:100%; border-radius:14px; overflow:hidden; position:relative; box-shadow:0 4px 16px rgba(0,0,0,0.4);'>
     <img src='{spot_img}' alt='{spot["name"]}' style='width:100%; height:180px; object-fit:cover; display:block;' onerror="this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/1280px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg'"/>
-    <div style='position:absolute; bottom:6px; left:6px; background:rgba(15,23,42,0.85); color:#38bdf8; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:4px;'>{spot_badge}</div>
+    <div style='position:absolute; bottom:6px; left:6px; background:#f4f5f2; color:#006b3c; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:4px;'>{spot_badge}</div>
     </div>
     </div>
     <div style='display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-top:16px;'>
-    <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px;'>
+    <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px;'>
     <div style='display:flex; align-items:center; gap:8px; margin-bottom:8px;'>
     <span style='font-size:1.2rem;'>🚇</span>
-    <strong style='color:#38bdf8; font-size:0.95rem;'>How to Reach / Travel</strong>
+    <strong style='color:#006b3c; font-size:0.95rem;'>How to Reach / Travel</strong>
     </div>
-    <div style='color:#cbd5e1; font-size:0.85rem; line-height:1.45; margin-bottom:8px;'>• {guide["how_to_reach_metro"]}</div>
-    <div style='color:#cbd5e1; font-size:0.85rem; line-height:1.45;'>• {dynamic_taxi_text}</div>
+    <div style='color:#3f4b44; font-size:0.85rem; line-height:1.45; margin-bottom:8px;'>• {guide["how_to_reach_metro"]}</div>
+    <div style='color:#3f4b44; font-size:0.85rem; line-height:1.45;'>• {dynamic_taxi_text}</div>
     </div>
-    <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(168,85,247,0.25); border-radius:12px; padding:14px;'>
+    <div style='background:#f4f5f2; border:1px solid rgba(168,85,247,0.25); border-radius:12px; padding:14px;'>
     <div style='display:flex; align-items:center; gap:8px; margin-bottom:8px;'>
     <span style='font-size:1.2rem;'>👗</span>
     <strong style='color:#c084fc; font-size:0.95rem;'>What to Wear & Rules</strong>
     </div>
-    <div style='color:#cbd5e1; font-size:0.85rem; line-height:1.45;'>• {guide["what_to_wear"]}</div>
-    <div style='color:#94a3b8; font-size:0.75rem; margin-top:6px;'>Modesty severity: <span style='color:#f87171; font-weight:700;'>{comp["severity"].upper()}</span></div>
+    <div style='color:#3f4b44; font-size:0.85rem; line-height:1.45;'>• {guide["what_to_wear"]}</div>
+    <div style='color:#525d56; font-size:0.75rem; margin-top:6px;'>Modesty severity: <span style='color:#f87171; font-weight:700;'>{comp["severity"].upper()}</span></div>
     </div>
-    <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(251,191,36,0.25); border-radius:12px; padding:14px;'>
+    <div style='background:#f4f5f2; border:1px solid rgba(251,191,36,0.25); border-radius:12px; padding:14px;'>
     <div style='display:flex; align-items:center; gap:8px; margin-bottom:8px;'>
     <span style='font-size:1.2rem;'>☀️</span>
-    <strong style='color:#fbbf24; font-size:0.95rem;'>Weather & Sun Safety</strong>
+    <strong style='color:#b45309; font-size:0.95rem;'>Weather & Sun Safety</strong>
     </div>
-    <div style='color:#cbd5e1; font-size:0.85rem; line-height:1.45;'>• {guide["sun_and_health"]}</div>
+    <div style='color:#3f4b44; font-size:0.85rem; line-height:1.45;'>• {guide["sun_and_health"]}</div>
     </div>
-    <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(239,68,68,0.25); border-radius:12px; padding:14px;'>
+    <div style='background:#f4f5f2; border:1px solid rgba(239,68,68,0.25); border-radius:12px; padding:14px;'>
     <div style='display:flex; align-items:center; gap:8px; margin-bottom:8px;'>
     <span style='font-size:1.2rem;'>⚖️</span>
     <strong style='color:#f87171; font-size:0.95rem;'>Avoid Fines & Street Smarts</strong>
     </div>
-    <div style='color:#cbd5e1; font-size:0.85rem; line-height:1.45;'>• {guide["street_smarts"]}</div>
+    <div style='color:#3f4b44; font-size:0.85rem; line-height:1.45;'>• {guide["street_smarts"]}</div>
     </div>
     </div>
     """
@@ -1665,37 +1665,37 @@ with tab_main_ask:
             b_info = get_eatery_brand_info(eat)
             eat_aed = float(eat["avg_cost_aed"])
             eat_home = convert_aed(eat_aed, home_currency, rate_mode)
-            eatery_html_cards.append(f"""<div style='background:rgba(15,23,42,0.7); border:1px solid rgba(148,163,184,0.2); border-radius:10px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;'>
+            eatery_html_cards.append(f"""<div style='background:#f4f5f2; border:1px solid rgba(148,163,184,0.2); border-radius:10px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;'>
     <div style='display:flex; align-items:center; gap:10px;'>
     <img src='{b_info["logo_url"]}' alt='{b_info["brand_name"]}' style='width:32px; height:32px; border-radius:6px; object-fit:contain; background:white; padding:2px;' onerror="this.src='https://www.google.com/s2/favicons?domain=mcdonalds.com&sz=128'"/>
     <div>
-    <strong style='color:#f8fafc; font-size:0.88rem;'>{b_info["brand_name"]}</strong>
-    <div style='color:#94a3b8; font-size:0.75rem;'>{eat["cuisine"]} · {eat["dietary"]}</div>
+    <strong style='color:#161b18; font-size:0.88rem;'>{b_info["brand_name"]}</strong>
+    <div style='color:#525d56; font-size:0.75rem;'>{eat["cuisine"]} · {eat["dietary"]}</div>
     </div>
     </div>
     <div style='text-align:right;'>
     <span style='color:#34d399; font-weight:700; font-size:0.88rem;'>AED {eat_aed:,.0f}</span>
-    <div style='font-size:0.72rem; color:#cbd5e1;'>~{eat_home:,.2f} {home_currency} / meal</div>
+    <div style='font-size:0.72rem; color:#3f4b44;'>~{eat_home:,.2f} {home_currency} / meal</div>
     </div>
     </div>""")
 
         eateries_block = "".join(eatery_html_cards)
 
         blueprint_bottom_html = f"""
-    <div style='background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.2); border-radius:14px; padding:16px 20px; margin-top:14px;'>
+    <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.2); border-radius:14px; padding:16px 20px; margin-top:14px;'>
     <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;'>
-    <strong style='color:#38bdf8; font-size:0.95rem;'>🍽️ Top Eateries Nearby (Verified Brand Logos & Average Meal Cost):</strong>
-    <span style='color:#94a3b8; font-size:0.75rem;'>All Halal certified · Walking distance</span>
+    <strong style='color:#006b3c; font-size:0.95rem;'>🍽️ Top Eateries Nearby (Verified Brand Logos & Average Meal Cost):</strong>
+    <span style='color:#525d56; font-size:0.75rem;'>All Halal certified · Walking distance</span>
     </div>
     <div style='display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px;'>
     {eateries_block}
     </div>
     </div>
     <div style='display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;'>
-    <a href='{gmaps_url}' target='_blank' style='background:#38bdf8; color:#0f172a; padding:10px 18px; border-radius:8px; font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;'>🧭 Open Route in Google Maps</a>
+    <a href='{gmaps_url}' target='_blank' style='background:#006b3c; color:#0f172a; padding:10px 18px; border-radius:8px; font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;'>🧭 Open Route in Google Maps</a>
     <a href='{careem_url}' target='_blank' style='background:#00eb89; color:#0f172a; padding:10px 18px; border-radius:8px; font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;'>🚕 Book Careem Ride to {spot["name"]}</a>
     <a href='{video_url}' target='_blank' style='background:rgba(239,68,68,0.15); border:1px solid #ef4444; color:#f87171; padding:10px 18px; border-radius:8px; font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;'>🎥 Watch 4K Video Tour</a>
-    <a href='tel:901' style='background:rgba(251,191,36,0.15); border:1px solid #fbbf24; color:#fbbf24; padding:10px 18px; border-radius:8px; font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;'>📞 24/7 Tourist Police SOS (901)</a>
+    <a href='tel:901' style='background:rgba(251,191,36,0.15); border:1px solid #b45309; color:#b45309; padding:10px 18px; border-radius:8px; font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;'>📞 24/7 Tourist Police SOS (901)</a>
     </div>
     </div>
     """
@@ -1706,10 +1706,10 @@ with tab_main_ask:
         # ─────────────────────────────────────────────────────────────
         with st.expander("🤖 View Autonomous Agent Reasoning Trace & Live Tool Execution Chain (for Evaluation & Tech Judges)", expanded=False):
             st.markdown("""
-            <div style='background:linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.9) 100%); border:1px solid rgba(129,140,248,0.35); border-radius:12px; padding:14px 18px; margin-bottom:14px;'>
+            <div style='background:linear-gradient(135deg, #f4f5f2 0%, #eef1ec 100%); border:1px solid rgba(129,140,248,0.35); border-radius:12px; padding:14px 18px; margin-bottom:14px;'>
                 <span style='background:#4f46e5; color:white; font-size:0.7rem; font-weight:800; padding:2px 8px; border-radius:4px;'>EVALUATION PIPELINE</span>
-                <h4 style='color:#f8fafc; margin:4px 0 2px 0;'>Deterministic 4-Tool Chain-of-Thought Execution Trace</h4>
-                <div style='color:#94a3b8; font-size:0.8rem;'>Natural Query ➔ Entity Parsing ➔ WeatherShield Gating ➔ TransitRouter & Tolls ➔ Modesty Auditor ➔ Budget Optimizer</div>
+                <h4 style='color:#161b18; margin:4px 0 2px 0;'>Deterministic 4-Tool Chain-of-Thought Execution Trace</h4>
+                <div style='color:#525d56; font-size:0.8rem;'>Natural Query ➔ Entity Parsing ➔ WeatherShield Gating ➔ TransitRouter & Tolls ➔ Modesty Auditor ➔ Budget Optimizer</div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -1737,8 +1737,8 @@ with tab_main_ask:
             with t_box1:
                 st.markdown("""
                 <div class='pulse-card' style='height:100%;'>
-                    <h4 style='color:#38bdf8; margin-top:0;'>🌡️ Tool 1: Weather Shield</h4>
-                    <p style='color:#94a3b8; font-size:0.8rem;'>Simulate any month and hour to test climate-aware gating:</p>
+                    <h4 style='color:#006b3c; margin-top:0;'>🌡️ Tool 1: Weather Shield</h4>
+                    <p style='color:#525d56; font-size:0.8rem;'>Simulate any month and hour to test climate-aware gating:</p>
                 </div>
                 """, unsafe_allow_html=True)
                 sb_month = st.selectbox("Month", [f"{m}: " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1] for m in range(1,13)], index=6, key="sb_month_select")
@@ -1746,7 +1746,7 @@ with tab_main_ask:
                 sb_hour = st.slider("Hour of Day", 0, 23, 14, key="sb_hour_select")
                 sb_w = weather_shield_analyze(month=sb_m_num, hour=sb_hour)
                 st.markdown(f"""
-                <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(56,189,248,0.2); border-radius:10px; padding:10px; font-size:0.82rem; margin-top:10px;'>
+                <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.2); border-radius:10px; padding:10px; font-size:0.82rem; margin-top:10px;'>
                     <strong>Temp:</strong> {sb_w['temp_c']}°C · <strong>Humidity:</strong> {sb_w['humidity_pct']}%<br/>
                     <strong>Severity:</strong> <span style='color:{"#ef4444" if not sb_w["outdoor_safe"] else "#10b981"}; font-weight:700;'>{sb_w['severity']}</span><br/>
                     <strong>Outdoor Safe:</strong> {'❌ NO (Midday Heat Warning)' if not sb_w['outdoor_safe'] else '✅ YES'}<br/>
@@ -1758,18 +1758,18 @@ with tab_main_ask:
                 st.markdown("""
                 <div class='pulse-card' style='height:100%;'>
                     <h4 style='color:#a5b4fc; margin-top:0;'>🧭 Tool 2: Transit & Toll Router</h4>
-                    <p style='color:#94a3b8; font-size:0.8rem;'>Verify automated Salik and Darb toll calculations:</p>
+                    <p style='color:#525d56; font-size:0.8rem;'>Verify automated Salik and Darb toll calculations:</p>
                 </div>
                 """, unsafe_allow_html=True)
                 sb_dest_spot = st.selectbox("Select Target Spot", [s["name"] for s in CATALOG[:20]], index=1, key="sb_dest_select")
                 sb_spot_obj = next(s for s in CATALOG if s["name"] == sb_dest_spot)
                 sb_t = transit_route_analyze(25.1972, 55.2744, sb_spot_obj["lat"], sb_spot_obj["lon"], sb_spot_obj["name"], sb_spot_obj["emirate"])
                 st.markdown(f"""
-                <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(129,140,248,0.2); border-radius:10px; padding:10px; font-size:0.82rem; margin-top:10px;'>
+                <div style='background:#f4f5f2; border:1px solid rgba(129,140,248,0.2); border-radius:10px; padding:10px; font-size:0.82rem; margin-top:10px;'>
                     <strong>Distance:</strong> {sb_t['distance_km']} km (Drive: ~{sb_t['drive_mins']}m)<br/>
                     <strong>Salik Tolls:</strong> {len(sb_t['salik_gates'])} gates (AED {sum(g['toll_aed'] for g in sb_t['salik_gates'])})<br/>
                     <strong>Darb Tolls:</strong> {len(sb_t['darb_gates'])} gates (AED {sum(g['toll_aed'] for g in sb_t['darb_gates'])})<br/>
-                    <strong>Total Tolls:</strong> <span style='color:#fbbf24; font-weight:700;'>AED {sb_t['total_tolls_aed']}</span><br/>
+                    <strong>Total Tolls:</strong> <span style='color:#b45309; font-weight:700;'>AED {sb_t['total_tolls_aed']}</span><br/>
                     <strong>AC Corridor:</strong> {'✅ Yes (' + sb_t['ac_bridge']['station'] + ')' if sb_t.get('has_climate_shield') else '❌ None'}
                 </div>
                 """, unsafe_allow_html=True)
@@ -1778,14 +1778,14 @@ with tab_main_ask:
                 st.markdown("""
                 <div class='pulse-card' style='height:100%;'>
                     <h4 style='color:#34d399; margin-top:0;'>🛡️ Tool 3: Compliance Auditor</h4>
-                    <p style='color:#94a3b8; font-size:0.8rem;'>Audit site-specific modesty laws and dry emirate rules:</p>
+                    <p style='color:#525d56; font-size:0.8rem;'>Audit site-specific modesty laws and dry emirate rules:</p>
                 </div>
                 """, unsafe_allow_html=True)
                 sb_comp_spot = st.selectbox("Inspect Venue", [s["name"] for s in CATALOG[128:145]], index=0, key="sb_comp_select")
                 sb_comp_obj = next(s for s in CATALOG if s["name"] == sb_comp_spot)
                 sb_c = compliance_audit(sb_comp_obj["name"], sb_comp_obj.get("venue_archetype", "default"), sb_comp_obj["emirate"])
                 st.markdown(f"""
-                <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(52,211,153,0.2); border-radius:10px; padding:10px; font-size:0.82rem; margin-top:10px;'>
+                <div style='background:#f4f5f2; border:1px solid rgba(52,211,153,0.2); border-radius:10px; padding:10px; font-size:0.82rem; margin-top:10px;'>
                     <strong>Emirate:</strong> {sb_c['emirate']} ({'🚫 DRY EMIRATE' if not sb_c['alcohol_legal'] else '✅ Licensed'})<br/>
                     <strong>Severity:</strong> <span style='font-weight:700;'>{sb_c['severity'].upper()}</span><br/>
                     <strong>Women:</strong> {sb_c['dress_code']['women'][:60]}...<br/>
@@ -1805,8 +1805,8 @@ with tab_main_explore:
         # Question 0: Multi-Emirate Selection
         st.markdown("""
         <div class='wizard-card' style='border-color:rgba(56,189,248,0.4);'>
-            <h4 style='color:#38bdf8; margin-top:0;'>📍 Step 1: Which Emirates do you want to visit?</h4>
-            <p style='color:#94a3b8; font-size:0.85rem;'>Select one or more Emirates. Your itinerary will be strictly filtered and balanced across your chosen destinations:</p>
+            <h4 style='color:#006b3c; margin-top:0;'>📍 Step 1: Which Emirates do you want to visit?</h4>
+            <p style='color:#525d56; font-size:0.85rem;'>Select one or more Emirates. Your itinerary will be strictly filtered and balanced across your chosen destinations:</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -1822,8 +1822,8 @@ with tab_main_explore:
         with col_q1:
             st.markdown("""
             <div class='wizard-card'>
-                <h4 style='color:#38bdf8; margin-top:0;'>💰 Step 2: Your budget per outing</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Choose your target attraction budget:</p>
+                <h4 style='color:#006b3c; margin-top:0;'>💰 Step 2: Your budget per outing</h4>
+                <p style='color:#525d56; font-size:0.85rem;'>Choose your target attraction budget:</p>
             </div>
             """, unsafe_allow_html=True)
             wiz_budget = st.radio(
@@ -1840,7 +1840,7 @@ with tab_main_explore:
             st.markdown("""
             <div class='wizard-card' style='margin-top:16px;'>
                 <h4 style='color:#818cf8; margin-top:0;'>🚇 Step 3: How will you travel?</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Select your preferred transit mode:</p>
+                <p style='color:#525d56; font-size:0.85rem;'>Select your preferred transit mode:</p>
             </div>
             """, unsafe_allow_html=True)
             wiz_travel = st.radio(
@@ -1858,7 +1858,7 @@ with tab_main_explore:
             st.markdown("""
             <div class='wizard-card'>
                 <h4 style='color:#34d399; margin-top:0;'>✨ Step 4: What interests you most?</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Select your primary interest and vibe:</p>
+                <p style='color:#525d56; font-size:0.85rem;'>Select your primary interest and vibe:</p>
             </div>
             """, unsafe_allow_html=True)
             wiz_interest = st.radio(
@@ -1877,7 +1877,7 @@ with tab_main_explore:
             st.markdown("""
             <div class='wizard-card' style='margin-top:16px;'>
                 <h4 style='color:#f472b6; margin-top:0;'>⏳ Step 5: How long do you have?</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Select total trip duration:</p>
+                <p style='color:#525d56; font-size:0.85rem;'>Select total trip duration:</p>
             </div>
             """, unsafe_allow_html=True)
             wiz_duration = st.select_slider(
@@ -1891,7 +1891,7 @@ with tab_main_explore:
             st.markdown("""
             <div class='wizard-card' style='margin-top:16px;'>
                 <h4 style='color:#facc15; margin-top:0;'>⭐ Step 6: Priority & Must-Visit Filter</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Ensure once-in-a-lifetime icons (Ferrari World, Burj Khalifa, Grand Mosque, Louvre, Jebel Jais) appear first:</p>
+                <p style='color:#525d56; font-size:0.85rem;'>Ensure once-in-a-lifetime icons (Ferrari World, Burj Khalifa, Grand Mosque, Louvre, Jebel Jais) appear first:</p>
             </div>
             """, unsafe_allow_html=True)
             wiz_must_visit = st.checkbox("⭐ Prioritize Must-Visit / Iconic Places First", value=True, key="wiz_must_visit_chk")
@@ -2005,7 +2005,7 @@ with tab_main_explore:
             for day_idx, (day_em, day_spots) in enumerate(day_schedule, start=1):
                 day_cost = sum(s["price_aed"] for s in day_spots)
                 day_cost_home = convert_aed(day_cost, home_currency, rate_mode)
-                st.markdown(f"#### 📅 Day {day_idx}: {day_em} Exploring · <span style='font-size:0.95rem; color:#38bdf8;'>Day Total: {day_cost:.0f} AED (~{day_cost_home:.2f} {home_currency})</span>", unsafe_allow_html=True)
+                st.markdown(f"#### 📅 Day {day_idx}: {day_em} Exploring · <span style='font-size:0.95rem; color:#006b3c;'>Day Total: {day_cost:.0f} AED (~{day_cost_home:.2f} {home_currency})</span>", unsafe_allow_html=True)
 
                 for s in day_spots:
                     cost_str = "FREE" if s['price_aed'] == 0 else f"{s['price_aed']} AED (~{convert_aed(s['price_aed'], home_currency, rate_mode):.2f} {home_currency})"
@@ -2021,9 +2021,9 @@ with tab_main_explore:
                                 <a href="{spot_intel['google_maps_photos_url']}" target="_blank" title="Click for live Google Photos & 360° Street View for {s['name']}">
                                     <img src="{spot_intel['image_url']}" alt="{s['name']}" style='width:180px; height:115px; object-fit:cover; border-radius:12px; border:1px solid rgba(56,189,248,0.3); transition:transform 0.2s;' />
                                 </a>
-                                <div style='font-size:0.68rem; color:#94a3b8; margin-top:4px; text-align:center;'>
+                                <div style='font-size:0.68rem; color:#525d56; margin-top:4px; text-align:center;'>
                                     {spot_intel['source_label']}<br/>
-                                    <span style='color:#38bdf8;'>Tap photo for Google 360°</span>
+                                    <span style='color:#006b3c;'>Tap photo for Google 360°</span>
                                 </div>
                             </div>
                             <div style='flex:1; min-width:260px;'>
@@ -2033,17 +2033,17 @@ with tab_main_explore:
                                         <span class='badge badge-emirate'>{s['emirate']}</span>
                                         <span class='badge badge-category'>{s['category']}</span>
                                         <span class='badge badge-tier-{s['budget_tier'].lower()[:4]}'>{s['budget_tier']}</span>
-                                        <h3 style='margin: 6px 0 2px 0; color:#f8fafc;'>{s['name']}</h3>
+                                        <h3 style='margin: 6px 0 2px 0; color:#161b18;'>{s['name']}</h3>
                                     </div>
                                     <div style='text-align:right;'>
-                                        <div style='font-size:1.15rem; font-weight:700; color:#38bdf8;'>{cost_str}</div>
+                                        <div style='font-size:1.15rem; font-weight:700; color:#006b3c;'>{cost_str}</div>
                                         <div class='stars'>{'★' * int(s['rating'])} {s['rating']}</div>
                                     </div>
                                 </div>
-                                <p style='color:#cbd5e1; font-size:0.92rem; margin:6px 0;'>{s['description']}</p>
-                                <div style='background:rgba(15,23,42,0.6); padding:8px 12px; border-radius:8px; margin-top:6px;'>
+                                <p style='color:#3f4b44; font-size:0.92rem; margin:6px 0;'>{s['description']}</p>
+                                <div style='background:#f4f5f2; padding:8px 12px; border-radius:8px; margin-top:6px;'>
                                     <div style='font-size:0.83rem; color:#93c5fd;'>🚇 <strong>Transit:</strong> {s['transit_easiest']}</div>
-                                    <div style='font-size:0.83rem; color:#fdba74; margin-top:2px;'>🛡️ <strong>Etiquette:</strong> {s['etiquette_badge']}</div>
+                                    <div style='font-size:0.83rem; color:#9a3412; margin-top:2px;'>🛡️ <strong>Etiquette:</strong> {s['etiquette_badge']}</div>
                                 </div>
                             </div>
                         </div>
@@ -2057,7 +2057,7 @@ with tab_main_explore:
                             <a href="{spot_intel['google_maps_photos_url']}" target="_blank" class='nav-app-btn' style='background:linear-gradient(135deg, #1a73e8 0%, #1557b0 100%); color:white !important; border:1px solid #4285f4; font-weight:600;'>
                                 📸 Google Verified Photos & 360°
                             </a>
-                            <a href="{spot_intel['google_images_url']}" target="_blank" class='nav-app-btn' style='background:rgba(30,41,59,0.85); color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
+                            <a href="{spot_intel['google_images_url']}" target="_blank" class='nav-app-btn' style='background:#eef1ec; color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
                                 🔍 Google Images
                             </a>
                         </div>
@@ -2106,15 +2106,15 @@ with tab_main_explore:
                                 b_info = get_eatery_brand_info(em_item)
                                 diet_str = "🌱 Strictly Veg" if em_item["dietary"] == "Strictly Vegetarian" else "🍗 Veg & Non-Veg"
                                 st.markdown(f"""
-                                <div style='display:flex; align-items:center; gap:10px; margin:6px 0; padding:6px 12px; background:rgba(15,23,42,0.5); border-radius:8px; border:1px solid rgba(56,189,248,0.15);'>
+                                <div style='display:flex; align-items:center; gap:10px; margin:6px 0; padding:6px 12px; background:#f4f5f2; border-radius:8px; border:1px solid rgba(56,189,248,0.15);'>
                                     <div style='width:32px; height:32px; border-radius:8px; background:#0f172a; border:1px solid rgba(56,189,248,0.25); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; padding:2px;'>
                                         <img src="{b_info['logo_url']}" alt="{b_info['brand_name']}" style='max-width:100%; max-height:100%; object-fit:contain;' />
                                     </div>
                                     <div style='flex:1; min-width:180px;'>
-                                        <span style='font-size:0.75rem; color:#38bdf8; font-weight:700;'>🏷️ {b_info['brand_name']}</span>
-                                        <strong style='color:#f8fafc; margin-left:6px;'>{em_item['eatery']}</strong> ({em_item['cuisine']}) — <span style='color:#38bdf8; font-weight:700;'>~{em_item['avg_cost_aed']} AED</span> · <span style='color:#94a3b8; font-size:0.82rem;'>{diet_str} · {em_item['rating_status']}</span>
+                                        <span style='font-size:0.75rem; color:#006b3c; font-weight:700;'>🏷️ {b_info['brand_name']}</span>
+                                        <strong style='color:#161b18; margin-left:6px;'>{em_item['eatery']}</strong> ({em_item['cuisine']}) — <span style='color:#006b3c; font-weight:700;'>~{em_item['avg_cost_aed']} AED</span> · <span style='color:#525d56; font-size:0.82rem;'>{diet_str} · {em_item['rating_status']}</span>
                                     </div>
-                                    <a href='{b_info['maps_url']}' target='_blank' style='font-size:0.75rem; color:#38bdf8; text-decoration:none; background:rgba(56,189,248,0.1); padding:4px 8px; border-radius:6px; border:1px solid rgba(56,189,248,0.2);'>📍 Maps</a>
+                                    <a href='{b_info['maps_url']}' target='_blank' style='font-size:0.75rem; color:#006b3c; text-decoration:none; background:rgba(56,189,248,0.1); padding:4px 8px; border-radius:6px; border:1px solid rgba(56,189,248,0.2);'>📍 Maps</a>
                                 </div>
                                 """, unsafe_allow_html=True)
 
@@ -2156,18 +2156,18 @@ with tab_main_explore:
         lay_col1, lay_col2 = st.columns([3, 2])
         with lay_col1:
             st.markdown("""
-            <div style='background:linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.9) 100%); border:1px solid rgba(56,189,248,0.3); border-radius:14px; padding:16px 20px;'>
+            <div style='background:linear-gradient(135deg, #f4f5f2 0%, #eef1ec 100%); border:1px solid rgba(56,189,248,0.3); border-radius:14px; padding:16px 20px;'>
                 <div style='display:flex; align-items:center; gap:10px;'>
                     <span style='font-size:1.8rem;'>🛂</span>
                     <div>
-                        <h4 style='color:#38bdf8; margin:0;'>UAE Visa-on-Arrival Protocol</h4>
-                        <div style='color:#cbd5e1; font-size:0.85rem; margin-top:2px;'>
+                        <h4 style='color:#006b3c; margin:0;'>UAE Visa-on-Arrival Protocol</h4>
+                        <div style='color:#3f4b44; font-size:0.85rem; margin-top:2px;'>
                             Passports from <strong>96 nationalities</strong> receive a <strong>FREE 30-day visa on arrival</strong> at DXB & AUH smart gates. Passport must have 6+ months validity.
                         </div>
                     </div>
                 </div>
                 <div style='display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;'>
-                    <a href='https://u.ae/en/information-and-services/visa-and-emirates-id/do-you-need-an-entry-permit-or-a-visa-to-enter-the-uae' target='_blank' style='background:rgba(56,189,248,0.15); color:#38bdf8; padding:5px 12px; border-radius:6px; font-size:0.75rem; text-decoration:none; font-weight:600;'>
+                    <a href='https://u.ae/en/information-and-services/visa-and-emirates-id/do-you-need-an-entry-permit-or-a-visa-to-enter-the-uae' target='_blank' style='background:rgba(56,189,248,0.15); color:#006b3c; padding:5px 12px; border-radius:6px; font-size:0.75rem; text-decoration:none; font-weight:600;'>
                         🌐 Verify Nationality Eligibility (Official UAE Gov Portal)
                     </a>
                 </div>
@@ -2188,9 +2188,9 @@ with tab_main_explore:
                     • <strong>Security Buffer:</strong> Return 3 hours before international departure.
                 """
             st.markdown(f"""
-            <div style='background:linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.9) 100%); border:1px solid rgba(129,140,248,0.3); border-radius:14px; padding:16px 20px;'>
+            <div style='background:linear-gradient(135deg, #f4f5f2 0%, #eef1ec 100%); border:1px solid rgba(129,140,248,0.3); border-radius:14px; padding:16px 20px;'>
                 <h4 style='color:#818cf8; margin:0;'>🧳 Luggage & Terminal Express ({airport_code})</h4>
-                <div style='color:#cbd5e1; font-size:0.85rem; margin-top:4px; line-height:1.4;'>
+                <div style='color:#3f4b44; font-size:0.85rem; margin-top:4px; line-height:1.4;'>
                     {hub_logistics_html}
                 </div>
             </div>
@@ -2209,12 +2209,12 @@ with tab_main_explore:
                     <div style='display:flex; align-items:center; gap:10px;'>
                         <span style='font-size:1.6rem;'>{phase['icon']}</span>
                         <div>
-                            <h4 style='color:#f8fafc; margin:0;'>{phase['phase']}</h4>
-                            <span style='color:#38bdf8; font-size:0.8rem; font-weight:700;'>{phase['time']} ({phase['duration_mins']} mins)</span>
+                            <h4 style='color:#161b18; margin:0;'>{phase['phase']}</h4>
+                            <span style='color:#006b3c; font-size:0.8rem; font-weight:700;'>{phase['time']} ({phase['duration_mins']} mins)</span>
                         </div>
                     </div>
                 </div>
-                <div style='color:#cbd5e1; font-size:0.88rem; line-height:1.6;'>
+                <div style='color:#3f4b44; font-size:0.88rem; line-height:1.6;'>
                     {''.join(f'<div style=\"margin:4px 0;\">• {step}</div>' for step in phase['steps'])}
                 </div>
             </div>
@@ -2233,19 +2233,19 @@ with tab_main_explore:
             st.markdown(f"""
             <div class='pulse-card' style='text-align:center;'>
                 <div style='color:#34d399; font-size:0.8rem; font-weight:700;'>🟢 ULTRA-BUDGET</div>
-                <div style='font-size:1.6rem; font-weight:800; color:#f8fafc; margin:6px 0;'>AED {b_est['ultra_budget_aed']}</div>
-                <div style='color:#94a3b8; font-size:0.75rem;'>~{convert_aed(b_est['ultra_budget_aed'], home_curr, r_mode):.2f} {home_curr}</div>
-                <div style='color:#cbd5e1; font-size:0.75rem; margin-top:6px;'>{ultra_desc}</div>
+                <div style='font-size:1.6rem; font-weight:800; color:#161b18; margin:6px 0;'>AED {b_est['ultra_budget_aed']}</div>
+                <div style='color:#525d56; font-size:0.75rem;'>~{convert_aed(b_est['ultra_budget_aed'], home_curr, r_mode):.2f} {home_curr}</div>
+                <div style='color:#3f4b44; font-size:0.75rem; margin-top:6px;'>{ultra_desc}</div>
             </div>
             """, unsafe_allow_html=True)
 
         with b_col2:
             st.markdown(f"""
             <div class='pulse-card' style='text-align:center; border-color:rgba(56,189,248,0.5);'>
-                <div style='color:#38bdf8; font-size:0.8rem; font-weight:700;'>🔵 MODERATE (RECOMMENDED)</div>
-                <div style='font-size:1.6rem; font-weight:800; color:#38bdf8; margin:6px 0;'>AED {b_est['moderate_aed']}</div>
-                <div style='color:#94a3b8; font-size:0.75rem;'>~{convert_aed(b_est['moderate_aed'], home_curr, r_mode):.2f} {home_curr}</div>
-                <div style='color:#cbd5e1; font-size:0.75rem; margin-top:6px;'>Burj/Louvre Ticket + Careem Hops + Casual Dining</div>
+                <div style='color:#006b3c; font-size:0.8rem; font-weight:700;'>🔵 MODERATE (RECOMMENDED)</div>
+                <div style='font-size:1.6rem; font-weight:800; color:#006b3c; margin:6px 0;'>AED {b_est['moderate_aed']}</div>
+                <div style='color:#525d56; font-size:0.75rem;'>~{convert_aed(b_est['moderate_aed'], home_curr, r_mode):.2f} {home_curr}</div>
+                <div style='color:#3f4b44; font-size:0.75rem; margin-top:6px;'>Burj/Louvre Ticket + Careem Hops + Casual Dining</div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -2254,8 +2254,8 @@ with tab_main_explore:
             <div class='pulse-card' style='text-align:center;'>
                 <div style='color:#f59e0b; font-size:0.8rem; font-weight:700;'>🟡 PREMIUM SPRINT</div>
                 <div style='font-size:1.6rem; font-weight:800; color:#f59e0b; margin:6px 0;'>AED {b_est['premium_aed']}</div>
-                <div style='color:#94a3b8; font-size:0.75rem;'>~{convert_aed(b_est['premium_aed'], home_curr, r_mode):.2f} {home_curr}</div>
-                <div style='color:#cbd5e1; font-size:0.75rem; margin-top:6px;'>Fast-Track VIP + Private Chauffeur + Fine Dining</div>
+                <div style='color:#525d56; font-size:0.75rem;'>~{convert_aed(b_est['premium_aed'], home_curr, r_mode):.2f} {home_curr}</div>
+                <div style='color:#3f4b44; font-size:0.75rem; margin-top:6px;'>Fast-Track VIP + Private Chauffeur + Fine Dining</div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -2305,13 +2305,13 @@ with tab_main_explore:
         <div style='background:rgba(244,114,182,0.1); border:1px solid rgba(244,114,182,0.3); border-radius:12px; padding:14px 18px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;'>
             <div>
                 <strong style='color:#f472b6; font-size:1.05rem;'>🗺️ Official Dubai Mall Digital Map & Directory</strong>
-                <div style='color:#cbd5e1; font-size:0.85rem;'>Access live store-by-store indoor wayfinding and real-time event listings directly:</div>
+                <div style='color:#3f4b44; font-size:0.85rem;'>Access live store-by-store indoor wayfinding and real-time event listings directly:</div>
             </div>
             <div style='margin-top:6px;'>
                 <a href="https://thedubaimall.com/en/maps" target="_blank" class='nav-app-btn' style='background:#ec4899; color:white;'>
                     📍 Live Indoor Mall Map
                 </a>
-                <a href="https://thedubaimall.com/en/entertain" target="_blank" class='nav-app-btn' style='background:rgba(30,41,59,0.8); color:#f472b6; border:1px solid #ec4899;'>
+                <a href="https://thedubaimall.com/en/entertain" target="_blank" class='nav-app-btn' style='background:#eef1ec; color:#f472b6; border:1px solid #ec4899;'>
                     🎭 All Entertainment
                 </a>
             </div>
@@ -2335,7 +2335,7 @@ with tab_main_explore:
                             <a href="{p['google_maps_photos_url']}" target="_blank" title="Click for live Google Photos & 360° Street View for {p['name']}">
                                 <img src="{p['image_url']}" alt="{p['name']}" style='width:180px; height:115px; object-fit:cover; border-radius:12px; border:1px solid rgba(236,72,153,0.3); transition:transform 0.2s;' />
                             </a>
-                            <div style='font-size:0.68rem; color:#94a3b8; margin-top:4px; text-align:center;'>
+                            <div style='font-size:0.68rem; color:#525d56; margin-top:4px; text-align:center;'>
                                 🏛️ Official Experience Visual<br/>
                                 <span style='color:#ec4899;'>Tap for Google 360°</span>
                             </div>
@@ -2345,16 +2345,16 @@ with tab_main_explore:
                                 <div>
                                     <span class='badge' style='background:rgba(236,72,153,0.2); color:#f472b6; border:1px solid rgba(236,72,153,0.4);'>{p['category']}</span>
                                     <span class='badge badge-emirate'>📍 {p['floor']}</span>
-                                    <h3 style='margin: 8px 0 4px 0; color:#f8fafc;'>{p['name']}</h3>
+                                    <h3 style='margin: 8px 0 4px 0; color:#161b18;'>{p['name']}</h3>
                                 </div>
                                 <div style='text-align:right;'>
-                                    <div style='font-size:1.2rem; font-weight:700; color:#38bdf8;'>From {p['price_aed']} AED</div>
-                                    <div style='font-size:0.8rem; color:#94a3b8;'>~{p_cost_home:.2f} {home_currency}</div>
+                                    <div style='font-size:1.2rem; font-weight:700; color:#006b3c;'>From {p['price_aed']} AED</div>
+                                    <div style='font-size:0.8rem; color:#525d56;'>~{p_cost_home:.2f} {home_currency}</div>
                                     <div class='stars'>{'★' * int(p['rating'])} {p['rating']}</div>
                                 </div>
                             </div>
-                            <p style='color:#cbd5e1; font-size:0.95rem; margin:8px 0;'>{p['highlights']}</p>
-                            <div style='font-size:0.85rem; color:#94a3b8; margin-top:6px;'>
+                            <p style='color:#3f4b44; font-size:0.95rem; margin:8px 0;'>{p['highlights']}</p>
+                            <div style='font-size:0.85rem; color:#525d56; margin-top:6px;'>
                                 👥 <strong>Best For:</strong> {p['best_for']}
                             </div>
                         </div>
@@ -2369,7 +2369,7 @@ with tab_main_explore:
                         <a href="{p['google_maps_photos_url']}" target="_blank" class='nav-app-btn' style='background:linear-gradient(135deg, #1a73e8 0%, #1557b0 100%); color:white !important; border:1px solid #4285f4; font-weight:600;'>
                             📸 Google Verified Photos & 360°
                         </a>
-                        <a href="{p['google_images_url']}" target="_blank" class='nav-app-btn' style='background:rgba(30,41,59,0.85); color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
+                        <a href="{p['google_images_url']}" target="_blank" class='nav-app-btn' style='background:#eef1ec; color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
                             🔍 Google Images
                         </a>
                     </div>
@@ -2386,7 +2386,7 @@ with tab_main_explore:
                             <a href="{f['google_maps_photos_url']}" target="_blank" title="Click for live Google Photos & 360° Street View for {f['name']}">
                                 <img src="{f['image_url']}" alt="{f['name']}" style='width:180px; height:115px; object-fit:cover; border-radius:12px; border:1px solid rgba(52,211,153,0.3); transition:transform 0.2s;' />
                             </a>
-                            <div style='font-size:0.68rem; color:#94a3b8; margin-top:4px; text-align:center;'>
+                            <div style='font-size:0.68rem; color:#525d56; margin-top:4px; text-align:center;'>
                                 🆓 100% Free Public Highlight<br/>
                                 <span style='color:#34d399;'>Tap for Google 360°</span>
                             </div>
@@ -2397,14 +2397,14 @@ with tab_main_explore:
                                     <span class='badge badge-free'>100% FREE</span>
                                     <span class='badge' style='background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3);'>{f['category']}</span>
                                     <span class='badge badge-emirate'>📍 {f['floor']}</span>
-                                    <h3 style='margin: 8px 0 4px 0; color:#f8fafc;'>{f['name']}</h3>
+                                    <h3 style='margin: 8px 0 4px 0; color:#161b18;'>{f['name']}</h3>
                                 </div>
                                 <div style='text-align:right;'>
                                     <div class='stars'>{'★' * int(f['rating'])} {f['rating']}</div>
                                 </div>
                             </div>
-                            <p style='color:#cbd5e1; font-size:0.95rem; margin:8px 0;'>{f['highlights']}</p>
-                            <div style='background:rgba(15,23,42,0.6); padding:10px 14px; border-radius:8px; font-size:0.85rem;'>
+                            <p style='color:#3f4b44; font-size:0.95rem; margin:8px 0;'>{f['highlights']}</p>
+                            <div style='background:#f4f5f2; padding:10px 14px; border-radius:8px; font-size:0.85rem;'>
                                 <div>⏰ <strong>Timings:</strong> {f['timings']}</div>
                                 <div style='margin-top:4px; color:#6ee7b7;'>💡 <strong>Visitor Tip:</strong> {f['tip']}</div>
                             </div>
@@ -2417,7 +2417,7 @@ with tab_main_explore:
                         <a href="{f['google_maps_photos_url']}" target="_blank" class='nav-app-btn' style='background:linear-gradient(135deg, #1a73e8 0%, #1557b0 100%); color:white !important; border:1px solid #4285f4; font-weight:600;'>
                             📸 Google Verified Photos & 360°
                         </a>
-                        <a href="{f['google_images_url']}" target="_blank" class='nav-app-btn' style='background:rgba(30,41,59,0.85); color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
+                        <a href="{f['google_images_url']}" target="_blank" class='nav-app-btn' style='background:#eef1ec; color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
                             🔍 Google Images
                         </a>
                     </div>
@@ -2536,9 +2536,9 @@ with tab_main_explore:
                         <a href="{spot_intel['google_maps_photos_url']}" target="_blank" title="Click for live Google Photos & 360° Street View for {s['name']}">
                             <img src="{spot_intel['image_url']}" alt="{s['name']}" style='width:180px; height:115px; object-fit:cover; border-radius:12px; border:1px solid rgba(56,189,248,0.3); transition:transform 0.2s;' />
                         </a>
-                        <div style='font-size:0.68rem; color:#94a3b8; margin-top:4px; text-align:center;'>
+                        <div style='font-size:0.68rem; color:#525d56; margin-top:4px; text-align:center;'>
                             {spot_intel['source_label']}<br/>
-                            <span style='color:#38bdf8;'>Tap photo for Google 360°</span>
+                            <span style='color:#006b3c;'>Tap photo for Google 360°</span>
                         </div>
                     </div>
                     <div style='flex:1; min-width:260px;'>
@@ -2548,17 +2548,17 @@ with tab_main_explore:
                                 <span class='badge badge-emirate'>{s['emirate']}</span>
                                 <span class='badge badge-category'>{s['category']}</span>
                                 <span class='badge badge-tier-{s['budget_tier'].lower()[:4]}'>{s['budget_tier']}</span>
-                                <h3 style='margin: 6px 0 2px 0; color:#f8fafc;'>{s['name']}</h3>
+                                <h3 style='margin: 6px 0 2px 0; color:#161b18;'>{s['name']}</h3>
                             </div>
                             <div style='text-align:right;'>
-                                <div style='font-size:1.15rem; font-weight:700; color:#38bdf8;'>{cost_str}</div>
+                                <div style='font-size:1.15rem; font-weight:700; color:#006b3c;'>{cost_str}</div>
                                 <div class='stars'>{'★' * int(s['rating'])} {s['rating']}</div>
                             </div>
                         </div>
-                        <p style='color:#cbd5e1; font-size:0.92rem; margin:6px 0;'>{s['description']}</p>
-                        <div style='background:rgba(15,23,42,0.6); padding:8px 12px; border-radius:8px; margin-top:6px;'>
+                        <p style='color:#3f4b44; font-size:0.92rem; margin:6px 0;'>{s['description']}</p>
+                        <div style='background:#f4f5f2; padding:8px 12px; border-radius:8px; margin-top:6px;'>
                             <div style='font-size:0.83rem; color:#93c5fd;'>🚇 <strong>Transit:</strong> {s['transit_easiest']}</div>
-                            <div style='font-size:0.83rem; color:#fdba74; margin-top:2px;'>🛡️ <strong>Etiquette:</strong> {s['etiquette_badge']}</div>
+                            <div style='font-size:0.83rem; color:#9a3412; margin-top:2px;'>🛡️ <strong>Etiquette:</strong> {s['etiquette_badge']}</div>
                         </div>
                     </div>
                 </div>
@@ -2572,7 +2572,7 @@ with tab_main_explore:
                     <a href="{spot_intel['google_maps_photos_url']}" target="_blank" class='nav-app-btn' style='background:linear-gradient(135deg, #1a73e8 0%, #1557b0 100%); color:white !important; border:1px solid #4285f4; font-weight:600;'>
                         📸 Google Verified Photos & 360°
                     </a>
-                    <a href="{spot_intel['google_images_url']}" target="_blank" class='nav-app-btn' style='background:rgba(30,41,59,0.85); color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
+                    <a href="{spot_intel['google_images_url']}" target="_blank" class='nav-app-btn' style='background:#eef1ec; color:#93c5fd !important; border:1px solid rgba(56,189,248,0.3); font-weight:600;'>
                         🔍 Google Images
                     </a>
                     <a href="https://wego.here.com/directions/drive/mylocation/{s['lat']},{s['lon']}" target="_blank" class='nav-app-btn btn-here'>
@@ -2624,15 +2624,15 @@ with tab_main_explore:
                         b_info = get_eatery_brand_info(em_item)
                         diet_str = "🌱 Strictly Veg" if em_item["dietary"] == "Strictly Vegetarian" else "🍗 Veg & Non-Veg"
                         st.markdown(f"""
-                        <div style='display:flex; align-items:center; gap:10px; margin:6px 0; padding:6px 12px; background:rgba(15,23,42,0.5); border-radius:8px; border:1px solid rgba(56,189,248,0.15);'>
+                        <div style='display:flex; align-items:center; gap:10px; margin:6px 0; padding:6px 12px; background:#f4f5f2; border-radius:8px; border:1px solid rgba(56,189,248,0.15);'>
                             <div style='width:32px; height:32px; border-radius:8px; background:#0f172a; border:1px solid rgba(56,189,248,0.25); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; padding:2px;'>
                                 <img src="{b_info['logo_url']}" alt="{b_info['brand_name']}" style='max-width:100%; max-height:100%; object-fit:contain;' />
                             </div>
                             <div style='flex:1; min-width:180px;'>
-                                <span style='font-size:0.75rem; color:#38bdf8; font-weight:700;'>🏷️ {b_info['brand_name']}</span>
-                                <strong style='color:#f8fafc; margin-left:6px;'>{em_item['eatery']}</strong> ({em_item['cuisine']}) — <span style='color:#38bdf8; font-weight:700;'>~{em_item['avg_cost_aed']} AED</span> · <span style='color:#94a3b8; font-size:0.82rem;'>{diet_str} · {em_item['rating_status']}</span>
+                                <span style='font-size:0.75rem; color:#006b3c; font-weight:700;'>🏷️ {b_info['brand_name']}</span>
+                                <strong style='color:#161b18; margin-left:6px;'>{em_item['eatery']}</strong> ({em_item['cuisine']}) — <span style='color:#006b3c; font-weight:700;'>~{em_item['avg_cost_aed']} AED</span> · <span style='color:#525d56; font-size:0.82rem;'>{diet_str} · {em_item['rating_status']}</span>
                             </div>
-                            <a href='{b_info['maps_url']}' target='_blank' style='font-size:0.75rem; color:#38bdf8; text-decoration:none; background:rgba(56,189,248,0.1); padding:4px 8px; border-radius:6px; border:1px solid rgba(56,189,248,0.2);'>📍 Maps</a>
+                            <a href='{b_info['maps_url']}' target='_blank' style='font-size:0.75rem; color:#006b3c; text-decoration:none; background:rgba(56,189,248,0.1); padding:4px 8px; border-radius:6px; border:1px solid rgba(56,189,248,0.2);'>📍 Maps</a>
                         </div>
                         """, unsafe_allow_html=True)
 
@@ -2750,13 +2750,13 @@ with tab_main_explore:
 
             for (em, landmark), items in grouped_by_landmark.items():
                 st.markdown(f"""
-                <div style='background:rgba(30,41,59,0.7); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px 18px; margin:16px 0 10px 0;'>
+                <div style='background:#eef1ec; border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px 18px; margin:16px 0 10px 0;'>
                     <div style='display:flex; justify-content:space-between; align-items:center;'>
                         <div>
                             <span class='badge badge-emirate'>{em}</span>
-                            <strong style='font-size:1.15rem; color:#f8fafc; margin-left:8px;'>📍 {landmark}</strong>
+                            <strong style='font-size:1.15rem; color:#161b18; margin-left:8px;'>📍 {landmark}</strong>
                         </div>
-                        <span style='color:#94a3b8; font-size:0.85rem;'>{len(items)} nearby eateries</span>
+                        <span style='color:#525d56; font-size:0.85rem;'>{len(items)} nearby eateries</span>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
@@ -2764,7 +2764,7 @@ with tab_main_explore:
                 for e in items:
                     b_info = get_eatery_brand_info(e)
                     cost_home = convert_aed(e['avg_cost_aed'], home_currency, rate_mode)
-                    diet_badge = "<span class='badge' style='background:rgba(34,197,94,0.2); color:#4ade80; border:1px solid rgba(34,197,94,0.4);'>🌱 Strictly Vegetarian</span>" if e['dietary'] == "Strictly Vegetarian" else "<span class='badge' style='background:rgba(148,163,184,0.15); color:#cbd5e1; border:1px solid rgba(148,163,184,0.3);'>🍗 Veg & Non-Veg</span>"
+                    diet_badge = "<span class='badge' style='background:rgba(34,197,94,0.2); color:#4ade80; border:1px solid rgba(34,197,94,0.4);'>🌱 Strictly Vegetarian</span>" if e['dietary'] == "Strictly Vegetarian" else "<span class='badge' style='background:rgba(148,163,184,0.15); color:#3f4b44; border:1px solid rgba(148,163,184,0.3);'>🍗 Veg & Non-Veg</span>"
 
                     st.markdown(f"""
                     <div class='pulse-card' style='margin:8px 0; padding:14px 18px;'>
@@ -2775,18 +2775,18 @@ with tab_main_explore:
                                 </div>
                                 <div>
                                     <div style='display:flex; gap:6px; align-items:center; flex-wrap:wrap;'>
-                                        <span class='badge' style='background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-size:0.75rem; font-weight:700;'>🏷️ {b_info['brand_name']}</span>
+                                        <span class='badge' style='background:rgba(56,189,248,0.15); color:#006b3c; border:1px solid rgba(56,189,248,0.3); font-size:0.75rem; font-weight:700;'>🏷️ {b_info['brand_name']}</span>
                                         <span class='badge badge-category'>{e['category']}</span>
                                         {diet_badge}
-                                        <span class='badge' style='background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);'>⭐ {e['rating_status']}</span>
+                                        <span class='badge' style='background:rgba(245,158,11,0.18); color:#b45309; border:1px solid rgba(245,158,11,0.35);'>⭐ {e['rating_status']}</span>
                                     </div>
-                                    <h4 style='margin:6px 0 2px 0; color:#f8fafc; font-size:1.05rem;'>{e['eatery']}</h4>
-                                    <div style='color:#94a3b8; font-size:0.85rem;'>🍴 {e['cuisine']}</div>
+                                    <h4 style='margin:6px 0 2px 0; color:#161b18; font-size:1.05rem;'>{e['eatery']}</h4>
+                                    <div style='color:#525d56; font-size:0.85rem;'>🍴 {e['cuisine']}</div>
                                 </div>
                             </div>
                             <div style='text-align:right;'>
-                                <div style='font-size:1.15rem; font-weight:800; color:#38bdf8;'>~{e['avg_cost_aed']} AED</div>
-                                <div style='font-size:0.8rem; color:#94a3b8;'>~{cost_home:.2f} {home_currency} / person</div>
+                                <div style='font-size:1.15rem; font-weight:800; color:#006b3c;'>~{e['avg_cost_aed']} AED</div>
+                                <div style='font-size:0.8rem; color:#525d56;'>~{cost_home:.2f} {home_currency} / person</div>
                                 <div style='margin-top:6px;'>
                                     <a href='{b_info['maps_url']}' target='_blank' class='nav-app-btn btn-google' style='padding:6px 12px; font-size:0.8rem;'>
                                         🗺️ Locate on Google Maps
@@ -2847,12 +2847,12 @@ with tab_main_safety:
                             <span class='badge' style='background:rgba(34,197,94,0.2); color:#4ade80; border:1px solid rgba(34,197,94,0.4); font-weight:700;'>{promo['tag']}</span>
                             <span class='badge badge-emirate'>📍 {promo['emirate']}</span>
                             <span class='badge' style='background:rgba(168,85,247,0.18); color:#c084fc; border:1px solid rgba(168,85,247,0.35);'>🏛️ {promo['authority']}</span>
-                            <h3 style='margin:8px 0 4px 0; color:#f8fafc;'>{promo['title']}</h3>
-                            <div style='color:#38bdf8; font-size:1.0rem; font-weight:700;'>✨ {promo['discount_type']}</div>
+                            <h3 style='margin:8px 0 4px 0; color:#161b18;'>{promo['title']}</h3>
+                            <div style='color:#006b3c; font-size:1.0rem; font-weight:700;'>✨ {promo['discount_type']}</div>
                         </div>
                         <div style='text-align:right; margin-top:6px;'>
-                            <div style='font-size:0.95rem; font-weight:700; color:#fbbf24;'>{promo['price_aed']}</div>
-                            <div style='color:#94a3b8; font-size:0.8rem; margin-top:2px;'>{promo['validity']}</div>
+                            <div style='font-size:0.95rem; font-weight:700; color:#b45309;'>{promo['price_aed']}</div>
+                            <div style='color:#525d56; font-size:0.8rem; margin-top:2px;'>{promo['validity']}</div>
                             <div style='margin-top:10px;'>
                                 <a href='{promo['official_url']}' target='_blank' class='nav-app-btn' style='background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color:white;'>
                                     🔗 Official Booking Portal
@@ -2860,8 +2860,8 @@ with tab_main_safety:
                             </div>
                         </div>
                     </div>
-                    <div style='background:rgba(15,23,42,0.7); border-radius:10px; padding:12px 14px; margin-top:12px;'>
-                        <div style='color:#e2e8f0; font-size:0.88rem; line-height:1.4;'><strong>Perks & Coverage:</strong> {promo['benefits']}</div>
+                    <div style='background:#f4f5f2; border-radius:10px; padding:12px 14px; margin-top:12px;'>
+                        <div style='color:#26302a; font-size:0.88rem; line-height:1.4;'><strong>Perks & Coverage:</strong> {promo['benefits']}</div>
                         <div style='color:#93c5fd; font-size:0.82rem; margin-top:6px;'><strong>Eligible Venues:</strong> {', '.join(promo['eligible_venues'])}</div>
                     </div>
                 </div>
@@ -2879,13 +2879,13 @@ with tab_main_safety:
                     <div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;'>
                         <div>
                             <span class='badge' style='background:rgba(239,68,68,0.2); color:#f87171; border:1px solid rgba(239,68,68,0.4); font-weight:800;'>{adv['severity']}</span>
-                            <span class='badge' style='background:rgba(56,189,248,0.18); color:#38bdf8;'>📁 {adv['category']}</span>
-                            <span class='badge' style='background:rgba(148,163,184,0.15); color:#cbd5e1;'>🏛️ {adv['authority']}</span>
+                            <span class='badge' style='background:rgba(56,189,248,0.18); color:#006b3c;'>📁 {adv['category']}</span>
+                            <span class='badge' style='background:rgba(148,163,184,0.15); color:#3f4b44;'>🏛️ {adv['authority']}</span>
                         </div>
-                        <span style='color:#94a3b8; font-size:0.8rem;'>Applies to: {', '.join(adv['emirates_affected'])}</span>
+                        <span style='color:#525d56; font-size:0.8rem;'>Applies to: {', '.join(adv['emirates_affected'])}</span>
                     </div>
-                    <h4 style='color:#f8fafc; margin:10px 0 6px 0; font-size:1.15rem;'>{adv['title']}</h4>
-                    <p style='color:#cbd5e1; font-size:0.9rem; line-height:1.45; margin:6px 0;'>{adv['description']}</p>
+                    <h4 style='color:#161b18; margin:10px 0 6px 0; font-size:1.15rem;'>{adv['title']}</h4>
+                    <p style='color:#3f4b44; font-size:0.9rem; line-height:1.45; margin:6px 0;'>{adv['description']}</p>
                     <div class='{sev_class}' style='margin-top:10px;'>
                         🛡️ <strong>What Tourists Must Do:</strong> {adv['tourist_action']}
                     </div>
@@ -2910,15 +2910,15 @@ with tab_main_safety:
                 <div class='pulse-card'>
                     <span class='badge badge-emirate'>{sel_spot['emirate']}</span>
                     <span class='badge badge-category'>{sel_spot['category']}</span>
-                    <h3 style='color:#f8fafc; margin:8px 0;'>{sel_spot['name']}</h3>
-                    <p style='color:#cbd5e1; font-size:0.92rem;'>{sel_spot['description']}</p>
+                    <h3 style='color:#161b18; margin:8px 0;'>{sel_spot['name']}</h3>
+                    <p style='color:#3f4b44; font-size:0.92rem;'>{sel_spot['description']}</p>
                 
-                    <div style='background:rgba(15,23,42,0.8); border-radius:10px; padding:12px 16px; margin-top:12px;'>
+                    <div style='background:#f4f5f2; border-radius:10px; padding:12px 16px; margin-top:12px;'>
                         <div style='color:#f87171; font-weight:700; font-size:0.9rem;'>🛡️ Official Government Advisory:</div>
                         <div style='color:#fca5a5; font-size:0.85rem; margin-top:3px;'>{intel['advisory']}</div>
                     </div>
 
-                    <div style='background:rgba(15,23,42,0.8); border-radius:10px; padding:12px 16px; margin-top:8px;'>
+                    <div style='background:#f4f5f2; border-radius:10px; padding:12px 16px; margin-top:8px;'>
                         <div style='color:#4ade80; font-weight:700; font-size:0.9rem;'>🎟️ Eligible Passes & Discount Schemes:</div>
                         <div style='color:#bbf7d0; font-size:0.85rem; margin-top:3px;'>{', '.join(intel['passes'])}</div>
                     </div>
@@ -2928,15 +2928,15 @@ with tab_main_safety:
             with c_col2:
                 st.markdown(f"""
                 <div class='pulse-card'>
-                    <h4 style='color:#38bdf8; margin-top:0;'>🏛️ Official Regulatory Authority</h4>
-                    <div style='font-size:1.05rem; font-weight:700; color:#f8fafc;'>{intel['authority']}</div>
+                    <h4 style='color:#006b3c; margin-top:0;'>🏛️ Official Regulatory Authority</h4>
+                    <div style='font-size:1.05rem; font-weight:700; color:#161b18;'>{intel['authority']}</div>
                     <div style='margin-top:10px;'>
                         <a href='{intel['portal_url']}' target='_blank' class='nav-app-btn' style='background:#0284c7; color:white;'>
                             🌐 Official Authority Website
                         </a>
                     </div>
                     <hr style='border-color:rgba(148,163,184,0.2); margin:12px 0;'>
-                    <div style='font-size:0.85rem; color:#cbd5e1;'>
+                    <div style='font-size:0.85rem; color:#3f4b44;'>
                         <div>👮 <strong>Tourist Security:</strong> <code>{intel['tourist_police']}</code></div>
                         <div style='margin-top:4px;'>📞 <strong>Consumer Rights:</strong> <code>{intel['consumer_hotline']}</code></div>
                         <div style='margin-top:4px;'>💳 <strong>Tax-Free VAT:</strong> {intel['vat_refund']}</div>
@@ -2956,8 +2956,8 @@ with tab_main_safety:
                     <div style='display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;'>
                         <div>
                             <span class='badge badge-emirate'>{em_name}</span>
-                            <h4 style='color:#f8fafc; margin:6px 0 3px 0;'>{e_info['authority']}</h4>
-                            <div style='color:#38bdf8; font-size:0.85rem;'>📱 App: {e_info['app_name']} · Active Campaign: {e_info['current_campaign']}</div>
+                            <h4 style='color:#161b18; margin:6px 0 3px 0;'>{e_info['authority']}</h4>
+                            <div style='color:#006b3c; font-size:0.85rem;'>📱 App: {e_info['app_name']} · Active Campaign: {e_info['current_campaign']}</div>
                         </div>
                         <div style='text-align:right; margin-top:4px;'>
                             <a href='{e_info['portal_url']}' target='_blank' class='nav-app-btn btn-google' style='font-size:0.8rem; padding:6px 12px;'>
@@ -2968,7 +2968,7 @@ with tab_main_safety:
                             </a>
                         </div>
                     </div>
-                    <div style='display:flex; gap:16px; margin-top:8px; font-size:0.82rem; color:#94a3b8; flex-wrap:wrap;'>
+                    <div style='display:flex; gap:16px; margin-top:8px; font-size:0.82rem; color:#525d56; flex-wrap:wrap;'>
                         <span>📞 General Hotline: <strong>{e_info['hotline']}</strong></span>
                         <span>👮 Tourist Police: <strong>{e_info['police_tourist']}</strong></span>
                         <span>⚖️ Consumer Division: <strong>{e_info['consumer_rights']}</strong></span>
@@ -3073,8 +3073,8 @@ with tab_main_explore:
 
         st.markdown("#### 🚀 Launch Direct Turn-by-Turn GPS & Ride-Hailing")
         st.markdown(f"""
-        <div style='background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.25); border-radius:14px; padding:16px; margin-bottom:18px;'>
-            <div style='font-size:0.9rem; color:#94a3b8; margin-bottom:10px;'>Tap to open this exact route in your preferred navigation or ride-hailing app:</div>
+        <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.25); border-radius:14px; padding:16px; margin-bottom:18px;'>
+            <div style='font-size:0.9rem; color:#525d56; margin-bottom:10px;'>Tap to open this exact route in your preferred navigation or ride-hailing app:</div>
             <div>
                 <a href="{google_maps_url}" target="_blank" class='nav-app-btn btn-google'>
                     🗺️ Google Maps Live Route
@@ -3124,7 +3124,7 @@ with tab_main_explore:
 
             folium.PolyLine(
                 locations=[[orig_lat, orig_lon], [dest_lat, dest_lon]],
-                color="#38bdf8",
+                color="#006b3c",
                 weight=4,
                 opacity=0.85,
                 dash_array="8, 10",
@@ -3184,9 +3184,9 @@ with tab_main_explore:
         with g_col1:
             st.markdown(f"""
             <div class='pulse-card'>
-                <h4 style='color:#38bdf8; margin-top:0;'>🚇 Public Transit Route (Metro & Bus)</h4>
-                <p style='color:#e2e8f0; font-size:0.95rem;'><strong>Specific Transit Advice:</strong> {dest_spot['transit_easiest']}</p>
-                <div style='background:rgba(15,23,42,0.8); padding:10px 14px; border-radius:8px; margin-top:10px; font-size:0.88rem;'>
+                <h4 style='color:#006b3c; margin-top:0;'>🚇 Public Transit Route (Metro & Bus)</h4>
+                <p style='color:#26302a; font-size:0.95rem;'><strong>Specific Transit Advice:</strong> {dest_spot['transit_easiest']}</p>
+                <div style='background:#f4f5f2; padding:10px 14px; border-radius:8px; margin-top:10px; font-size:0.88rem;'>
                     <div><strong>Fare Category:</strong> {metro_zones} ({metro_fare_aed:.1f} AED / ~{metro_fare_home:.2f} {home_currency})</div>
                     <div><strong>Card Type:</strong> NOL Card (Dubai/Intercity) / Hafilat (Abu Dhabi)</div>
                     <div><strong>Estimated Public Journey:</strong> ~{transit_mins} mins including transfers</div>
@@ -3277,22 +3277,22 @@ with tab_main_safety:
                     <div style='display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;'>
                         <div style='display:flex; align-items:center; gap:8px;'>
                             <span style='font-size:1.6rem;'>{f['icon']}</span>
-                            <h4 style='color:#f8fafc; margin:0;'>{f['title']}</h4>
+                            <h4 style='color:#161b18; margin:0;'>{f['title']}</h4>
                         </div>
                         <span style='background:{sev_badge[0]}; color:white; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; letter-spacing:0.04em;'>
                             {sev_badge[1]}
                         </span>
                     </div>
-                    <div style='color:#94a3b8; font-size:0.75rem; margin-bottom:8px;'>
+                    <div style='color:#525d56; font-size:0.75rem; margin-bottom:8px;'>
                         {fine_markup}<strong>Statute:</strong> {f['law_ref']}
                     </div>
-                    <div style='color:#cbd5e1; font-size:0.85rem; line-height:1.5; margin-bottom:10px;'>
+                    <div style='color:#3f4b44; font-size:0.85rem; line-height:1.5; margin-bottom:10px;'>
                         {f['description']}
                     </div>
-                    <div style='background:rgba(15,23,42,0.8); border-left:3px solid #38bdf8; padding:8px 12px; border-radius:0 8px 8px 0; font-size:0.82rem; color:#e2e8f0; margin-bottom:8px;'>
+                    <div style='background:#f4f5f2; border-left:3px solid #006b3c; padding:8px 12px; border-radius:0 8px 8px 0; font-size:0.82rem; color:#26302a; margin-bottom:8px;'>
                         <strong>What You Must Do:</strong> {f['action']}
                     </div>
-                    <div style='background:rgba(30,41,59,0.5); border-left:3px solid #f59e0b; padding:8px 12px; border-radius:0 8px 8px 0; font-size:0.82rem; color:#fde68a;'>
+                    <div style='background:#eef1ec; border-left:3px solid #f59e0b; padding:8px 12px; border-radius:0 8px 8px 0; font-size:0.82rem; color:#92400e;'>
                         💡 <strong>Insider Pro Tip:</strong> {f['pro_tip']}
                     </div>
                 </div>
@@ -3339,7 +3339,7 @@ with tab_main_safety:
             st.markdown("""
             <div class='pulse-card'>
                 <h4 style='color:#c084fc; margin-top:0;'>🕌 Grand Mosques & Religious Sanctuaries</h4>
-                <ul style='color:#cbd5e1; font-size:0.9rem; line-height:1.6;'>
+                <ul style='color:#3f4b44; font-size:0.9rem; line-height:1.6;'>
                     <li><strong>Women:</strong> Mandatory loose headscarf (shayla/hijab); full wrist-to-ankle opaque clothing. No transparent fabrics.</li>
                     <li><strong>Men:</strong> Shoulders and knees must be fully covered (no tank tops or athletic shorts).</li>
                     <li><strong>Footwear:</strong> Shoes removed at the threshold of prayer halls.</li>
@@ -3348,8 +3348,8 @@ with tab_main_safety:
             </div>
 
             <div class='pulse-card'>
-                <h4 style='color:#fbbf24; margin-top:0;'>🏛️ Civic Palaces & Presidential Grounds</h4>
-                <ul style='color:#cbd5e1; font-size:0.9rem; line-height:1.6;'>
+                <h4 style='color:#b45309; margin-top:0;'>🏛️ Civic Palaces & Presidential Grounds</h4>
+                <ul style='color:#3f4b44; font-size:0.9rem; line-height:1.6;'>
                     <li><strong>Dress Code:</strong> Smart formal or modest business casual.</li>
                     <li><strong>Prohibited:</strong> Beach shorts, flip-flops, and sleeveless attire are denied entry.</li>
                     <li><strong>Equipment:</strong> Commercial tripods, drones, and large boom mics require Ministry permits.</li>
@@ -3360,8 +3360,8 @@ with tab_main_safety:
         with g2:
             st.markdown("""
             <div class='pulse-card'>
-                <h4 style='color:#fdba74; margin-top:0;'>🏺 Heritage Souks & Public Photography Laws</h4>
-                <ul style='color:#cbd5e1; font-size:0.9rem; line-height:1.6;'>
+                <h4 style='color:#9a3412; margin-top:0;'>🏺 Heritage Souks & Public Photography Laws</h4>
+                <ul style='color:#3f4b44; font-size:0.9rem; line-height:1.6;'>
                     <li><strong>UAE Cybercrime Law (Federal Decree-Law No. 34 of 2021):</strong> Strict penalties (up to AED 500,000 fine and deportation) for photographing local families, women, or private property without consent.</li>
                     <li><strong>Commercial Haggling:</strong> Expected in Gold and Spice Souks. Always negotiate making fees politely.</li>
                 </ul>
@@ -3369,7 +3369,7 @@ with tab_main_safety:
 
             <div class='pulse-card'>
                 <h4 style='color:#4ade80; margin-top:0;'>🏖️ Public Beaches & Coastal Promenades</h4>
-                <ul style='color:#cbd5e1; font-size:0.9rem; line-height:1.6;'>
+                <ul style='color:#3f4b44; font-size:0.9rem; line-height:1.6;'>
                     <li><strong>Swimwear:</strong> Permitted strictly on sand and pool decks only.</li>
                     <li><strong>Boardwalks & Taxis:</strong> Shirts and cover-ups are mandatory the moment you step off the sand.</li>
                     <li><strong>Public Displays of Affection:</strong> Holding hands is accepted for married couples; overt kissing or physical affection is prohibited by decency laws.</li>
@@ -3389,8 +3389,8 @@ with tab_main_safety:
         with f_col1:
             st.markdown("""
             <div class='pulse-card'>
-                <h4 style='color:#38bdf8; margin-top:0;'>💱 Dual-Rate Currency Converter</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Compare official Spot Market Rates against your realized credit card / forex cash rate:</p>
+                <h4 style='color:#006b3c; margin-top:0;'>💱 Dual-Rate Currency Converter</h4>
+                <p style='color:#525d56; font-size:0.85rem;'>Compare official Spot Market Rates against your realized credit card / forex cash rate:</p>
             </div>
             """, unsafe_allow_html=True)
 
@@ -3401,21 +3401,21 @@ with tab_main_safety:
             diff_pct = ((personal_out - spot_out) / spot_out) * 100 if spot_out > 0 else 0
 
             st.markdown(f"""
-            <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(56,189,248,0.2); border-radius:12px; padding:16px; margin-top:10px;'>
-                <div style='font-size:0.9rem; color:#94a3b8;'>Live Spot Rate ({home_currency}):</div>
-                <div style='font-size:1.6rem; font-weight:700; color:#38bdf8;'>{spot_out:.2f} {home_currency}</div>
+            <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.2); border-radius:12px; padding:16px; margin-top:10px;'>
+                <div style='font-size:0.9rem; color:#525d56;'>Live Spot Rate ({home_currency}):</div>
+                <div style='font-size:1.6rem; font-weight:700; color:#006b3c;'>{spot_out:.2f} {home_currency}</div>
                 <hr style='border-color:rgba(56,189,248,0.1); margin:10px 0;'>
-                <div style='font-size:0.9rem; color:#94a3b8;'>Your Personal Realized Cost:</div>
+                <div style='font-size:0.9rem; color:#525d56;'>Your Personal Realized Cost:</div>
                 <div style='font-size:1.6rem; font-weight:700; color:#34d399;'>{personal_out:.2f} {home_currency}</div>
-                <div style='font-size:0.8rem; color:#fdba74; margin-top:4px;'>Card Markup / Spread Variance: <strong>{diff_pct:+.2f}%</strong></div>
+                <div style='font-size:0.8rem; color:#9a3412; margin-top:4px;'>Card Markup / Spread Variance: <strong>{diff_pct:+.2f}%</strong></div>
             </div>
             """, unsafe_allow_html=True)
 
         with f_col2:
             st.markdown("""
             <div class='pulse-card'>
-                <h4 style='color:#fbbf24; margin-top:0;'>🪙 Gold Souk Making-Fee Auditor</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Deira Gold Souk pricing is: <em>(Weight × Gold Base Rate) + Making Fee</em>. Audit merchant quotes:</p>
+                <h4 style='color:#b45309; margin-top:0;'>🪙 Gold Souk Making-Fee Auditor</h4>
+                <p style='color:#525d56; font-size:0.85rem;'>Deira Gold Souk pricing is: <em>(Weight × Gold Base Rate) + Making Fee</em>. Audit merchant quotes:</p>
             </div>
             """, unsafe_allow_html=True)
 
@@ -3441,11 +3441,11 @@ with tab_main_safety:
                 audit_advice = f"Merchant is charging {making_fee_per_g:.1f} AED/g. Counteroffer recommended at <strong>{fair_total_price:,.0f} AED</strong>."
 
             st.markdown(f"""
-            <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(245,158,11,0.2); border-radius:12px; padding:16px; margin-top:10px;'>
-                <div style='font-size:0.85rem; color:#94a3b8;'>Raw Gold Value ({weight_g:.1f}g × {base_rate:.1f} AED):</div>
-                <div style='font-size:1.3rem; font-weight:700; color:#f8fafc;'>{raw_gold_val:,.2f} AED</div>
-                <div style='font-size:0.85rem; color:#94a3b8; margin-top:6px;'>Quoted Making Fee Total:</div>
-                <div style='font-size:1.3rem; font-weight:700; color:#fbbf24;'>{total_making_fee:,.2f} AED ({making_fee_per_g:.1f} AED/g)</div>
+            <div style='background:#f4f5f2; border:1px solid rgba(245,158,11,0.2); border-radius:12px; padding:16px; margin-top:10px;'>
+                <div style='font-size:0.85rem; color:#525d56;'>Raw Gold Value ({weight_g:.1f}g × {base_rate:.1f} AED):</div>
+                <div style='font-size:1.3rem; font-weight:700; color:#161b18;'>{raw_gold_val:,.2f} AED</div>
+                <div style='font-size:0.85rem; color:#525d56; margin-top:6px;'>Quoted Making Fee Total:</div>
+                <div style='font-size:1.3rem; font-weight:700; color:#b45309;'>{total_making_fee:,.2f} AED ({making_fee_per_g:.1f} AED/g)</div>
             </div>
             <div class='{audit_bg}' style='margin-top:12px;'>
                 {audit_badge}<br/>
@@ -3523,7 +3523,7 @@ with tab_main_safety:
                 settle_val = min(deb_amt, crd_amt)
 
                 home_settle = convert_aed(settle_val, home_currency, rate_mode)
-                settlements.append(f"<strong>{deb_name}</strong> pays <strong>{crd_name}</strong>: <span style='color:#38bdf8; font-weight:700;'>{settle_val:.2f} AED</span> (~{home_settle:.2f} {home_currency})")
+                settlements.append(f"<strong>{deb_name}</strong> pays <strong>{crd_name}</strong>: <span style='color:#006b3c; font-weight:700;'>{settle_val:.2f} AED</span> (~{home_settle:.2f} {home_currency})")
 
                 debtors[i][1] -= settle_val
                 creditors[j][1] -= settle_val
@@ -3536,7 +3536,7 @@ with tab_main_safety:
             if settlements:
                 for s in settlements:
                     st.markdown(f"""
-                    <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(56,189,248,0.2); border-radius:10px; padding:12px 18px; margin:6px 0;'>
+                    <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.2); border-radius:10px; padding:12px 18px; margin:6px 0;'>
                         {s}
                     </div>
                     """, unsafe_allow_html=True)
@@ -3557,7 +3557,7 @@ with tab_main_safety:
             st.markdown("""
             <div class='pulse-card'>
                 <h4 style='color:#ef4444; margin-top:0;'>🚨 UAE Emergency Dispatch Hotlines</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Tap directly to dial UAE emergency command centers:</p>
+                <p style='color:#525d56; font-size:0.85rem;'>Tap directly to dial UAE emergency command centers:</p>
                 <div style='margin-top:14px;'>
                     <a href="tel:999" class='sos-btn'>📞 Police: 999</a>
                     <a href="tel:998" class='sos-btn'>🚑 Ambulance: 998</a>
@@ -3569,11 +3569,11 @@ with tab_main_safety:
 
             st.markdown("""
             <div class='pulse-card' style='margin-top:16px;'>
-                <h4 style='color:#38bdf8; margin-top:0;'>📍 10-Digit Makani / Onwani Addressing</h4>
-                <p style='color:#cbd5e1; font-size:0.9rem;'>
+                <h4 style='color:#006b3c; margin-top:0;'>📍 10-Digit Makani / Onwani Addressing</h4>
+                <p style='color:#3f4b44; font-size:0.9rem;'>
                     Every building entrance in Dubai is tagged with a unique 10-digit <strong>Makani Number</strong> (e.g. <code>30032 95320</code> for Dubai Mall). In Abu Dhabi, use the <strong>Onwani</strong> system.
                 </p>
-                <div style='background:rgba(15,23,42,0.8); border-radius:10px; padding:12px; font-family:monospace; color:#38bdf8;'>
+                <div style='background:#f4f5f2; border-radius:10px; padding:12px; font-family:monospace; color:#006b3c;'>
                     Live Dispatch Reference:<br/>
                     Makani Dubai: 30032 95320<br/>
                     Onwani AD: 24.4624N, 54.3056E
@@ -3584,8 +3584,8 @@ with tab_main_safety:
         with s_col2:
             st.markdown("""
             <div class='pulse-card'>
-                <h4 style='color:#38bdf8; margin-top:0;'>🔒 Local Travel Vault (Session Encrypted)</h4>
-                <p style='color:#94a3b8; font-size:0.85rem;'>Keep essential identification details accessible offline in session memory:</p>
+                <h4 style='color:#006b3c; margin-top:0;'>🔒 Local Travel Vault (Session Encrypted)</h4>
+                <p style='color:#525d56; font-size:0.85rem;'>Keep essential identification details accessible offline in session memory:</p>
             </div>
             """, unsafe_allow_html=True)
 
@@ -3607,7 +3607,7 @@ with tab_main_safety:
                 <a href="https://wa.me/?text={sos_text}" target="_blank" class='nav-app-btn' style='background:#25D366; color:white;'>
                     💬 Broadcast SOS via WhatsApp
                 </a>
-                <a href="sms:?body={sos_text}" class='nav-app-btn' style='background:#1e293b; color:#38bdf8; border:1px solid #38bdf8;'>
+                <a href="sms:?body={sos_text}" class='nav-app-btn' style='background:#1e293b; color:#006b3c; border:1px solid #006b3c;'>
                     📩 SMS Emergency Text
                 </a>
             </div>
@@ -3628,7 +3628,7 @@ with tab_main_safety:
             <div class='gov-shield' style='text-align:center;'>
                 <div style='font-size:2rem;'>🛡️</div>
                 <strong style='color:#34d399; font-size:0.9rem;'>Zero External PII</strong>
-                <p style='color:#94a3b8; font-size:0.75rem; margin-top:4px;'>
+                <p style='color:#525d56; font-size:0.75rem; margin-top:4px;'>
                     Passports, visas, and expense data are NEVER transmitted to external analytics or third parties.
                 </p>
             </div>
@@ -3637,8 +3637,8 @@ with tab_main_safety:
             st.markdown("""
             <div class='gov-shield' style='text-align:center;'>
                 <div style='font-size:2rem;'>🔐</div>
-                <strong style='color:#38bdf8; font-size:0.9rem;'>Client RAM Storage</strong>
-                <p style='color:#94a3b8; font-size:0.75rem; margin-top:4px;'>
+                <strong style='color:#006b3c; font-size:0.9rem;'>Client RAM Storage</strong>
+                <p style='color:#525d56; font-size:0.75rem; margin-top:4px;'>
                     All travel vault inputs reside exclusively in Streamlit <code>session_state</code> in-memory RAM.
                 </p>
             </div>
@@ -3648,7 +3648,7 @@ with tab_main_safety:
             <div class='gov-shield' style='text-align:center;'>
                 <div style='font-size:2rem;'>⏱️</div>
                 <strong style='color:#a5b4fc; font-size:0.9rem;'>Ephemeral Purge</strong>
-                <p style='color:#94a3b8; font-size:0.75rem; margin-top:4px;'>
+                <p style='color:#525d56; font-size:0.75rem; margin-top:4px;'>
                     Closing your browser tab or restarting session instantly purges all records permanently.
                 </p>
             </div>
@@ -3657,8 +3657,8 @@ with tab_main_safety:
             st.markdown("""
             <div class='gov-shield' style='text-align:center;'>
                 <div style='font-size:2rem;'>⚖️</div>
-                <strong style='color:#fbbf24; font-size:0.9rem;'>Federal PDPL Compliant</strong>
-                <p style='color:#94a3b8; font-size:0.75rem; margin-top:4px;'>
+                <strong style='color:#b45309; font-size:0.9rem;'>Federal PDPL Compliant</strong>
+                <p style='color:#525d56; font-size:0.75rem; margin-top:4px;'>
                     Full alignment with UAE Federal Decree Law No. 45 of 2021 regarding Personal Data Protection.
                 </p>
             </div>
@@ -3692,7 +3692,7 @@ with tab_main_safety:
 
         with gov_act2:
             st.markdown("""
-            <div style='background:rgba(15,23,42,0.8); border:1px solid rgba(52,211,153,0.3); border-radius:10px; padding:12px; font-size:0.8rem; color:#94a3b8;'>
+            <div style='background:#f4f5f2; border:1px solid rgba(52,211,153,0.3); border-radius:10px; padding:12px; font-size:0.8rem; color:#525d56;'>
                 🔒 <strong>Encryption Note:</strong> DubaiPulse uses ephemeral in-memory references. Even if local storage is inspected, no cookies or web storage keys hold plaintext PII.
             </div>
             """, unsafe_allow_html=True)

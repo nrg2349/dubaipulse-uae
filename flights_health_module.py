@@ -110,7 +110,7 @@ def render_flights_tab(convert_aed, home_currency: str, rate_mode: str):
 
     st.markdown("### ✈️ Flights & Booking — Destination to Destination")
     st.markdown(
-        "<span style='color:#cbd5e1; font-size:0.9rem;'>Find flights into or out of the UAE, compare estimated fares in AED & your home currency, jump straight to official airline booking pages, and save your flight itinerary in-session.</span>",
+        "<span style='color:#3f4b44; font-size:0.9rem;'>Find flights into or out of the UAE, compare estimated fares in AED & your home currency, jump straight to official airline booking pages, and save your flight itinerary in-session.</span>",
         unsafe_allow_html=True,
     )
 
@@ -139,13 +139,13 @@ def render_flights_tab(convert_aed, home_currency: str, rate_mode: str):
         skyscanner_url = f"https://www.skyscanner.net/transport/flights/{orig_code.lower()}/{dest_code.lower()}/{flt_date.strftime('%y%m%d')}/"
 
         st.markdown(f"""
-        <div style='background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:12px 16px; margin:10px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;'>
+        <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:12px 16px; margin:10px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;'>
             <div>
-                <strong style='color:#38bdf8; font-size:1rem;'>{orig_hub} ➔ {dest_hub}</strong>
-                <div style='color:#94a3b8; font-size:0.82rem;'>{flt_date.strftime('%d %b %Y')} · {flt_cabin} · {pax} traveler(s)</div>
+                <strong style='color:#006b3c; font-size:1rem;'>{orig_hub} ➔ {dest_hub}</strong>
+                <div style='color:#525d56; font-size:0.82rem;'>{flt_date.strftime('%d %b %Y')} · {flt_cabin} · {pax} traveler(s)</div>
             </div>
             <div style='display:flex; gap:10px; flex-wrap:wrap;'>
-                <a href='{gflights_url}' target='_blank' style='background:#38bdf8; color:#0f172a; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; text-decoration:none;'>🔍 Live Prices on Google Flights</a>
+                <a href='{gflights_url}' target='_blank' style='background:#006b3c; color:#ffffff; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; text-decoration:none;'>🔍 Live Prices on Google Flights</a>
                 <a href='{skyscanner_url}' target='_blank' style='background:#00a698; color:#fff; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; text-decoration:none;'>🌐 Compare on Skyscanner</a>
             </div>
         </div>
@@ -159,20 +159,20 @@ def render_flights_tab(convert_aed, home_currency: str, rate_mode: str):
             col_info, col_act = st.columns([3.8, 1.4])
             with col_info:
                 st.markdown(f"""
-                <div style='background:rgba(15,23,42,0.9); border:1px solid rgba(56,189,248,0.22); border-radius:12px; padding:14px 16px; margin-bottom:8px;'>
+                <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.22); border-radius:12px; padding:14px 16px; margin-bottom:8px;'>
                     <div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;'>
                         <div>
-                            <strong style='color:#f8fafc; font-size:1rem;'>✈️ {opt['airline']}</strong>
-                            <span style='background:rgba(56,189,248,0.18); color:#38bdf8; font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px;'>{opt['flight']}</span>
+                            <strong style='color:#161b18; font-size:1rem;'>✈️ {opt['airline']}</strong>
+                            <span style='background:rgba(56,189,248,0.18); color:#006b3c; font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px;'>{opt['flight']}</span>
                             <span style='background:rgba(52,211,153,0.18); color:#34d399; font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:4px;'>{opt['stops']}</span>
                         </div>
                         <div style='text-align:right;'>
                             <strong style='color:#34d399; font-size:1.05rem;'>AED {total_aed:,.0f}</strong>
-                            <div style='color:#cbd5e1; font-size:0.78rem;'>~{total_home:,.2f} {home_currency} total (~{per_home:,.2f} {home_currency}/person)</div>
+                            <div style='color:#3f4b44; font-size:0.78rem;'>~{total_home:,.2f} {home_currency} total (~{per_home:,.2f} {home_currency}/person)</div>
                         </div>
                     </div>
-                    <div style='color:#94a3b8; font-size:0.82rem; margin-top:6px;'>
-                        ⏱️ {opt['duration']} · 🏢 {opt['terminal']} · <a href='{opt['url']}' target='_blank' style='color:#38bdf8; font-weight:600;'>Book Direct on {opt['airline']} ↗</a>
+                    <div style='color:#525d56; font-size:0.82rem; margin-top:6px;'>
+                        ⏱️ {opt['duration']} · 🏢 {opt['terminal']} · <a href='{opt['url']}' target='_blank' style='color:#006b3c; font-weight:600;'>Book Direct on {opt['airline']} ↗</a>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
@@ -229,8 +229,8 @@ def render_flights_tab(convert_aed, home_currency: str, rate_mode: str):
                 price_note = f" · Est. AED {sf['est_aed']:,.0f} (~{convert_aed(sf['est_aed'], home_currency, rate_mode):,.2f} {home_currency})" if sf["est_aed"] > 0 else ""
                 st.markdown(f"""
                 <div style='background:rgba(16,185,129,0.1); border:1px solid rgba(52,211,153,0.35); border-radius:10px; padding:10px 14px; margin-bottom:6px;'>
-                    <strong style='color:#34d399;'>✈️ {sf['route']}</strong> · <strong style='color:#f8fafc;'>{sf['airline']} ({sf['flight']})</strong>
-                    <div style='color:#cbd5e1; font-size:0.82rem; margin-top:2px;'>📅 {sf['date']} · 🏢 {sf['terminal']} · 💺 {sf['cabin']} · 🔖 {sf['ref']}{price_note}</div>
+                    <strong style='color:#34d399;'>✈️ {sf['route']}</strong> · <strong style='color:#161b18;'>{sf['airline']} ({sf['flight']})</strong>
+                    <div style='color:#3f4b44; font-size:0.82rem; margin-top:2px;'>📅 {sf['date']} · 🏢 {sf['terminal']} · 💺 {sf['cabin']} · 🔖 {sf['ref']}{price_note}</div>
                 </div>
                 """, unsafe_allow_html=True)
             with col_del:
@@ -243,7 +243,7 @@ def render_wearable_health_tab(catalog: list, weather_shield_fn, convert_aed, ho
     """Renders the Wearable Health & Activity Recommender tab."""
     st.markdown("### ⌚ Wearable Health Sync & Chill Activity Advisor")
     st.markdown(
-        "<span style='color:#cbd5e1; font-size:0.9rem;'>Connect your smartwatch/fitness band metrics (or pick a quick mood preset) so DubaiPulse checks your body readiness + UAE heat and suggests the most comfortable activities for you today.</span>",
+        "<span style='color:#3f4b44; font-size:0.9rem;'>Connect your smartwatch/fitness band metrics (or pick a quick mood preset) so DubaiPulse checks your body readiness + UAE heat and suggests the most comfortable activities for you today.</span>",
         unsafe_allow_html=True,
     )
 
@@ -327,7 +327,7 @@ def render_wearable_health_tab(catalog: list, weather_shield_fn, convert_aed, ho
 
     if readiness < 52 or preset in ("😌 Just Landed (Jet-Lagged & Tired)", "💓 High Heart Rate / Need Easy Day", "👨‍👩‍👧 Family / Seniors (Low-Walking Comfort)"):
         mode_title = "🌿 Chill & Air-Conditioned Comfort Mode"
-        mode_color = "#38bdf8"
+        mode_color = "#006b3c"
         advice = (
             f"Take it super easy today! With **{device_brand}** showing **{hr_bpm} bpm**, **{recovery_pct}% recovery**, "
             f"and **{temp_c}°C** outside, we recommend **indoor, shaded, low-walking UAE experiences** (museums, aquariums, waterfront lounges, or scenic drives) + ~2.5L water."
@@ -342,22 +342,22 @@ def render_wearable_health_tab(catalog: list, weather_shield_fn, convert_aed, ho
         prefer_indoor = False
     else:
         mode_title = "⚡ Active & Outdoor Explorer Mode"
-        mode_color = "#fbbf24"
+        mode_color = "#b45309"
         advice = (
             f"Peak energy (**Readiness {readiness}/100**) and **{wx['best_outdoor_window']}**! You're ready for outdoor adventures like mountain hikes, kayaking, desert safaris, or cycling."
         )
         prefer_indoor = False
 
     st.markdown(f"""
-    <div style='background:linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.95) 100%); border:2px solid {mode_color}; border-radius:16px; padding:18px 22px; margin:14px 0;'>
+    <div style='background:linear-gradient(135deg, #f4f5f2 0%, #eef1ec 100%); border:2px solid {mode_color}; border-radius:16px; padding:18px 22px; margin:14px 0;'>
         <div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;'>
             <div>
                 <span style='background:{mode_color}; color:#0f172a; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:6px;'>READINESS SCORE: {readiness} / 100</span>
-                <h3 style='color:#f8fafc; margin:6px 0 4px 0;'>{mode_title}</h3>
+                <h3 style='color:#161b18; margin:6px 0 4px 0;'>{mode_title}</h3>
             </div>
-            <div style='color:#94a3b8; font-size:0.82rem;'>Synced: {device_brand} · UAE Temp: {temp_c}°C</div>
+            <div style='color:#525d56; font-size:0.82rem;'>Synced: {device_brand} · UAE Temp: {temp_c}°C</div>
         </div>
-        <p style='color:#e2e8f0; font-size:0.95rem; margin:6px 0 0 0; line-height:1.5;'>{advice}</p>
+        <p style='color:#26302a; font-size:0.95rem; margin:6px 0 0 0; line-height:1.5;'>{advice}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -388,14 +388,14 @@ def render_wearable_health_tab(catalog: list, weather_shield_fn, convert_aed, ho
         vibe_tag = "❄️ Cool & Easy" if prefer_indoor else ("⚡ Active Pick" if readiness >= 76 else "🌴 Chill & Scenic")
         with grid_cols[idx % 2]:
             st.markdown(f"""
-            <div style='background:rgba(15,23,42,0.88); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px; margin-bottom:10px;'>
+            <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px; margin-bottom:10px;'>
                 <div style='display:flex; justify-content:space-between; align-items:center;'>
-                    <strong style='color:#f8fafc; font-size:0.96rem;'>{spot['name']}</strong>
-                    <span style='color:#fbbf24; font-size:0.8rem; font-weight:700;'>⭐ {spot.get('rating', 4.7)}</span>
+                    <strong style='color:#161b18; font-size:0.96rem;'>{spot['name']}</strong>
+                    <span style='color:#b45309; font-size:0.8rem; font-weight:700;'>⭐ {spot.get('rating', 4.7)}</span>
                 </div>
-                <div style='color:#94a3b8; font-size:0.8rem; margin:4px 0;'>📍 {spot['emirate']} · {spot.get('category', 'Attraction')} · {vibe_tag}</div>
+                <div style='color:#525d56; font-size:0.8rem; margin:4px 0;'>📍 {spot['emirate']} · {spot.get('category', 'Attraction')} · {vibe_tag}</div>
                 <div style='color:#34d399; font-size:0.84rem; font-weight:700;'>🎟️ {price_str}</div>
-                <div style='color:#cbd5e1; font-size:0.78rem; margin-top:4px;'>🚇 {spot.get('transit_easiest', 'Taxi / Metro accessible')}</div>
+                <div style='color:#3f4b44; font-size:0.78rem; margin-top:4px;'>🚇 {spot.get('transit_easiest', 'Taxi / Metro accessible')}</div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -451,7 +451,7 @@ def render_business_partner_tab(convert_aed, home_currency: str, rate_mode: str)
 
     st.markdown("### 🤝 UAE Business & Partner Ecosystem")
     st.markdown(
-        "<span style='color:#cbd5e1; font-size:0.9rem;'>DubaiPulse isn't just for tourists — every hospitality, dining, retail, tour, airline, and mobility business across all 7 Emirates can plug in to reach high-intent visitors at the exact moment they plan.</span>",
+        "<span style='color:#3f4b44; font-size:0.9rem;'>DubaiPulse isn't just for tourists — every hospitality, dining, retail, tour, airline, and mobility business across all 7 Emirates can plug in to reach high-intent visitors at the exact moment they plan.</span>",
         unsafe_allow_html=True,
     )
 
@@ -461,10 +461,10 @@ def render_business_partner_tab(convert_aed, home_currency: str, rate_mode: str)
         for idx, bv in enumerate(BUSINESS_VERTICALS[row_start:row_start + 3]):
             with cols[idx]:
                 st.markdown(f"""
-                <div style='background:rgba(15,23,42,0.88); border:1px solid rgba(56,189,248,0.25); border-radius:14px; padding:16px; margin-bottom:12px; height:100%;'>
+                <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.25); border-radius:14px; padding:16px; margin-bottom:12px; height:100%;'>
                     <div style='font-size:1.6rem;'>{bv['icon']}</div>
-                    <strong style='color:#38bdf8; font-size:0.95rem;'>{bv['title']}</strong>
-                    <p style='color:#cbd5e1; font-size:0.82rem; line-height:1.45; margin:8px 0 0 0;'>{bv['benefit']}</p>
+                    <strong style='color:#006b3c; font-size:0.95rem;'>{bv['title']}</strong>
+                    <p style='color:#3f4b44; font-size:0.82rem; line-height:1.45; margin:8px 0 0 0;'>{bv['benefit']}</p>
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -519,11 +519,11 @@ def render_business_partner_tab(convert_aed, home_currency: str, rate_mode: str)
     st.markdown("#### 🌟 Active UAE Business Partners")
     for pt in st.session_state["partner_listings"]:
         st.markdown(f"""
-        <div style='background:rgba(15,23,42,0.85); border:1px solid rgba(52,211,153,0.28); border-radius:10px; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;'>
+        <div style='background:#f4f5f2; border:1px solid rgba(52,211,153,0.28); border-radius:10px; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;'>
             <div>
-                <strong style='color:#f8fafc;'>{pt['name']}</strong>
-                <span style='background:rgba(56,189,248,0.18); color:#38bdf8; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px;'>{pt['emirate']}</span>
-                <div style='color:#94a3b8; font-size:0.8rem;'>{pt['vertical']} · Near {pt['landmark']}</div>
+                <strong style='color:#161b18;'>{pt['name']}</strong>
+                <span style='background:rgba(56,189,248,0.18); color:#006b3c; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px;'>{pt['emirate']}</span>
+                <div style='color:#525d56; font-size:0.8rem;'>{pt['vertical']} · Near {pt['landmark']}</div>
             </div>
             <span style='background:rgba(52,211,153,0.18); color:#34d399; font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:8px;'>🎁 {pt['offer']}</span>
         </div>
@@ -533,16 +533,16 @@ def render_business_partner_tab(convert_aed, home_currency: str, rate_mode: str)
     st.markdown("---")
     st.markdown("### 💎 Venture Viability & Unit Economics (Championship Model)")
     st.markdown(
-        "<span style='color:#cbd5e1; font-size:0.9rem;'>Built around the core venture question: <em>\"Will someone pay enough to keep your agent running?\"</em></span>",
+        "<span style='color:#3f4b44; font-size:0.9rem;'>Built around the core venture question: <em>\"Will someone pay enough to keep your agent running?\"</em></span>",
         unsafe_allow_html=True,
     )
 
     v1, v2, v3 = st.columns(3)
     with v1:
         st.markdown("""
-        <div style='background:rgba(15,23,42,0.9); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:14px; height:100%;'>
-            <strong style='color:#38bdf8;'>1️⃣ Who Pays for DubaiPulse?</strong>
-            <ul style='color:#cbd5e1; font-size:0.82rem; padding-left:18px; margin-top:8px; line-height:1.5;'>
+        <div style='background:#f4f5f2; border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:14px; height:100%;'>
+            <strong style='color:#006b3c;'>1️⃣ Who Pays for DubaiPulse?</strong>
+            <ul style='color:#3f4b44; font-size:0.82rem; padding-left:18px; margin-top:8px; line-height:1.5;'>
                 <li><strong>UAE Businesses (B2B):</strong> Featured partner slots & booking commissions (tours, dining, hotels, rentals).</li>
                 <li><strong>Airlines / Hotels (Licensing):</strong> White-label layover & guest concierge API.</li>
                 <li><strong>Tourists (Freemium):</strong> Free core guide + optional Pro Trip Pass (AED 25).</li>
@@ -551,9 +551,9 @@ def render_business_partner_tab(convert_aed, home_currency: str, rate_mode: str)
         """, unsafe_allow_html=True)
     with v2:
         st.markdown("""
-        <div style='background:rgba(15,23,42,0.9); border:1px solid rgba(52,211,153,0.3); border-radius:12px; padding:14px; height:100%;'>
+        <div style='background:#f4f5f2; border:1px solid rgba(52,211,153,0.3); border-radius:12px; padding:14px; height:100%;'>
             <strong style='color:#34d399;'>2️⃣ What Does 1 Task Cost Us?</strong>
-            <ul style='color:#cbd5e1; font-size:0.82rem; padding-left:18px; margin-top:8px; line-height:1.5;'>
+            <ul style='color:#3f4b44; font-size:0.82rem; padding-left:18px; margin-top:8px; line-height:1.5;'>
                 <li><strong>Hybrid Cache / Rule Tools:</strong> ~AED 0.001 / task (near zero).</li>
                 <li><strong>Live LLM Tool-Call:</strong> ~AED 0.02 / task (fast flash-tier model).</li>
                 <li><strong>Voice Audio Readout:</strong> ~AED 0.01 / cached clip.</li>
@@ -563,9 +563,9 @@ def render_business_partner_tab(convert_aed, home_currency: str, rate_mode: str)
         """, unsafe_allow_html=True)
     with v3:
         st.markdown("""
-        <div style='background:rgba(15,23,42,0.9); border:1px solid rgba(251,191,36,0.3); border-radius:12px; padding:14px; height:100%;'>
-            <strong style='color:#fbbf24;'>3️⃣ Why Will Tourists Switch?</strong>
-            <ul style='color:#cbd5e1; font-size:0.82rem; padding-left:18px; margin-top:8px; line-height:1.5;'>
+        <div style='background:#f4f5f2; border:1px solid rgba(251,191,36,0.3); border-radius:12px; padding:14px; height:100%;'>
+            <strong style='color:#b45309;'>3️⃣ Why Will Tourists Switch?</strong>
+            <ul style='color:#3f4b44; font-size:0.82rem; padding-left:18px; margin-top:8px; line-height:1.5;'>
                 <li>Replaces <strong>6 separate apps</strong> (Maps, Careem, Nol, Food, Currency, UAE Law) in one calm screen.</li>
                 <li>Prevents expensive fines (AED 400 jaywalking, Abu Dhabi speed cameras, Sharjah rules).</li>
                 <li>Works in <strong>8+ languages</strong> with audio readout & wearable health adaptation.</li>
@@ -609,7 +609,7 @@ def render_business_partner_tab(convert_aed, home_currency: str, rate_mode: str)
     # AI Agent Connector Schema (Meta Muse / External Agent Discovery Ready)
     with st.expander("🔌 AI Agent Connector Schema (Meta Muse & External Agent Discovery Ready)", expanded=False):
         st.markdown(
-            "<span style='color:#cbd5e1; font-size:0.85rem;'>Every verified UAE restaurant, hotel, and tour partner in DubaiPulse can be exposed as a live machine-readable connector — so both DubaiPulse and external personal agents (like Meta Muse) can check hours, dietary tags, offers, and refer tourists seamlessly.</span>",
+            "<span style='color:#3f4b44; font-size:0.85rem;'>Every verified UAE restaurant, hotel, and tour partner in DubaiPulse can be exposed as a live machine-readable connector — so both DubaiPulse and external personal agents (like Meta Muse) can check hours, dietary tags, offers, and refer tourists seamlessly.</span>",
             unsafe_allow_html=True,
         )
         sample_partner = st.session_state["partner_listings"][0] if st.session_state["partner_listings"] else {
