@@ -1704,6 +1704,23 @@ INTERNATIONAL_ORIGINS = {
     "nepal": ("Nepal", "~4 hrs 30 min direct (KTM)", "KTM"),
     "sri lanka": ("Sri Lanka", "~4 hrs 30 min direct (CMB)", "CMB"),
     "bangladesh": ("Bangladesh", "~4 hrs 45 min direct (DAC)", "DAC"),
+    "kerala": ("Kerala, India", "~4 hrs direct (COK / TRV / CCJ)", "COK"),
+    "trivandrum": ("Thiruvananthapuram (Kerala), India", "~4 hrs 15 min direct", "TRV"),
+    "thiruvananthapuram": ("Thiruvananthapuram (Kerala), India", "~4 hrs 15 min direct", "TRV"),
+    "calicut": ("Kozhikode (Kerala), India", "~4 hrs direct", "CCJ"),
+    "kozhikode": ("Kozhikode (Kerala), India", "~4 hrs direct", "CCJ"),
+    "pune": ("Pune, India", "~3 hrs 15 min direct", "PNQ"),
+    "ahmedabad": ("Ahmedabad, India", "~3 hrs direct", "AMD"),
+    "goa": ("Goa, India", "~3 hrs 20 min direct", "GOI"),
+    "mangalore": ("Mangaluru, India", "~3 hrs 45 min direct", "IXE"),
+    "manchester": ("Manchester, UK", "~7 hrs 15 min direct", "MAN"),
+    "toronto": ("Toronto, Canada", "~13 hrs 30 min direct", "YYZ"),
+    "melbourne": ("Melbourne, Australia", "~14 hrs direct", "MEL"),
+    "dublin": ("Dublin, Ireland", "~7 hrs 20 min direct", "DUB"),
+    "zurich": ("Zurich, Switzerland", "~6 hrs 15 min direct", "ZRH"),
+    "amsterdam": ("Amsterdam, Netherlands", "~6 hrs 45 min direct", "AMS"),
+    "istanbul": ("Istanbul, Turkey", "~4 hrs 30 min direct", "IST"),
+    "bali": ("Bali, Indonesia", "~9 hrs 30 min direct", "DPS"),
 }
 
 
@@ -2836,10 +2853,33 @@ def agentic_search_with_fallback(query, lang="en", spots=None, emirate_hint=None
             )
         )
         if not orig_is_known_uae:
+            _flight_intent_cue = any(w in q_low for w in ("flight", "ticket", "fly", "airfare", "airline", "airport", "visa", "book travel", "trip from"))
+            if _flight_intent_cue:
+                import urllib.parse as _up_u
+                _dest_iata = "AUH" if target_em == "Abu Dhabi" else ("SHJ" if target_em == "Sharjah" else ("RKT" if target_em == "Ras Al Khaimah" else "DXB"))
+                _gf_q = _up_u.quote_plus(f"Flights from {parsed_orig} to {_dest_iata}")
+                _gf_url = f"https://www.google.com/travel/flights?q={_gf_q}"
+                univ_ans = (
+                    f"✈️ **Flight & Travel Plan: {parsed_orig.title()} → {target_em} ({_dest_iata})**\n\n"
+                    f"• **Tap right above:** Use **`✈️ Book Your Travel to UAE — Visa, Flights & Stays`** on the home screen to select your exact **departure country, travel date, cabin class, travelers, home currency & hotel Emirate** — it checks your visa rules first!\n"
+                    f"• **Quick Visa Check:** Entry rules depend on your passport nationality. Always confirm officially at [ICP Smart Services](https://icp.gov.ae), [GDRFA Dubai](https://gdrfad.gov.ae), or [u.ae](https://u.ae).\n"
+                    f"• **Live Flight Prices:** [Search {parsed_orig.title()} → {_dest_iata} on Google Flights ↗]({_gf_url})\n"
+                    f"• **Plan your UAE days:** Tell me how many **days or hours** you'll stay (e.g., *'Plan a 3 day trip in {target_em}'*) and I'll build your full itinerary right away."
+                )
+                return _finish(
+                    univ_ans,
+                    "DubaiPulse Universal Flight & Visa Router",
+                    "LOCAL_VERIFIED_DB",
+                    True,
+                    "Universal flight search • Official visa links",
+                    "HIGH",
+                    url=_gf_url,
+                    follow_up_options=[f"Plan a 3 day trip in {target_em}", f"Hotels in {target_em}", "Check UAE visa rules"],
+                )
             honest_ans = (
                 f"✈️ **It looks like '{parsed_orig}' is outside my UAE street/hub list.**\n"
-                f"If you're flying internationally to **{target_em}**, tell me your departure country or airport (e.g., *'India to {target_em}'*, *'London to Dubai'*) "
-                f"or tell me how many **days/hours** you're staying (e.g., *'Plan a 3 day trip in {target_em}'*) so I can build a real itinerary instead of guessing a road distance!"
+                f"If you're flying internationally to **{target_em}**, tap **`✈️ Book Your Travel to UAE — Visa, Flights & Stays`** right above to search flights from anywhere in the world and check your visa rules first! "
+                f"Or tell me how many **days/hours** you're staying (e.g., *'Plan a 3 day trip in {target_em}'*) so I can build a real itinerary instead of guessing a road distance."
             )
             return _finish(
                 honest_ans,
@@ -2848,7 +2888,7 @@ def agentic_search_with_fallback(query, lang="en", spots=None, emirate_hint=None
                 True,
                 "Verified safety guard",
                 "MEDIUM",
-                follow_up_options=[f"Plan a 3 day trip in {target_em}", f"India to {target_em}", "Grand Mosque to Yas Mall"],
+                follow_up_options=[f"Plan a 3 day trip in {target_em}", f"Flight from {parsed_orig} to {target_em}", "Grand Mosque to Yas Mall"],
             )
 
         ans, follow_opts = _build_corridor_response(parsed_orig, parsed_dest, mode=chosen_mode, lang=lang)

@@ -1253,6 +1253,22 @@ with tab_main_ask:
         _ans_html = _md_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>\1</a>", _ans_html)
         _ans_html = _ans_html.replace("\n", "<br/>")
         _link_html = f" &nbsp;•&nbsp; <a href='{_ext_url}' target='_blank' style='color:#00732f; font-weight:600;'>Open Source ↗</a>" if _ext_url else ""
+        # Contextual tab/drawer signpost chip (guides traveler to the right tool without clutter!)
+        _ql_chk = (active_query or "").lower()
+        _sl_chk = (_src_label or "").lower()
+        _tip_html = ""
+        if any(w in _ql_chk for w in ("flight", "ticket", "visa", "fly", "airfare", "hotel", "stay", "book")) or "international flight" in _sl_chk or "universal flight" in _sl_chk:
+            _tip_html = "✈️ <strong>Next step:</strong> Tap <strong>Book Your Travel to UAE — Visa, Flights &amp; Stays</strong> above to pick your date, cabin class, travelers &amp; currency."
+        elif any(w in _ql_chk for w in ("forex", "currency", "exchange", "gold souk", "fine", "scam", "vat", "drone", "medicine", "banned", "licence", "license", "idp")):
+            _tip_html = "🛡️ <strong>Helpful tab:</strong> Open <strong>Safety &amp; Essentials</strong> at the top for official fines, live gov feeds, Forex &amp; Gold Souk rates, and emergency SOS."
+        elif "transit router" in _sl_chk or " to " in _ql_chk:
+            _tip_html = "📍 <strong>Need exact stops?</strong> Tap <strong>Already in the UAE? Starting Point → Destination &amp; Language</strong> above to compare routes &amp; switch languages."
+        elif any(w in _ql_chk for w in ("itinerary", "plan", "days", "hours", "layover", "restaurant", "eater", "mall")):
+            _tip_html = "🗺️ <strong>Want to browse visually?</strong> Open <strong>Explore &amp; Stay</strong> at the top for the 320-spot catalog, eateries, Trip Wizard &amp; route maps."
+        _signpost_block = (
+            f"<div style='margin-top:10px; background:#f3ead6; border:1px solid #dfd1b0; border-radius:10px; padding:8px 12px; font-size:0.8rem; color:#2b3e32;'>{_tip_html}</div>"
+            if _tip_html else ""
+        )
         st.markdown(f"""
         <div style='background:#ffffff; border:1.5px solid #dfd1b0; border-top:4px solid {_badge_col}; border-radius:18px; padding:20px 22px; margin-top:16px; margin-bottom:10px; box-shadow:0 12px 30px rgba(20,38,28,0.08);'>
             <div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;'>
@@ -1268,6 +1284,7 @@ with tab_main_ask:
             <div style='background:#fbf6ea; border-left:4px solid {_badge_col}; padding:14px 18px; border-radius:10px;'>
                 <p style='color:#14261c; font-size:1.02rem; line-height:1.68; margin:0; font-weight:500;'>{_ans_html}</p>
             </div>
+            {_signpost_block}
             <div style='margin-top:10px; font-size:0.78rem; color:#526358;'>
                 <strong style='color:#1f3327;'>Source:</strong> {_src_label} &nbsp;•&nbsp; <strong style='color:#1f3327;'>Freshness:</strong> {_freshness}{_link_html}
             </div>
@@ -1312,7 +1329,7 @@ with tab_main_ask:
                 for _t in _fb_trace:
                     st.markdown(f"**{_t.get('step', '')}** — `{_t.get('status', '')}`: {_t.get('detail', '')}")
 
-    # 🔊 AUDIO VOICE READOUT PLAYER (only shown after an actual answer so cold-open stays serene!)
+    # 🔊 AUDIO VOICE READOUT PLAYER (only shown after an actual answer; fixed at 1.25× speed; NO "Welcome to Dubai" tail!)
     if direct_ans:
         col_aud_label, col_aud_widget = st.columns([1.6, 2.4])
         with col_aud_label:
@@ -1321,22 +1338,41 @@ with tab_main_ask:
                 <div style='display:flex; align-items:center; gap:10px;'>
                     <span style='font-size:1.35rem;'>🔊</span>
                     <div>
-                        <strong style='color:#00732f; font-size:0.88rem;'>Listen to Guide Aloud ({SUPPORTED_LANGUAGES[effective_lang]['name']})</strong>
-                        <div style='color:#526358; font-size:0.74rem;'>Full answer in 8 languages · Use <strong>⋮ → Speed</strong> for 1.25× / 1.5×.</div>
+                        <strong style='color:#00732f; font-size:0.88rem;'>Listen to Guide Aloud ({SUPPORTED_LANGUAGES[effective_lang]['name']}) · 1.25×</strong>
+                        <div style='color:#526358; font-size:0.74rem;'>Reads only this answer cleanly at <strong>1.25× speed</strong> (8 languages).</div>
                     </div>
                 </div>
             </div>
             """, unsafe_allow_html=True)
         with col_aud_widget:
-            import re as _aud_re
+            import re as _aud_re, base64 as _aud_b64
             _clean_spoken = _aud_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"\1", direct_ans or "")
-            _clean_spoken = _aud_re.sub(r"[*_`#]+", "", _clean_spoken)
-            spoken_lead = (_clean_spoken + ". ") if _clean_spoken else ""
-            audio_script = spoken_lead + guide.get("speech_text", guide.get("greeting", ""))
-            audio_mp3_data = generate_cached_audio_mp3(audio_script, effective_lang)
+            _clean_spoken = _aud_re.sub(r"https?://\S+", "", _clean_spoken)
+            _clean_spoken = _aud_re.sub(r"[*_`#•↗]+", " ", _clean_spoken)
+            _clean_spoken = _aud_re.sub(r"\s+", " ", _clean_spoken).strip()
+            audio_mp3_data = generate_cached_audio_mp3(_clean_spoken, effective_lang)
             _should_autoplay = bool(st.session_state.pop("voice_autoplay_reply", False))
             if audio_mp3_data:
-                st.audio(audio_mp3_data, format="audio/mp3", autoplay=_should_autoplay)
+                _b64_mp3 = _aud_b64.b64encode(audio_mp3_data).decode("ascii")
+                _auto_attr = "autoplay" if _should_autoplay else ""
+                import streamlit.components.v1 as _st_comp
+                _st_comp.html(f"""
+                <div style='display:flex; align-items:center; gap:8px; height:52px;'>
+                  <audio id='dp-aud' controls {_auto_attr} preload='metadata' style='width:100%; height:42px; border-radius:99px;'
+                         src='data:audio/mp3;base64,{_b64_mp3}'></audio>
+                  <script>
+                    (function(){{
+                      var a = document.getElementById('dp-aud');
+                      if (a) {{
+                        a.defaultPlaybackRate = 1.25;
+                        a.playbackRate = 1.25;
+                        a.addEventListener('loadedmetadata', function(){{ a.playbackRate = 1.25; }});
+                        a.addEventListener('play', function(){{ a.playbackRate = 1.25; }});
+                      }}
+                    }})();
+                  </script>
+                </div>
+                """, height=58)
 
     # ═════════════════════════════════════════════════════════════
     # STEP 2: UNIVERSAL MULTI-MODAL ROUTE (ALL 5 MODES STEP-BY-STEP)
