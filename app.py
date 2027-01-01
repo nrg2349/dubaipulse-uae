@@ -1156,7 +1156,7 @@ with tab_main_ask:
         st.markdown(f"""
 <div class='dp-arabic'>أهلاً بك في الإمارات</div>
 <h1 class='dp-serif' style='font-size:2.6rem; line-height:1.1; color:#161b18; margin:0 0 10px 0;'>Welcome to <span style='color:#006b3c;'>the UAE.</span></h1>
-<p style='font-size:1rem; color:#525d56; line-height:1.65; margin:0 0 16px 0; max-width:50ch;'>Your personal AI concierge for all seven Emirates. {_hero_info['lead']}</p>
+<p style='font-size:0.98rem; color:#525d56; line-height:1.6; margin:0 0 14px 0; max-width:54ch;'>Not a generic chatbot — <strong>verified UAE laws, visa-first flight checks, exact transit fares, Gold Souk fee audits &amp; 24-language voice</strong> across all seven Emirates.</p>
         """, unsafe_allow_html=True)
 
         # UNIFIED GEMINI-STYLE SINGLE-PILL "Ask DubaiPulse" BAR (Input + Mic + Ask inside one capsule!)
@@ -1180,11 +1180,11 @@ with tab_main_ask:
         if _v_msg:
             st.caption(f"🎤 {_v_msg}")
 
-        # Gentle living conversation example (only when input is empty so screen feels warm & inviting!)
+        # Gentle living conversation example (highlights real UAE problems — NOT just layovers!)
         if not (query_val or "").strip():
             st.markdown("""
 <div style='background:#ffffff; border:1px solid #e4e7e2; border-left:3px solid #9c7a3c; border-radius:14px; padding:10px 14px; margin:8px 0 12px 0; font-size:0.83rem; color:#334039; line-height:1.5;'>
-<span style='color:#9c7a3c; font-weight:700;'>Try asking:</span> <em>"I landed in Dubai with 14 hours"</em> · <em>"Grand Mosque to Yas Mall"</em> · <em>"Can I drive with an Indian licence?"</em> · <em>"Where can I have Karak tea?"</em>
+<span style='color:#9c7a3c; font-weight:700;'>Try asking:</span> <em>"Can I drive with an Indian licence?"</em> · <em>"Banned medicines &amp; tourist fines"</em> · <em>"Grand Mosque to Yas Mall fare"</em> · <em>"5-day family trip from Kerala"</em>
 </div>
             """, unsafe_allow_html=True)
 
@@ -1211,6 +1211,9 @@ with tab_main_ask:
 </div>
 </div>
         """, unsafe_allow_html=True)
+
+    # IMMEDIATE ANSWER SLOT — renders directly below the Ask DubaiPulse question bar (zero scrolling!)
+    _direct_answer_slot = st.container()
 
     _active_drawer = st.session_state.get("home_drawer")
 
@@ -1474,204 +1477,205 @@ with tab_main_ask:
     careem_url = "https://www.careem.com"
     video_url = f"https://www.youtube.com/watch?v={video_id}"
 
-    # DIRECT COPILOT ANSWER CARD (Immediate response with Source & Freshness + 5-Step Fallback Trace)
-    if direct_ans:
-        _src_type = search_result.get("source_type", "LOCAL_VERIFIED_DB")
-        _src_label = search_result.get("source_label", "DubaiPulse Verified Knowledge")
-        _freshness = search_result.get("freshness", "Verified local DB")
-        _ext_url = search_result.get("url", "")
-        _badge_map = {
-            "LOCAL_LIVE_CACHE": ("🟢 LIVE API CACHE", "#00732f"),
-            "LOCAL_VERIFIED_DB": ("✅ VERIFIED UAE DATA", "#00732f"),
-            "LOCAL_FAQ": ("✅ VERIFIED FAQ", "#00732f"),
-            "LIVE_LLM_FALLBACK": ("✨ LIVE GEMINI AI", "#7c3aed"),
-            "LIVE_WEB_FALLBACK": ("🌐 LIVE WEB FALLBACK (Verify)", "#b45309"),
-            "NOT_FOUND": ("⚠️ UNVERIFIED / NOT FOUND", "#b91c1c"),
-        }
-        _badge_txt, _badge_col = _badge_map.get(_src_type, ("ℹ️ SOURCE", "#4a5d51"))
-        import re as _md_re
-        # Automatically convert every AED amount/range inside the Concierge Answer into the selected Home Currency!
-        _sym_map = {"USD": "$", "EUR": "€", "GBP": "£", "INR": "₹", "SAR": "SAR "}
-        _cur_sym = _sym_map.get(home_currency, "")
-        def _aed_repl(m):
-            val_str = m.group(1).replace(",", "")
-            try:
-                aed_v = float(val_str)
-                if aed_v <= 0:
+    with _direct_answer_slot:
+        # DIRECT COPILOT ANSWER CARD (Immediate response with Source & Freshness + 5-Step Fallback Trace)
+        if direct_ans:
+            _src_type = search_result.get("source_type", "LOCAL_VERIFIED_DB")
+            _src_label = search_result.get("source_label", "DubaiPulse Verified Knowledge")
+            _freshness = search_result.get("freshness", "Verified local DB")
+            _ext_url = search_result.get("url", "")
+            _badge_map = {
+                "LOCAL_LIVE_CACHE": ("🟢 LIVE API CACHE", "#00732f"),
+                "LOCAL_VERIFIED_DB": ("✅ VERIFIED UAE DATA", "#00732f"),
+                "LOCAL_FAQ": ("✅ VERIFIED FAQ", "#00732f"),
+                "LIVE_LLM_FALLBACK": ("✨ LIVE GEMINI AI", "#7c3aed"),
+                "LIVE_WEB_FALLBACK": ("🌐 LIVE WEB FALLBACK (Verify)", "#b45309"),
+                "NOT_FOUND": ("⚠️ UNVERIFIED / NOT FOUND", "#b91c1c"),
+            }
+            _badge_txt, _badge_col = _badge_map.get(_src_type, ("ℹ️ SOURCE", "#4a5d51"))
+            import re as _md_re
+            # Automatically convert every AED amount/range inside the Concierge Answer into the selected Home Currency!
+            _sym_map = {"USD": "$", "EUR": "€", "GBP": "£", "INR": "₹", "SAR": "SAR "}
+            _cur_sym = _sym_map.get(home_currency, "")
+            def _aed_repl(m):
+                val_str = m.group(1).replace(",", "")
+                try:
+                    aed_v = float(val_str)
+                    if aed_v <= 0:
+                        return m.group(0)
+                    conv_v = convert_aed(aed_v, home_currency, rate_mode)
+                    fmt_conv = f"{conv_v:,.0f}" if conv_v >= 10 else f"{conv_v:,.2f}"
+                    return f"{m.group(0)} <span style='color:#00732f; font-size:0.88em; font-weight:600;'>(~{_cur_sym}{fmt_conv} {home_currency})</span>"
+                except Exception:
                     return m.group(0)
-                conv_v = convert_aed(aed_v, home_currency, rate_mode)
-                fmt_conv = f"{conv_v:,.0f}" if conv_v >= 10 else f"{conv_v:,.2f}"
-                return f"{m.group(0)} <span style='color:#00732f; font-size:0.88em; font-weight:600;'>(~{_cur_sym}{fmt_conv} {home_currency})</span>"
-            except Exception:
-                return m.group(0)
-        _display_ans = _md_re.sub(r"\bAED\s*([0-9][0-9,]*(?:\.[0-9]+)?)\b", _aed_repl, direct_ans)
-        _ans_html = _md_re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", _display_ans)
-        _ans_html = _md_re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<em>\1</em>", _ans_html)
-        _ans_html = _md_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>\1</a>", _ans_html)
-        _ans_html = _ans_html.replace("\n", "<br/>")
-        _link_html = f" &nbsp;•&nbsp; <a href='{_ext_url}' target='_blank' style='color:#00732f; font-weight:600;'>Open Source ↗</a>" if _ext_url else ""
-        # Contextual tab/drawer signpost chip (guides traveler to the right tool without clutter!)
-        _ql_chk = (active_query or "").lower()
-        _sl_chk = (_src_label or "").lower()
-        _tip_html = ""
-        if any(w in _ql_chk for w in ("flight", "ticket", "visa", "fly", "airfare", "hotel", "stay", "book")) or "international flight" in _sl_chk or "universal flight" in _sl_chk:
-            _tip_html = "✈️ <strong>Next step:</strong> Tap <strong>Book Your Travel to UAE — Visa, Flights &amp; Stays</strong> above to pick your date, cabin class, travelers &amp; currency."
-        elif any(w in _ql_chk for w in ("forex", "currency", "exchange", "gold souk", "fine", "scam", "vat", "drone", "medicine", "banned", "licence", "license", "idp")):
-            _tip_html = "🛡️ <strong>Helpful tab:</strong> Open <strong>Safety &amp; Essentials</strong> at the top for official fines, live gov feeds, Forex &amp; Gold Souk rates, and emergency SOS."
-        elif "transit router" in _sl_chk or " to " in _ql_chk:
-            _tip_html = "📍 <strong>Need exact stops?</strong> Tap <strong>Already in the UAE? Starting Point → Destination &amp; Language</strong> above to compare routes &amp; switch languages."
-        elif any(w in _ql_chk for w in ("itinerary", "plan", "days", "hours", "layover", "restaurant", "eater", "mall")):
-            _tip_html = "🗺️ <strong>Want to browse visually?</strong> Open <strong>Explore &amp; Stay</strong> at the top for the 320-spot catalog, eateries, Trip Wizard &amp; route maps."
-        _signpost_block = (
-            f"<div style='margin-top:10px; background:#f3ead6; border:1px solid #dfd1b0; border-radius:10px; padding:8px 12px; font-size:0.8rem; color:#2b3e32;'>{_tip_html}</div>"
-            if _tip_html else ""
-        )
-        # Add warm Arabic "Marhaba!" greeting on the user's VERY FIRST question in the session
-        _first_q_key = "dp_first_question_greeted"
-        _greet_banner = ""
-        if not st.session_state.get(_first_q_key, False) or st.session_state.get("dp_last_greeted_q") == active_query:
-            st.session_state[_first_q_key] = True
-            st.session_state["dp_last_greeted_q"] = active_query
-            _greet_banner = (
-                "<div style='font-family:\"Cairo\",sans-serif; font-size:0.95rem; font-weight:700; color:#006b3c; margin-bottom:6px;'>"
-                "مرحباً! Marhaba! <span style='font-family:\"Plus Jakarta Sans\",sans-serif; font-weight:600; color:#9c7a3c; font-size:0.84rem;'>— Welcome to DubaiPulse</span>"
-                "</div>"
+            _display_ans = _md_re.sub(r"\bAED\s*([0-9][0-9,]*(?:\.[0-9]+)?)\b", _aed_repl, direct_ans)
+            _ans_html = _md_re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", _display_ans)
+            _ans_html = _md_re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<em>\1</em>", _ans_html)
+            _ans_html = _md_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>\1</a>", _ans_html)
+            _ans_html = _ans_html.replace("\n", "<br/>")
+            _link_html = f" &nbsp;•&nbsp; <a href='{_ext_url}' target='_blank' style='color:#00732f; font-weight:600;'>Open Source ↗</a>" if _ext_url else ""
+            # Contextual tab/drawer signpost chip (guides traveler to the right tool without clutter!)
+            _ql_chk = (active_query or "").lower()
+            _sl_chk = (_src_label or "").lower()
+            _tip_html = ""
+            if any(w in _ql_chk for w in ("flight", "ticket", "visa", "fly", "airfare", "hotel", "stay", "book")) or "international flight" in _sl_chk or "universal flight" in _sl_chk:
+                _tip_html = "✈️ <strong>Next step:</strong> Tap <strong>Book Your Travel to UAE — Visa, Flights &amp; Stays</strong> above to pick your date, cabin class, travelers &amp; currency."
+            elif any(w in _ql_chk for w in ("forex", "currency", "exchange", "gold souk", "fine", "scam", "vat", "drone", "medicine", "banned", "licence", "license", "idp")):
+                _tip_html = "🛡️ <strong>Helpful tab:</strong> Open <strong>Safety &amp; Essentials</strong> at the top for official fines, live gov feeds, Forex &amp; Gold Souk rates, and emergency SOS."
+            elif "transit router" in _sl_chk or " to " in _ql_chk:
+                _tip_html = "📍 <strong>Need exact stops?</strong> Tap <strong>Already in the UAE? Starting Point → Destination &amp; Language</strong> above to compare routes &amp; switch languages."
+            elif any(w in _ql_chk for w in ("itinerary", "plan", "days", "hours", "layover", "restaurant", "eater", "mall")):
+                _tip_html = "🗺️ <strong>Want to browse visually?</strong> Open <strong>Explore &amp; Stay</strong> at the top for the 320-spot catalog, eateries, Trip Wizard &amp; route maps."
+            _signpost_block = (
+                f"<div style='margin-top:10px; background:#f3ead6; border:1px solid #dfd1b0; border-radius:10px; padding:8px 12px; font-size:0.8rem; color:#2b3e32;'>{_tip_html}</div>"
+                if _tip_html else ""
             )
-        _card_html = (
-            f"<div style='background:#ffffff; border:1px solid #e4e7e2; border-top:4px solid {_badge_col}; border-radius:18px; padding:20px 22px; margin-top:16px; margin-bottom:10px; box-shadow:0 10px 26px rgba(22,27,24,0.06);'>"
-            f"<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;'>"
-            f"<div style='display:flex; align-items:center; gap:12px;'>"
-            f"<span style='font-size:1.45rem; background:#f4f5f2; border:1px solid #e4e7e2; border-radius:50%; width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center;'>🇦🇪</span>"
-            f"<div><h3 style='margin:0; font-family:\"Playfair Display\",Georgia,serif; color:#161b18; font-size:1.28rem; font-weight:700;'>DubaiPulse Concierge Answer</h3>"
-            f"<span style='color:#525d56; font-size:0.82rem;'>You asked: <em>\"{active_query}\"</em> ({assist_res.get('lang', 'en').upper()})</span></div>"
-            f"</div>"
-            f"<span style='background:#fafaf8; color:{_badge_col}; border:1px solid {_badge_col}; border-radius:99px; padding:4px 12px; font-size:0.72rem; font-weight:700;'>{_badge_txt}</span>"
-            f"</div>"
-            f"<div style='background:#fafaf8; border-left:4px solid {_badge_col}; padding:14px 18px; border-radius:10px;'>"
-            f"{_greet_banner}"
-            f"<p style='color:#161b18; font-size:1.0rem; line-height:1.68; margin:0; font-weight:500;'>{_ans_html}</p>"
-            f"</div>"
-            f"{_signpost_block}"
-            f"<div style='margin-top:10px; font-size:0.78rem; color:#525d56;'>"
-            f"<strong style='color:#1f2a24;'>Source:</strong> {_src_label} &nbsp;•&nbsp; <strong style='color:#1f2a24;'>Freshness:</strong> {_freshness}{_link_html}"
-            f"</div></div>"
-        )
-        st.markdown(_card_html, unsafe_allow_html=True)
-        # Save this turn into lightweight Zero-PII session chat memory (last 6 messages)
-        if typed_q and direct_ans:
-            _last_u = _chat_hist[-2]["text"] if len(_chat_hist) >= 2 and _chat_hist[-2].get("role") == "user" else None
-            if _last_u != typed_q:
-                _chat_hist.append({"role": "user", "text": typed_q})
-                _chat_hist.append({"role": "assistant", "text": direct_ans})
-                if len(_chat_hist) > 6:
-                    del _chat_hist[:-6]
-        # 1-tap Translate to English button (shown automatically on any non-English answer!)
-        _has_non_ascii_ans = any(ord(ch) > 127 for ch in (direct_ans or "")) and effective_lang != "en" or any(ord(ch) > 1400 for ch in (direct_ans or ""))
-        if _has_non_ascii_ans and active_gemini_key:
-            import hashlib as _tr_hl
-            _ans_hash = _tr_hl.md5((direct_ans or "").encode("utf-8")).hexdigest()[:12]
-            _tr_cache = st.session_state.setdefault("dp_en_translations", {})
-            if _ans_hash in _tr_cache:
-                _tr_html = _md_re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", _tr_cache[_ans_hash]).replace("\n", "<br/>")
-                st.markdown(
-                    f"<div style='background:#f4f5f2; border:1px solid #d5e5dc; border-left:4px solid #006b3c; border-radius:12px; padding:12px 16px; margin:6px 0 10px 0; color:#161b18; font-size:0.9rem; line-height:1.6;'>"
-f"<div style='font-size:0.74rem; font-weight:700; color:#006b3c; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;'>🌐 English Translation</div>"
-                    f"{_tr_html}</div>",
-                    unsafe_allow_html=True,
+            # Add warm Arabic "Marhaba!" greeting on the user's VERY FIRST question in the session
+            _first_q_key = "dp_first_question_greeted"
+            _greet_banner = ""
+            if not st.session_state.get(_first_q_key, False) or st.session_state.get("dp_last_greeted_q") == active_query:
+                st.session_state[_first_q_key] = True
+                st.session_state["dp_last_greeted_q"] = active_query
+                _greet_banner = (
+                    "<div style='font-family:\"Cairo\",sans-serif; font-size:0.95rem; font-weight:700; color:#006b3c; margin-bottom:6px;'>"
+                    "مرحباً! Marhaba! <span style='font-family:\"Plus Jakarta Sans\",sans-serif; font-weight:600; color:#9c7a3c; font-size:0.84rem;'>— Welcome to DubaiPulse</span>"
+                    "</div>"
                 )
-            else:
-                if st.button("🌐 Translate to English", key="dp_translate_to_en_btn", type="secondary"):
-                    _translated_ok = False
-                    try:
-                        import urllib.request as _treq, urllib.parse as _tp, json as _tj
-                        _t_payload = _tj.dumps({
-                            "contents": [{"parts": [{"text": f"Translate the following UAE travel answer into clear, natural English. Preserve all bullet points, numbers, prices, and official URLs accurately. Return ONLY the English translation:\n\n{direct_ans}"}]}]
-                        }).encode("utf-8")
-                        for _tm in ("gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"):
-                            try:
-                                _t_url = f"https://generativelanguage.googleapis.com/v1beta/models/{_tm}:generateContent?key={_tp.quote(active_gemini_key)}"
-                                _r = _treq.Request(_t_url, data=_t_payload, headers={"Content-Type": "application/json"}, method="POST")
-                                with _treq.urlopen(_r, timeout=12) as _resp:
-                                    _d = _tj.loads(_resp.read().decode("utf-8"))
-                                    _c = _d.get("candidates") or []
-                                    if _c:
-                                        _p = (_c[0].get("content") or {}).get("parts") or []
-                                        if _p and (_p[0].get("text") or "").strip():
-                                            _tr_cache[_ans_hash] = (_p[0].get("text") or "").strip()
-                                            st.session_state["skip_voice_autoplay_once"] = True
-                                            _translated_ok = True
-                                            break
-                            except Exception:
-                                continue
-                    except Exception:
+            _card_html = (
+                f"<div style='background:#ffffff; border:1px solid #e4e7e2; border-top:4px solid {_badge_col}; border-radius:18px; padding:20px 22px; margin-top:16px; margin-bottom:10px; box-shadow:0 10px 26px rgba(22,27,24,0.06);'>"
+                f"<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;'>"
+                f"<div style='display:flex; align-items:center; gap:12px;'>"
+                f"<span style='font-size:1.45rem; background:#f4f5f2; border:1px solid #e4e7e2; border-radius:50%; width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center;'>🇦🇪</span>"
+                f"<div><h3 style='margin:0; font-family:\"Playfair Display\",Georgia,serif; color:#161b18; font-size:1.28rem; font-weight:700;'>DubaiPulse Concierge Answer</h3>"
+                f"<span style='color:#525d56; font-size:0.82rem;'>You asked: <em>\"{active_query}\"</em> ({assist_res.get('lang', 'en').upper()})</span></div>"
+                f"</div>"
+                f"<span style='background:#fafaf8; color:{_badge_col}; border:1px solid {_badge_col}; border-radius:99px; padding:4px 12px; font-size:0.72rem; font-weight:700;'>{_badge_txt}</span>"
+                f"</div>"
+                f"<div style='background:#fafaf8; border-left:4px solid {_badge_col}; padding:14px 18px; border-radius:10px;'>"
+                f"{_greet_banner}"
+                f"<p style='color:#161b18; font-size:1.0rem; line-height:1.68; margin:0; font-weight:500;'>{_ans_html}</p>"
+                f"</div>"
+                f"{_signpost_block}"
+                f"<div style='margin-top:10px; font-size:0.78rem; color:#525d56;'>"
+                f"<strong style='color:#1f2a24;'>Source:</strong> {_src_label} &nbsp;•&nbsp; <strong style='color:#1f2a24;'>Freshness:</strong> {_freshness}{_link_html}"
+                f"</div></div>"
+            )
+            st.markdown(_card_html, unsafe_allow_html=True)
+            # Save this turn into lightweight Zero-PII session chat memory (last 6 messages)
+            if typed_q and direct_ans:
+                _last_u = _chat_hist[-2]["text"] if len(_chat_hist) >= 2 and _chat_hist[-2].get("role") == "user" else None
+                if _last_u != typed_q:
+                    _chat_hist.append({"role": "user", "text": typed_q})
+                    _chat_hist.append({"role": "assistant", "text": direct_ans})
+                    if len(_chat_hist) > 6:
+                        del _chat_hist[:-6]
+            # 1-tap Translate to English button (shown automatically on any non-English answer!)
+            _has_non_ascii_ans = any(ord(ch) > 127 for ch in (direct_ans or "")) and effective_lang != "en" or any(ord(ch) > 1400 for ch in (direct_ans or ""))
+            if _has_non_ascii_ans and active_gemini_key:
+                import hashlib as _tr_hl
+                _ans_hash = _tr_hl.md5((direct_ans or "").encode("utf-8")).hexdigest()[:12]
+                _tr_cache = st.session_state.setdefault("dp_en_translations", {})
+                if _ans_hash in _tr_cache:
+                    _tr_html = _md_re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", _tr_cache[_ans_hash]).replace("\n", "<br/>")
+                    st.markdown(
+                        f"<div style='background:#f4f5f2; border:1px solid #d5e5dc; border-left:4px solid #006b3c; border-radius:12px; padding:12px 16px; margin:6px 0 10px 0; color:#161b18; font-size:0.9rem; line-height:1.6;'>"
+    f"<div style='font-size:0.74rem; font-weight:700; color:#006b3c; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;'>🌐 English Translation</div>"
+                        f"{_tr_html}</div>",
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    if st.button("🌐 Translate to English", key="dp_translate_to_en_btn", type="secondary"):
                         _translated_ok = False
-                    if _translated_ok:
-                        st.rerun()
-                    else:
-                        st.caption("Translation temporarily unavailable — please click again.")
-        # Clean inline Chat Continuation bar right under the answer (Type OR Speak + Reply + New!)
-        def _send_chat_followup():
-            _rep = (st.session_state.get("dp_followup_input") or "").strip()
-            if _rep:
-                st.session_state["copilot_text_input"] = _rep
-                st.session_state["copilot_query"] = _rep
+                        try:
+                            import urllib.request as _treq, urllib.parse as _tp, json as _tj
+                            _t_payload = _tj.dumps({
+                                "contents": [{"parts": [{"text": f"Translate the following UAE travel answer into clear, natural English. Preserve all bullet points, numbers, prices, and official URLs accurately. Return ONLY the English translation:\n\n{direct_ans}"}]}]
+                            }).encode("utf-8")
+                            for _tm in ("gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"):
+                                try:
+                                    _t_url = f"https://generativelanguage.googleapis.com/v1beta/models/{_tm}:generateContent?key={_tp.quote(active_gemini_key)}"
+                                    _r = _treq.Request(_t_url, data=_t_payload, headers={"Content-Type": "application/json"}, method="POST")
+                                    with _treq.urlopen(_r, timeout=12) as _resp:
+                                        _d = _tj.loads(_resp.read().decode("utf-8"))
+                                        _c = _d.get("candidates") or []
+                                        if _c:
+                                            _p = (_c[0].get("content") or {}).get("parts") or []
+                                            if _p and (_p[0].get("text") or "").strip():
+                                                _tr_cache[_ans_hash] = (_p[0].get("text") or "").strip()
+                                                st.session_state["skip_voice_autoplay_once"] = True
+                                                _translated_ok = True
+                                                break
+                                except Exception:
+                                    continue
+                        except Exception:
+                            _translated_ok = False
+                        if _translated_ok:
+                            st.rerun()
+                        else:
+                            st.caption("Translation temporarily unavailable — please click again.")
+            # Clean inline Chat Continuation bar right under the answer (Type OR Speak + Reply + New!)
+            def _send_chat_followup():
+                _rep = (st.session_state.get("dp_followup_input") or "").strip()
+                if _rep:
+                    st.session_state["copilot_text_input"] = _rep
+                    st.session_state["copilot_query"] = _rep
+                    st.session_state["dp_followup_input"] = ""
+            def _on_followup_voice():
+                _aud = st.session_state.get("dp_followup_mic")
+                if _aud is None:
+                    return
+                _cur_l = st.session_state.get("copilot_lang_selector") or st.session_state.get("copilot_lang", "en")
+                _txt = _transcribe_audio_obj(_aud, _cur_l)
+                if _txt:
+                    _dl = detect_tourist_language(_txt)
+                    if _dl and _dl != "en":
+                        st.session_state["copilot_lang"] = _dl
+                    st.session_state["copilot_text_input"] = _txt
+                    st.session_state["copilot_query"] = _txt
+                    st.session_state["voice_autoplay_reply"] = True
+                    st.session_state["voice_status_msg"] = f"Heard: \"{_txt}\""
+            def _reset_chat_topic():
+                st.session_state["dp_chat_history"] = []
+                st.session_state["dp_cached_assist_key"] = None
+                st.session_state["copilot_text_input"] = ""
+                st.session_state["copilot_query"] = ""
                 st.session_state["dp_followup_input"] = ""
-        def _on_followup_voice():
-            _aud = st.session_state.get("dp_followup_mic")
-            if _aud is None:
-                return
-            _cur_l = st.session_state.get("copilot_lang_selector") or st.session_state.get("copilot_lang", "en")
-            _txt = _transcribe_audio_obj(_aud, _cur_l)
-            if _txt:
-                _dl = detect_tourist_language(_txt)
-                if _dl and _dl != "en":
-                    st.session_state["copilot_lang"] = _dl
-                st.session_state["copilot_text_input"] = _txt
-                st.session_state["copilot_query"] = _txt
-                st.session_state["voice_autoplay_reply"] = True
-                st.session_state["voice_status_msg"] = f"Heard: \"{_txt}\""
-        def _reset_chat_topic():
-            st.session_state["dp_chat_history"] = []
-            st.session_state["dp_cached_assist_key"] = None
-            st.session_state["copilot_text_input"] = ""
-            st.session_state["copilot_query"] = ""
-            st.session_state["dp_followup_input"] = ""
-            st.session_state["dp_first_question_greeted"] = False
-        _fc_in, _fc_mic, _fc_go, _fc_rst = st.columns([2.9, 1.2, 0.85, 0.75], gap="small")
-        with _fc_in:
-            st.text_input("Continue chat", key="dp_followup_input", label_visibility="collapsed", placeholder="Reply or speak to continue (e.g., 'beaches & parks', 'budget hotels')...")
-        with _fc_mic:
-            st.audio_input("Speak reply", key="dp_followup_mic", label_visibility="collapsed", on_change=_on_followup_voice)
-        with _fc_go:
-            st.button("Reply", key="dp_followup_send", type="primary", on_click=_send_chat_followup, use_container_width=True)
-        with _fc_rst:
-            st.button("↺ New", key="dp_followup_reset", type="secondary", on_click=_reset_chat_topic, use_container_width=True)
-        _fu_opts = search_result.get("follow_up_options") or []
-        if not _fu_opts:
-            # Proactive rotating USP discovery chips so travelers & judges keep exploring naturally!
-            _ql_e = (active_query or "").lower()
-            if any(w in _ql_e for w in ("flight", "ticket", "visa", "delhi", "kerala", "india")):
-                _fu_opts = ["Explore top places in Dubai", "Pure veg vs Michelin dining?", "Buying gold? Check fair fees"]
-            elif any(w in _ql_e for w in ("gold", "shop", "mall", "vat", "refund")):
-                _fu_opts = ["How to claim Planet VAT refund?", "Travel with friends — split costs", "Check official city passes"]
-            elif any(w in _ql_e for w in ("food", "veg", "restaurant", "michelin", "dinner")):
-                _fu_opts = ["Buying gold in Dubai Souk?", "Can I drive with my licence?", "Explore 14h layover plan"]
-            else:
-                _fu_opts = ["Pure veg or Michelin dining?", "Buying gold? Fair-fee check", "Split expenses with friends?"]
-        if _fu_opts:
-            def _pick_followup(choice_text):
-                st.session_state["copilot_text_input"] = choice_text
-                st.session_state["copilot_query"] = choice_text
-                st.session_state["voice_autoplay_reply"] = True
-            st.markdown("<div style='font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#9c7a3c; margin:8px 0 4px 0;'>Keep Exploring · Tap a Quick Idea</div>", unsafe_allow_html=True)
-            _fu_cols = st.columns(len(_fu_opts))
-            for _fi, _fopt in enumerate(_fu_opts):
-                with _fu_cols[_fi]:
-                    st.button(_fopt, key=f"fu_opt_{_fi}", on_click=_pick_followup, args=(_fopt,), use_container_width=True)
-        # Calm, ultra-clean 2x3 "While You're Here" essentials card + 1 joyful VAT Refund gold line (zero clutter!)
-        _is_plan_ans = any(k in (direct_ans or "").lower() for k in ("layover plan", "trip plan", "itinerary", "welcome to your uae trip plan"))
-        if _is_plan_ans:
-            st.markdown("""
+                st.session_state["dp_first_question_greeted"] = False
+            _fc_in, _fc_mic, _fc_go, _fc_rst = st.columns([2.9, 1.2, 0.85, 0.75], gap="small")
+            with _fc_in:
+                st.text_input("Continue chat", key="dp_followup_input", label_visibility="collapsed", placeholder="Reply or speak to continue (e.g., 'beaches & parks', 'budget hotels')...")
+            with _fc_mic:
+                st.audio_input("Speak reply", key="dp_followup_mic", label_visibility="collapsed", on_change=_on_followup_voice)
+            with _fc_go:
+                st.button("Reply", key="dp_followup_send", type="primary", on_click=_send_chat_followup, use_container_width=True)
+            with _fc_rst:
+                st.button("↺ New", key="dp_followup_reset", type="secondary", on_click=_reset_chat_topic, use_container_width=True)
+            _fu_opts = search_result.get("follow_up_options") or []
+            if not _fu_opts:
+                # Proactive rotating USP discovery chips so travelers & judges keep exploring naturally!
+                _ql_e = (active_query or "").lower()
+                if any(w in _ql_e for w in ("flight", "ticket", "visa", "delhi", "kerala", "india")):
+                    _fu_opts = ["Explore top places in Dubai", "Pure veg vs Michelin dining?", "Buying gold? Check fair fees"]
+                elif any(w in _ql_e for w in ("gold", "shop", "mall", "vat", "refund")):
+                    _fu_opts = ["How to claim Planet VAT refund?", "Travel with friends — split costs", "Check official city passes"]
+                elif any(w in _ql_e for w in ("food", "veg", "restaurant", "michelin", "dinner")):
+                    _fu_opts = ["Buying gold in Dubai Souk?", "Can I drive with my licence?", "Explore 14h layover plan"]
+                else:
+                    _fu_opts = ["Pure veg or Michelin dining?", "Buying gold? Fair-fee check", "Split expenses with friends?"]
+            if _fu_opts:
+                def _pick_followup(choice_text):
+                    st.session_state["copilot_text_input"] = choice_text
+                    st.session_state["copilot_query"] = choice_text
+                    st.session_state["voice_autoplay_reply"] = True
+                st.markdown("<div style='font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#9c7a3c; margin:8px 0 4px 0;'>Keep Exploring · Tap a Quick Idea</div>", unsafe_allow_html=True)
+                _fu_cols = st.columns(len(_fu_opts))
+                for _fi, _fopt in enumerate(_fu_opts):
+                    with _fu_cols[_fi]:
+                        st.button(_fopt, key=f"fu_opt_{_fi}", on_click=_pick_followup, args=(_fopt,), use_container_width=True)
+            # Calm, ultra-clean 2x3 "While You're Here" essentials card + 1 joyful VAT Refund gold line (zero clutter!)
+            _is_plan_ans = any(k in (direct_ans or "").lower() for k in ("layover plan", "trip plan", "itinerary", "welcome to your uae trip plan"))
+            if _is_plan_ans:
+                st.markdown("""
 <div style='background:#fbf6ea; border:1.5px solid #dfd1b0; border-radius:18px; padding:18px 20px; margin:12px 0 10px 0; box-shadow:0 8px 22px rgba(20,38,28,0.05);'>
 <div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:12px;'>
 <div style='font-family:"Playfair Display",Georgia,serif; font-size:1.12rem; font-weight:700; color:#14261c;'>While You're Here · Calm Essentials</div>
@@ -1691,17 +1695,17 @@ f"<div style='font-size:0.74rem; font-weight:700; color:#006b3c; text-transform:
 </div>
 </div>
             """, unsafe_allow_html=True)
-        _fb_trace = search_result.get("trace") or []
-        if _fb_trace and st.session_state.get("sidebar_show_trace", False):
-            with st.expander("🔎 How the AI Found This (Judge / Developer Trace)", expanded=True):
-                for _t in _fb_trace:
-                    st.markdown(f"**{_t.get('step', '')}** — `{_t.get('status', '')}`: {_t.get('detail', '')}")
+            _fb_trace = search_result.get("trace") or []
+            if _fb_trace and st.session_state.get("sidebar_show_trace", False):
+                with st.expander("🔎 How the AI Found This (Judge / Developer Trace)", expanded=True):
+                    for _t in _fb_trace:
+                        st.markdown(f"**{_t.get('step', '')}** — `{_t.get('status', '')}`: {_t.get('detail', '')}")
 
-    # 🔊 AUDIO VOICE READOUT PLAYER (only shown after an actual answer; fixed at 1.25× speed; NO "Welcome to Dubai" tail!)
-    if direct_ans:
-        col_aud_label, col_aud_widget = st.columns([1.6, 2.4])
-        with col_aud_label:
-            st.markdown(f"""
+        # 🔊 AUDIO VOICE READOUT PLAYER (only shown after an actual answer; fixed at 1.25× speed; NO "Welcome to Dubai" tail!)
+        if direct_ans:
+            col_aud_label, col_aud_widget = st.columns([1.6, 2.4])
+            with col_aud_label:
+                st.markdown(f"""
 <div style='background:#ffffff; border:1px solid #dfd1b0; border-left:4px solid #00732f; border-radius:14px; padding:10px 16px; margin:4px 0; box-shadow:0 4px 14px rgba(20,38,28,0.06);'>
 <div style='display:flex; align-items:center; gap:10px;'>
 <span style='font-size:1.35rem;'>🔊</span>
@@ -1712,20 +1716,20 @@ f"<div style='font-size:0.74rem; font-weight:700; color:#006b3c; text-transform:
 </div>
 </div>
             """, unsafe_allow_html=True)
-        with col_aud_widget:
-            import re as _aud_re, base64 as _aud_b64
-            _clean_spoken = _aud_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"\1", direct_ans or "")
-            _clean_spoken = _aud_re.sub(r"https?://\S+", "", _clean_spoken)
-            _clean_spoken = _aud_re.sub(r"[*_`#•↗]+", " ", _clean_spoken)
-            _clean_spoken = _aud_re.sub(r"\s+", " ", _clean_spoken).strip()
-            audio_mp3_data = generate_cached_audio_mp3(_clean_spoken, effective_lang)
-            _skip_auto = bool(st.session_state.pop("skip_voice_autoplay_once", False))
-            _should_autoplay = bool(st.session_state.pop("voice_autoplay_reply", False)) and not _skip_auto
-            if audio_mp3_data:
-                _b64_mp3 = _aud_b64.b64encode(audio_mp3_data).decode("ascii")
-                _auto_attr = "autoplay" if _should_autoplay else ""
-                import streamlit.components.v1 as _st_comp
-                _st_comp.html(f"""
+            with col_aud_widget:
+                import re as _aud_re, base64 as _aud_b64
+                _clean_spoken = _aud_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"\1", direct_ans or "")
+                _clean_spoken = _aud_re.sub(r"https?://\S+", "", _clean_spoken)
+                _clean_spoken = _aud_re.sub(r"[*_`#•↗]+", " ", _clean_spoken)
+                _clean_spoken = _aud_re.sub(r"\s+", " ", _clean_spoken).strip()
+                audio_mp3_data = generate_cached_audio_mp3(_clean_spoken, effective_lang)
+                _skip_auto = bool(st.session_state.pop("skip_voice_autoplay_once", False))
+                _should_autoplay = bool(st.session_state.pop("voice_autoplay_reply", False)) and not _skip_auto
+                if audio_mp3_data:
+                    _b64_mp3 = _aud_b64.b64encode(audio_mp3_data).decode("ascii")
+                    _auto_attr = "autoplay" if _should_autoplay else ""
+                    import streamlit.components.v1 as _st_comp
+                    _st_comp.html(f"""
                 <div style='display:flex; align-items:center; gap:8px; height:52px;'>
                   <audio id='dp-aud' controls {_auto_attr} preload='metadata' style='width:100%; height:42px; border-radius:99px;'
                          src='data:audio/mp3;base64,{_b64_mp3}'></audio>
