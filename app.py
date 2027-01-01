@@ -1647,11 +1647,23 @@ with tab_main_ask:
         with _fc_rst:
             st.button("↺ New", key="dp_followup_reset", type="secondary", on_click=_reset_chat_topic, use_container_width=True)
         _fu_opts = search_result.get("follow_up_options") or []
+        if not _fu_opts:
+            # Proactive rotating USP discovery chips so travelers & judges keep exploring naturally!
+            _ql_e = (active_query or "").lower()
+            if any(w in _ql_e for w in ("flight", "ticket", "visa", "delhi", "kerala", "india")):
+                _fu_opts = ["Explore top places in Dubai", "Pure veg vs Michelin dining?", "Buying gold? Check fair fees"]
+            elif any(w in _ql_e for w in ("gold", "shop", "mall", "vat", "refund")):
+                _fu_opts = ["How to claim Planet VAT refund?", "Travel with friends — split costs", "Check official city passes"]
+            elif any(w in _ql_e for w in ("food", "veg", "restaurant", "michelin", "dinner")):
+                _fu_opts = ["Buying gold in Dubai Souk?", "Can I drive with my licence?", "Explore 14h layover plan"]
+            else:
+                _fu_opts = ["Pure veg or Michelin dining?", "Buying gold? Fair-fee check", "Split expenses with friends?"]
         if _fu_opts:
             def _pick_followup(choice_text):
                 st.session_state["copilot_text_input"] = choice_text
                 st.session_state["copilot_query"] = choice_text
                 st.session_state["voice_autoplay_reply"] = True
+            st.markdown("<div style='font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#9c7a3c; margin:8px 0 4px 0;'>Keep Exploring · Tap a Quick Idea</div>", unsafe_allow_html=True)
             _fu_cols = st.columns(len(_fu_opts))
             for _fi, _fopt in enumerate(_fu_opts):
                 with _fu_cols[_fi]:
