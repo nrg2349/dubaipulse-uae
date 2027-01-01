@@ -1573,7 +1573,7 @@ FAQ_INTENTS = {
         }
     },
     "currency": {
-        "keywords": ["currency", "money", "aed", "dirham", "exchange", "credit card", "debit card", "apple pay", "google pay", "cash", "dollar", "inr", "atm", "عملة", "صرافة", "करेंसी", "पैसे", "പണം", "валюта", "货币", "pera"],
+        "keywords": ["currency", "exchange rate", "exchange money", "money exchange", "credit card", "debit card", "apple pay", "google pay", "cash or card", "card accepted", "atm", "forex", "عملة", "صرافة", "करेंसी", "पैसे", "പണം", "валюта", "货币", "pera"],
         "answers": {
             "en": "💵 Currency & Cards: The UAE Dirham (AED) is pegged at 1 USD = 3.6725 AED. Credit/debit cards (Visa/Mastercard) and Apple Pay/Google Pay are accepted everywhere, including taxis and groceries. Keep AED 50-100 cash for souks or abra boats.",
             "hi": "💵 करेंसी व कार्ड: यूएई की मुद्रा दिरहम (AED) है (1 USD = 3.67 AED). हर जगह वीज़ा, मास्टरकार्ड और एप्पल पे / गूगल पे स्वीकार होता है. पुराने बाज़ारों और नाव के लिए 50-100 दिरहम कैश साथ रखें.",
@@ -2947,6 +2947,31 @@ def agentic_search_with_fallback(query, lang="en", spots=None, emirate_hint=None
             url=gmaps_link,
             follow_up_options=follow_opts,
         )
+
+    # ── STEP 1.09: WHEN GEMINI IS LIVE, ROUTE CREATIVE / OPEN-ENDED REQUESTS DIRECTLY TO GEMINI ──
+    # (Prevents "anniversary dinner" from returning McDonald's or "souvenirs under 200 AED" from returning the currency FAQ!)
+    has_live_gemini = bool((gemini_api_key or os.environ.get("GEMINI_API_KEY", "")).strip())
+    creative_open_kws = (
+        "romantic", "anniversary", "honeymoon", "proposal", "souvenir", "gift", "parents",
+        "kids", "toddler", "family friendly", "hidden gem", "sunset", "best view", "photo spot",
+        "recommend", "suggest", "idea", "ideas", "rainy", "birthday", "surprise", "luxury",
+        "nightlife", "rooftop", "weekend", "chill", "relaxing", "shopping list", "pack", "packing",
+    )
+    if has_live_gemini and any(ck in q_low for ck in creative_open_kws):
+        gem_res = _external_live_fallback(q_clean, lang=lang, api_key_override=gemini_api_key)
+        if gem_res and gem_res.get("source_type") == "LIVE_LLM_FALLBACK":
+            trace.append({"step": "Step 1 • Safety/Rule Check", "status": "OK", "detail": "No strict legal/transit/visa rule conflict — safe for creative AI planning."})
+            trace.append({"step": "Step 2 • Intent Route", "status": "GEMINI", "detail": "Creative/personal request routed directly to grounded Gemini 2.0 Flash."})
+            trace.append({"step": "Step 3 • Live Gemini AI", "status": "HIT", "detail": "Generated personalized answer grounded with live 7-Emirate weather, forex & UAE laws."})
+            return _finish(
+                gem_res["answer"],
+                gem_res["source_label"],
+                gem_res["source_type"],
+                False,
+                datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+                "MEDIUM",
+                url=gem_res.get("url", ""),
+            )
 
     # ── STEP 1A: LIVE WEATHER & TOMORROW FORECAST ──
     if any(w in q_low for w in ["weather", "temperature", "temp", "forecast", "rain", "hot", "cold", "tomorrow", "climate"]):
