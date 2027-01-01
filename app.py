@@ -1029,7 +1029,8 @@ with tab_main_ask:
         wav_bytes = aud.getvalue()
 
         # 1) Primary (auto-detects ANY language & code-mixed Manglish/Hinglish!): Gemini multimodal audio
-        _g_key = (st.session_state.get("gemini_api_key_input") or os.environ.get("GEMINI_API_KEY", "")).strip()
+        import os as _os_v
+        _g_key = (st.session_state.get("gemini_api_key_input") or _os_v.environ.get("GEMINI_API_KEY", "")).strip()
         if not _g_key:
             try:
                 _g_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
