@@ -1522,6 +1522,44 @@ with tab_main_ask:
             f"</div></div>"
         )
         st.markdown(_card_html, unsafe_allow_html=True)
+        # 1-tap Translate to English button (shown automatically on any non-English answer!)
+        _has_non_ascii_ans = any(ord(ch) > 127 for ch in (direct_ans or "")) and effective_lang != "en" or any(ord(ch) > 1400 for ch in (direct_ans or ""))
+        if _has_non_ascii_ans and active_gemini_key:
+            import hashlib as _tr_hl
+            _ans_hash = _tr_hl.md5((direct_ans or "").encode("utf-8")).hexdigest()[:12]
+            _tr_cache = st.session_state.setdefault("dp_en_translations", {})
+            if _ans_hash in _tr_cache:
+                _tr_html = _md_re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", _tr_cache[_ans_hash]).replace("\n", "<br/>")
+                st.markdown(
+                    f"<div style='background:#f4f5f2; border:1px solid #d5e5dc; border-left:4px solid #006b3c; border-radius:12px; padding:12px 16px; margin:6px 0 10px 0; color:#161b18; font-size:0.9rem; line-height:1.6;'>"
+                    f"<div style='font-size:0.74rem; font-weight:700; color:#006b3c; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;'>🌐 English Translation</div>"
+                    f"{_tr_html}</div>",
+                    unsafe_allow_html=True,
+                )
+            else:
+                if st.button("🌐 Translate to English", key=f"tr_en_btn_{_ans_hash}", type="secondary"):
+                    try:
+                        import urllib.request as _treq, urllib.parse as _tp, json as _tj
+                        _t_payload = _tj.dumps({
+                            "contents": [{"parts": [{"text": f"Translate the following UAE travel answer into clear, natural English. Preserve all bullet points, numbers, prices, and official URLs accurately. Return ONLY the English translation:\n\n{direct_ans}"}]}]
+                        }).encode("utf-8")
+                        for _tm in ("gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"):
+                            try:
+                                _t_url = f"https://generativelanguage.googleapis.com/v1beta/models/{_tm}:generateContent?key={_tp.quote(active_gemini_key)}"
+                                _r = _treq.Request(_t_url, data=_t_payload, headers={"Content-Type": "application/json"}, method="POST")
+                                with _treq.urlopen(_r, timeout=10) as _resp:
+                                    _d = _tj.loads(_resp.read().decode("utf-8"))
+                                    _c = _d.get("candidates") or []
+                                    if _c:
+                                        _p = (_c[0].get("content") or {}).get("parts") or []
+                                        if _p and (_p[0].get("text") or "").strip():
+                                            _tr_cache[_ans_hash] = (_p[0].get("text") or "").strip()
+                                            st.rerun()
+                                            break
+                            except Exception:
+                                continue
+                    except Exception:
+                        st.caption("Translation temporarily unavailable — please try again.")
         _fu_opts = search_result.get("follow_up_options") or []
         if _fu_opts:
             def _pick_followup(choice_text):
