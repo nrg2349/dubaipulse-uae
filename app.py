@@ -115,14 +115,13 @@ html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Warm Royal Emirati Pearl & Sandstone canvas with whisper-soft UAE flag ambient wash */
+/* Modern Crisp Pearl & Deep Emerald canvas */
 .stApp {
     background:
-        radial-gradient(circle at 4% 10%, rgba(210, 35, 42, 0.045) 0%, transparent 34%),
-        radial-gradient(circle at 96% 8%, rgba(0, 115, 47, 0.06) 0%, transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(168, 120, 24, 0.065) 0%, transparent 42%),
-        #fbf6ea !important;
-    color: #14261c !important;
+        radial-gradient(circle at 92% 6%, rgba(0, 107, 60, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 8% 96%, rgba(156, 122, 60, 0.035) 0%, transparent 42%),
+        #fafaf8 !important;
+    color: #161b18 !important;
 }
 .stApp::before {
     content: "";
@@ -130,8 +129,8 @@ html, body, [class*="css"] {
     top: 0;
     left: 0;
     right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, #d2232a 0 20%, #00732f 20% 50%, #fffdf7 50% 78%, #1c201d 78%);
+    height: 3px;
+    background: linear-gradient(90deg, #c8102e 0 18%, #006b3c 18% 50%, #ffffff 50% 78%, #161b18 78%);
     z-index: 999999;
 }
 [data-testid="stWidgetLabel"] label,
@@ -139,7 +138,7 @@ html, body, [class*="css"] {
 .stSelectbox label,
 .stTextInput label,
 .stAudioInput label {
-    color: #1f3327 !important;
+    color: #24302a !important;
     font-weight: 600 !important;
     font-size: 0.86rem !important;
 }
@@ -147,37 +146,38 @@ div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div,
 div[data-baseweb="base-input"] > input {
     background-color: #ffffff !important;
-    color: #14261c !important;
-    border-color: #d9caa4 !important;
-    border-radius: 14px !important;
+    color: #161b18 !important;
+    border-color: #dde1dc !important;
+    border-radius: 12px !important;
 }
 div[data-baseweb="select"] span,
 div[data-baseweb="select"] svg {
-    color: #14261c !important;
-    fill: #14261c !important;
+    color: #161b18 !important;
+    fill: #161b18 !important;
 }
 button[kind="secondary"],
 div[data-testid="stButton"] > button[kind="secondary"] {
-    background-color: rgba(255, 255, 255, 0.92) !important;
-    color: #1c3326 !important;
-    border: 1px solid #dfd1b0 !important;
+    background-color: #ffffff !important;
+    color: #1c2621 !important;
+    border: 1px solid #dfe3de !important;
     border-radius: 99px !important;
     font-weight: 600 !important;
     white-space: normal !important;
     line-height: 1.25 !important;
-    padding: 0.42rem 0.78rem !important;
-    min-height: 2.4rem !important;
-    box-shadow: 0 3px 10px rgba(20, 38, 28, 0.05) !important;
+    padding: 0.44rem 0.84rem !important;
+    min-height: 2.45rem !important;
+    box-shadow: 0 2px 8px rgba(22, 27, 24, 0.04) !important;
+    transition: all 0.16s ease !important;
 }
 button[kind="secondary"]:hover,
 div[data-testid="stButton"] > button[kind="secondary"]:hover {
-    background-color: #00732f !important;
-    border-color: #00732f !important;
-    color: #ffffff !important;
+    background-color: #eef6f1 !important;
+    border-color: #006b3c !important;
+    color: #006b3c !important;
 }
 button[kind="primary"],
 div[data-testid="stButton"] > button[kind="primary"] {
-    background: linear-gradient(135deg, #b5831c, #93660f) !important;
+    background: linear-gradient(135deg, #006b3c, #00522e) !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 99px !important;
@@ -185,27 +185,33 @@ div[data-testid="stButton"] > button[kind="primary"] {
     white-space: normal !important;
     line-height: 1.25 !important;
     min-height: 2.65rem !important;
-    box-shadow: 0 6px 18px rgba(168, 120, 24, 0.28) !important;
+    box-shadow: 0 6px 18px rgba(0, 107, 60, 0.22) !important;
+    transition: all 0.16s ease !important;
+}
+button[kind="primary"]:hover,
+div[data-testid="stButton"] > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #007d46, #006136) !important;
+    box-shadow: 0 8px 22px rgba(0, 107, 60, 0.28) !important;
 }
 button[data-baseweb="tab"] {
-    color: #4a5d51 !important;
+    color: #525d56 !important;
     font-weight: 600 !important;
 }
 button[data-baseweb="tab"][aria-selected="true"] {
-    color: #00732f !important;
+    color: #006b3c !important;
     font-weight: 700 !important;
 }
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #f5ecd8 0%, #eee2c7 100%) !important;
-    border-right: 1px solid #dfd1b0 !important;
+    background: #f4f5f2 !important;
+    border-right: 1px solid #e4e7e2 !important;
 }
 .em-arch-frame {
-    border-radius: 240px 240px 26px 26px;
+    border-radius: 240px 240px 24px 24px;
     overflow: hidden;
-    border: 8px solid #ffffff;
-    box-shadow: 0 24px 58px rgba(20, 38, 28, 0.16);
+    border: 6px solid #ffffff;
+    box-shadow: 0 22px 52px rgba(22, 27, 24, 0.12);
     position: relative;
-    background: #e9dec4;
+    background: #eaede8;
 }
 .em-arch-frame img {
     width: 100%;
@@ -218,32 +224,33 @@ section[data-testid="stSidebar"] {
     bottom: 16px;
     left: 16px;
     right: 16px;
-    background: rgba(251, 246, 234, 0.94);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(168, 120, 24, 0.32);
+    border: 1px solid rgba(22, 27, 24, 0.08);
     border-radius: 16px;
     padding: 12px 16px;
-    color: #14261c;
+    color: #161b18;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-shadow: 0 8px 22px rgba(22, 27, 24, 0.08);
 }
 .dp-serif { font-family: 'Playfair Display', Georgia, serif; }
-.dp-arabic { font-family: 'Cairo', sans-serif; color: #a87818; font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+.dp-arabic { font-family: 'Cairo', sans-serif; color: #9c7a3c; font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
 
 /* Unified Gemini-style single-pill Ask DubaiPulse bar */
 .st-key-dp_gemini_bar {
     background: #ffffff !important;
-    border: 1.5px solid #dfd1b0 !important;
+    border: 1.5px solid #dde1dc !important;
     border-radius: 999px !important;
-    padding: 4px 6px 4px 16px !important;
-    box-shadow: 0 8px 24px rgba(20, 38, 28, 0.08) !important;
+    padding: 4px 6px 4px 18px !important;
+    box-shadow: 0 8px 24px rgba(22, 27, 24, 0.06) !important;
     transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
     margin-bottom: 4px !important;
 }
 .st-key-dp_gemini_bar:focus-within {
-    border-color: #00732f !important;
-    box-shadow: 0 10px 28px rgba(0, 115, 47, 0.14) !important;
+    border-color: #006b3c !important;
+    box-shadow: 0 10px 28px rgba(0, 107, 60, 0.14) !important;
 }
 .st-key-dp_gemini_bar div[data-testid="stHorizontalBlock"] {
     align-items: center !important;
@@ -287,38 +294,44 @@ section[data-testid="stSidebar"] {
     .em-arch-frame img { height: 300px; }
 }
 
-/* Cards */
+/* Cards (unified crisp white Pearl & Emerald across all tabs!) */
 .pulse-card {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 30, 54, 0.92) 100%);
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: #ffffff;
+    border: 1px solid #e4e7e2;
     border-radius: 16px;
     padding: 20px;
     margin: 12px 0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(56, 189, 248, 0.05);
+    box-shadow: 0 6px 22px rgba(22, 27, 24, 0.05);
+    color: #161b18;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .pulse-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 28px rgba(22, 27, 24, 0.08);
+    border-color: #c8d9ce;
 }
 
 .mall-card {
-    background: linear-gradient(135deg, rgba(20, 26, 48, 0.95) 0%, rgba(13, 20, 38, 0.95) 100%);
-    border: 1px solid rgba(244, 114, 182, 0.25);
+    background: #ffffff;
+    border: 1px solid #e4e7e2;
     border-radius: 14px;
     padding: 18px;
     margin: 10px 0;
+    color: #161b18;
+    box-shadow: 0 4px 16px rgba(22, 27, 24, 0.04);
 }
 
 .wizard-card {
-    background: linear-gradient(135deg, rgba(24, 34, 53, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border: 1px solid rgba(96, 165, 250, 0.25);
+    background: #ffffff;
+    border: 1px solid #e4e7e2;
     border-radius: 14px;
     padding: 18px;
     margin-bottom: 14px;
+    color: #161b18;
+    box-shadow: 0 4px 16px rgba(22, 27, 24, 0.04);
 }
 
-/* Badges */
+/* Badges (clean high-contrast pills on white) */
 .badge {
     display: inline-block;
     padding: 4px 11px;
@@ -327,12 +340,12 @@ section[data-testid="stSidebar"] {
     font-weight: 600;
     margin: 2px;
 }
-.badge-emirate   { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
-.badge-category  { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
-.badge-tier-low  { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
-.badge-tier-mod  { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
-.badge-tier-prem { background: rgba(236, 72, 153, 0.18); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.35); }
-.badge-free      { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-weight:700; }
+.badge-emirate   { background: #eef6f1; color: #006b3c; border: 1px solid #c3dfd0; }
+.badge-category  { background: #f4f5f2; color: #36413b; border: 1px solid #dce0da; }
+.badge-tier-low  { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+.badge-tier-mod  { background: #fef7e6; color: #8a6412; border: 1px solid #f0d799; }
+.badge-tier-prem { background: #f5f2eb; color: #6e5420; border: 1px solid #dfd3b8; }
+.badge-free      { background: #eef6f1; color: #006b3c; border: 1px solid #b5d8c5; font-weight:700; }
 
 /* Banners */
 .banner-danger {
