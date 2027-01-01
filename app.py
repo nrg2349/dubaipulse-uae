@@ -734,17 +734,24 @@ with st.sidebar:
         _secret_gem_key = ""
     import os as _os_mod
     _env_gem_key = _os_mod.environ.get("GEMINI_API_KEY", "").strip()
-    _user_gem_key = st.text_input(
-        "Gemini API Key (kept in memory only)",
-        type="password",
-        placeholder="Paste key from aistudio.google.com/apikey",
-        key="sidebar_gemini_api_key",
-    ).strip()
-    active_gemini_key = _user_gem_key or _env_gem_key or _secret_gem_key
-    if active_gemini_key:
-        st.caption("🟢 Live Gemini AI connected (grounded with live UAE data).")
+    if _env_gem_key or _secret_gem_key:
+        active_gemini_key = _env_gem_key or _secret_gem_key
+        st.markdown(
+            "<div style='background:#eaf5ee; border:1px solid #b7dfc4; border-radius:10px; padding:8px 11px; font-size:0.78rem; color:#00732f; font-weight:700; margin-bottom:6px;'>🟢 Live AI Concierge Active</div>",
+            unsafe_allow_html=True,
+        )
     else:
-        st.caption("⚪ Using verified local UAE data + zero-key web fallback. Add a free key above to unlock live Gemini AI.")
+        _user_gem_key = st.text_input(
+            "Gemini API Key (kept in memory only)",
+            type="password",
+            placeholder="Paste key from aistudio.google.com/apikey",
+            key="sidebar_gemini_api_key",
+        ).strip()
+        active_gemini_key = _user_gem_key
+        if active_gemini_key:
+            st.caption("🟢 Live Gemini AI connected (grounded with live UAE data).")
+        else:
+            st.caption("⚪ Using verified local UAE data + zero-key web fallback.")
     show_judge_trace = st.checkbox("🔎 Show AI 5-Step Trace (For Judges)", value=False, key="sidebar_show_trace")
 
     st.markdown("---")
