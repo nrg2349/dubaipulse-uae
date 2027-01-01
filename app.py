@@ -1276,6 +1276,7 @@ with tab_main_ask:
     lang_keys = list(SUPPORTED_LANGUAGES.keys())
     saved_lang = st.session_state.get("copilot_lang", "en")
 
+    route_go_btn = False
     if _active_drawer == "route":
         with st.container(border=True):
             st.markdown("<div style='font-weight:700; color:#006b3c; margin-bottom:8px;'>📍 Already in the UAE? Pick Starting Point → Destination & Language</div>", unsafe_allow_html=True)
@@ -1298,10 +1299,16 @@ with tab_main_ask:
                     key="copilot_lang_selector"
                 )
                 st.session_state["copilot_lang"] = active_lang
+            route_go_btn = st.button("🧭 Get Route, Directions & Spoken Guide", type="primary", use_container_width=True, key="drawer_route_go_btn")
+            if route_go_btn:
+                st.session_state["route_drawer_triggered"] = True
     else:
+        st.session_state["route_drawer_triggered"] = False
         picked_origin = saved_orig if saved_orig in all_place_names else all_place_names[0]
         picked_dest = st.session_state.get("copilot_dest_choice", default_dest)
         active_lang = saved_lang if saved_lang in lang_keys else "en"
+
+    _route_requested = bool(route_go_btn) or bool(st.session_state.get("route_drawer_triggered", False))
 
     # Process query: if user typed a question/custom place use it; otherwise use selected Going To destination
     typed_q = query_val.strip() if query_val else ""
@@ -1331,15 +1338,15 @@ with tab_main_ask:
     comp = assist_res["compliance"]
     weather = assist_res["weather"]
     chain_steps = assist_res["chain"]
-    # Only show Copilot Direct Answer when the user actually typed/clicked a question (not just picking a landmark)
+    # Show Copilot Direct Answer + Audio Player when user types a question OR clicks "Get Route, Directions & Spoken Guide"
     search_result = assist_res.get("search_result") or {}
     if typed_q and search_result.get("pending_route"):
         st.session_state["pending_route"] = search_result.get("pending_route")
     direct_ans = assist_res.get("direct_answer") if typed_q else None
     mm_route = assist_res.get("multimodal_route")
 
-    if ask_btn:
-        if typed_q:
+    if ask_btn or route_go_btn:
+        if typed_q and not route_go_btn:
             st.toast(f"Answered: {typed_q[:40]}", icon="🤖")
         else:
             st.toast(f"Route planned: {picked_origin.split('(')[0].strip()} ➔ {picked_dest}", icon="🧭")
@@ -1347,7 +1354,7 @@ with tab_main_ask:
     # If user explicitly typed a question and local + live fallback returned NOT_FOUND, show the honest answer (never hallucinate)
     if typed_q and not direct_ans and search_result.get("source_type") == "NOT_FOUND":
         direct_ans = search_result.get("answer")
-    elif typed_q and not direct_ans:
+    elif (typed_q or _route_requested) and not direct_ans:
         price_note = "Free entry" if spot.get("price_aed", 0) == 0 else f"AED {spot.get('price_aed', 0)} (~{convert_aed(float(spot.get('price_aed', 0)), home_currency, rate_mode):,.2f} {home_currency})"
         taxi_aed_s = float(transit.get("taxi_fare_aed", 20))
         taxi_home_s = convert_aed(taxi_aed_s, home_currency, rate_mode)
@@ -1533,7 +1540,7 @@ with tab_main_ask:
     # Keep cold-open serene & clutter-free! Show single-landmark Route + Traveler Guide ONLY when user
     # clicks Ask with a specific landmark/route (NOT on cold open, and NOT on trip/visa/IDP/safety Q&A!)
     _src_low_chk = (search_result.get("source_label") or "").lower()
-    _hide_default_landmark = (not typed_q and not ask_btn) or (bool(typed_q) and any(_k in _src_low_chk for _k in (
+    _hide_default_landmark = (not typed_q and not ask_btn and not _route_requested) or (bool(typed_q) and any(_k in _src_low_chk for _k in (
         "gemini", "live web", "wikipedia", "duckduckgo",
         "trip planner", "layover guide", "international flight", "driving licence",
         "customs", "scam", "cybercrime", "verified booking", "help & reporting",
