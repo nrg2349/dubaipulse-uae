@@ -938,12 +938,18 @@ with tab_main_ask:
         dest_place_names = all_place_names
 
     # ── ROYAL EMIRATI WELCOME + MODERN EDITORIAL CONCIERGE HERO ──
+    if "home_drawer" not in st.session_state:
+        st.session_state["home_drawer"] = None
+
+    def _toggle_home_drawer(name):
+        st.session_state["home_drawer"] = None if st.session_state.get("home_drawer") == name else name
+
     hero_l, hero_r = st.columns([1.18, 0.82], gap="large")
     with hero_l:
         st.markdown(f"""
         <div class='dp-arabic'>أهلاً بك في الإمارات</div>
-        <h1 class='dp-serif' style='font-size:2.6rem; line-height:1.1; color:#14261c; margin:0 0 10px 0;'>{_greet_word}, <span style='color:#00732f;'>traveler.</span></h1>
-        <p style='font-size:1rem; color:#4a5d51; line-height:1.65; margin:0 0 18px 0; max-width:50ch;'>Your personal AI concierge for all seven Emirates. {_hero_info['lead']}</p>
+        <h1 class='dp-serif' style='font-size:2.6rem; line-height:1.1; color:#14261c; margin:0 0 10px 0;'>Welcome to <span style='color:#00732f;'>the UAE.</span></h1>
+        <p style='font-size:1rem; color:#4a5d51; line-height:1.65; margin:0 0 16px 0; max-width:50ch;'>Your personal AI concierge for all seven Emirates. {_hero_info['lead']}</p>
         """, unsafe_allow_html=True)
 
         # INLINE Ask + Mic + Ask Button (ZERO hidden dropdown!)
@@ -969,13 +975,23 @@ with tab_main_ask:
         # Gentle living conversation example (only when input is empty so screen feels warm & inviting!)
         if not (query_val or "").strip():
             st.markdown("""
-            <div style='background:rgba(255,255,255,0.78); border:1px solid #e3d6b8; border-left:4px solid #a87818; border-radius:14px; padding:12px 16px; margin:8px 0 14px 0; font-size:0.84rem; color:#2b3e32; line-height:1.55;'>
+            <div style='background:rgba(255,255,255,0.78); border:1px solid #e3d6b8; border-left:4px solid #a87818; border-radius:14px; padding:10px 14px; margin:8px 0 12px 0; font-size:0.83rem; color:#2b3e32; line-height:1.5;'>
               <span style='color:#a87818; font-weight:700;'>Try asking:</span> <em>"I landed in Dubai with 14 hours"</em> · <em>"Grand Mosque to Yas Mall"</em> · <em>"Can I drive with an Indian licence?"</em> · <em>"Where can I have Karak tea?"</em>
             </div>
             """, unsafe_allow_html=True)
 
+        # Step 1: Planning to travel into the UAE (Visa, Flights & Stays)
+        st.button(
+            "✈️ Book Your Travel to UAE — Visa, Flights & Stays",
+            key="drawer_btn_vfs",
+            type=("primary" if st.session_state.get("home_drawer") == "vfs" else "secondary"),
+            on_click=_toggle_home_drawer,
+            args=("vfs",),
+            use_container_width=True,
+        )
+
         # Clean 7-Emirate Selector (United Since 1971)
-        st.markdown("<div style='font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#a87818; margin:10px 0 6px 0;'>★ United Since 1971 — Choose an Emirate</div>", unsafe_allow_html=True)
+        st.markdown("<div style='font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#a87818; margin:12px 0 6px 0;'>★ United Since 1971 — Choose an Emirate</div>", unsafe_allow_html=True)
         em_names = list(HERO_EMIRATES.keys())
         em_r1 = st.columns(4)
         for idx, em_n in enumerate(em_names[:4]):
@@ -985,6 +1001,17 @@ with tab_main_ask:
         for idx, em_n in enumerate(em_names[4:]):
             with em_r2[idx]:
                 st.button(em_n, key=f"hero_em_{idx+4}", type=("primary" if em_n == _hero_em else "secondary"), on_click=_select_hero_emirate, args=(em_n,), use_container_width=True)
+
+        # Step 2: Already inside the UAE (point-to-point route + language)
+        st.markdown("<div style='height:6px;'></div>", unsafe_allow_html=True)
+        st.button(
+            "📍 Already in the UAE? Starting Point → Destination & Language",
+            key="drawer_btn_route",
+            type=("primary" if st.session_state.get("home_drawer") == "route" else "secondary"),
+            on_click=_toggle_home_drawer,
+            args=("route",),
+            use_container_width=True,
+        )
 
     with hero_r:
         st.markdown(f"""
@@ -1000,48 +1027,11 @@ with tab_main_ask:
         </div>
         """, unsafe_allow_html=True)
 
-    # Clean 3-button travel quick-drawer bar (opens full-width panel below — zero stacked clutter!)
-    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
-    if "home_drawer" not in st.session_state:
-        st.session_state["home_drawer"] = None
-
-    def _toggle_home_drawer(name):
-        st.session_state["home_drawer"] = None if st.session_state.get("home_drawer") == name else name
-
-    dr_c1, dr_c2, dr_c3 = st.columns(3, gap="small")
-    with dr_c1:
-        st.button(
-            "✈️ Visa, Flights & Stays",
-            key="drawer_btn_vfs",
-            type=("primary" if st.session_state.get("home_drawer") == "vfs" else "secondary"),
-            on_click=_toggle_home_drawer,
-            args=("vfs",),
-            use_container_width=True,
-        )
-    with dr_c2:
-        st.button(
-            "🧭 Route & Language",
-            key="drawer_btn_route",
-            type=("primary" if st.session_state.get("home_drawer") == "route" else "secondary"),
-            on_click=_toggle_home_drawer,
-            args=("route",),
-            use_container_width=True,
-        )
-    with dr_c3:
-        st.button(
-            "🌴 60s Comfort Guide",
-            key="drawer_btn_guide",
-            type=("primary" if st.session_state.get("home_drawer") == "guide" else "secondary"),
-            on_click=_toggle_home_drawer,
-            args=("guide",),
-            use_container_width=True,
-        )
-
     _active_drawer = st.session_state.get("home_drawer")
 
     if _active_drawer == "vfs":
         with st.container(border=True):
-            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>✈️ Check Visa, Flights & Stays (All 7 Emirates)</div>", unsafe_allow_html=True)
+            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>✈️ Book Your Travel to UAE — Check Visa, Flights & Stays (All 7 Emirates)</div>", unsafe_allow_html=True)
             fc1, fc2, fc3 = st.columns(3)
             with fc1:
                 _fly_from = st.selectbox(
@@ -1123,7 +1113,7 @@ with tab_main_ask:
 
     if _active_drawer == "route":
         with st.container(border=True):
-            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>🧭 Pick a Specific Starting Point → Destination, or Switch Language</div>", unsafe_allow_html=True)
+            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>📍 Already in the UAE? Pick Starting Point → Destination & Language</div>", unsafe_allow_html=True)
             c_o, c_d, c_l = st.columns([1.4, 1.4, 1.0])
             with c_o:
                 picked_origin = st.selectbox(
@@ -1148,20 +1138,17 @@ with tab_main_ask:
         picked_dest = st.session_state.get("copilot_dest_choice", default_dest)
         active_lang = saved_lang if saved_lang in lang_keys else "en"
 
-    # Auto-open Comfort Guide when user clicks the pill OR types a question (keeps initial landing calm!)
-    _typed_preview = (query_val or "").strip()
-    if _active_drawer == "guide" or bool(_typed_preview):
-        with st.container(border=True):
-            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>🌴 First Time in the UAE? Your 60-Second Comfort Guide</div>", unsafe_allow_html=True)
-            nc1, nc2, nc3, nc4 = st.columns(4)
-            with nc1:
-                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>📶 SIM & Calling</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Free tourist SIM at immigration. Use <strong>BOTIM, Zoom, or Meet</strong> for voice calls.</div></div>", unsafe_allow_html=True)
-            with nc2:
-                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>🚇 Getting Around</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Dubai: <strong>Silver Nol Card</strong>. Abu Dhabi: <strong>Hafilat Card</strong> or Careem/Uber.</div></div>", unsafe_allow_html=True)
-            with nc3:
-                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>👗 What to Wear</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Casual holiday wear at malls & beaches; cover shoulders & knees inside mosques.</div></div>", unsafe_allow_html=True)
-            with nc4:
-                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>💳 Money & Help</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Cards work everywhere. Water ~AED 1–2 at groceries. Tourist Police: <strong>901</strong> (SOS: <strong>999</strong>).</div></div>", unsafe_allow_html=True)
+    # Always-visible Essential 60-Second Comfort Guide (important before visiting the UAE!)
+    st.markdown("<div style='font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#a87818; margin:16px 0 8px 0;'>🌴 Before You Come to the UAE — Essential 60-Second Comfort Guide</div>", unsafe_allow_html=True)
+    nc1, nc2, nc3, nc4 = st.columns(4, gap="small")
+    with nc1:
+        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #00732f; border-radius:12px; padding:12px; height:100%;'><strong style='color:#00732f; font-size:0.86rem;'>📶 SIM & Calling</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Free tourist SIM at immigration. Use <strong>BOTIM, Zoom, or Meet</strong> for voice calls.</div></div>", unsafe_allow_html=True)
+    with nc2:
+        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #00732f; border-radius:12px; padding:12px; height:100%;'><strong style='color:#00732f; font-size:0.86rem;'>🚇 Getting Around</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Dubai: <strong>Silver Nol Card</strong>. Abu Dhabi: <strong>Hafilat Card</strong> or Careem/Uber.</div></div>", unsafe_allow_html=True)
+    with nc3:
+        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #a87818; border-radius:12px; padding:12px; height:100%;'><strong style='color:#a87818; font-size:0.86rem;'>👗 What to Wear</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Casual holiday wear at malls & beaches; cover shoulders & knees inside mosques.</div></div>", unsafe_allow_html=True)
+    with nc4:
+        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #a87818; border-radius:12px; padding:12px; height:100%;'><strong style='color:#a87818; font-size:0.86rem;'>💳 Money & Help</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Cards work everywhere. Water ~AED 1–2 at groceries. Tourist Police: <strong>901</strong> (SOS: <strong>999</strong>).</div></div>", unsafe_allow_html=True)
 
     # Process query: if user typed a question/custom place use it; otherwise use selected Going To destination
     typed_q = query_val.strip() if query_val else ""
