@@ -2906,24 +2906,23 @@ with tab_main_safety:
 
             c_col1, c_col2 = st.columns([3, 2])
             with c_col1:
-                st.markdown(f"""
-                <div class='pulse-card'>
-                    <span class='badge badge-emirate'>{sel_spot['emirate']}</span>
-                    <span class='badge badge-category'>{sel_spot['category']}</span>
-                    <h3 style='color:#161b18; margin:8px 0;'>{sel_spot['name']}</h3>
-                    <p style='color:#3f4b44; font-size:0.92rem;'>{sel_spot['description']}</p>
-                
-                    <div style='background:#f4f5f2; border-radius:10px; padding:12px 16px; margin-top:12px;'>
-                        <div style='color:#f87171; font-weight:700; font-size:0.9rem;'>🛡️ Official Government Advisory:</div>
-                        <div style='color:#fca5a5; font-size:0.85rem; margin-top:3px;'>{intel['advisory']}</div>
-                    </div>
-
-                    <div style='background:#f4f5f2; border-radius:10px; padding:12px 16px; margin-top:8px;'>
-                        <div style='color:#4ade80; font-weight:700; font-size:0.9rem;'>🎟️ Eligible Passes & Discount Schemes:</div>
-                        <div style='color:#bbf7d0; font-size:0.85rem; margin-top:3px;'>{', '.join(intel['passes'])}</div>
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown(
+                    f"<div class='pulse-card'>"
+                    f"<span class='badge badge-emirate'>{sel_spot['emirate']}</span> "
+                    f"<span class='badge badge-category'>{sel_spot['category']}</span>"
+                    f"<h3 style='color:#161b18; margin:8px 0;'>{sel_spot['name']}</h3>"
+                    f"<p style='color:#3f4b44; font-size:0.92rem;'>{sel_spot['description']}</p>"
+                    f"<div style='background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #b91c1c; border-radius:10px; padding:12px 16px; margin-top:12px;'>"
+                    f"<div style='color:#991b1b; font-weight:700; font-size:0.9rem;'>🛡️ Official Government Advisory:</div>"
+                    f"<div style='color:#7f1d1d; font-size:0.85rem; margin-top:3px;'>{intel['advisory']}</div>"
+                    f"</div>"
+                    f"<div style='background:#ecfdf5; border:1px solid #a7f3d0; border-left:4px solid #006b3c; border-radius:10px; padding:12px 16px; margin-top:8px;'>"
+                    f"<div style='color:#006b3c; font-weight:700; font-size:0.9rem;'>🎟️ Eligible Passes & Discount Schemes:</div>"
+                    f"<div style='color:#065f46; font-size:0.85rem; margin-top:3px;'>{', '.join(intel['passes'])}</div>"
+                    f"</div>"
+                    f"</div>",
+                    unsafe_allow_html=True,
+                )
 
             with c_col2:
                 st.markdown(f"""
