@@ -283,6 +283,28 @@ section[data-testid="stSidebar"] {
 .st-key-dp_gemini_bar div[data-testid="stButton"] > button[kind="primary"]:hover {
     background: linear-gradient(135deg, #008a38, #00662a) !important;
 }
+/* Responsive grids (desktop -> tablet -> every smartphone size) */
+.dp-comfort-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+.dp-comfort-card {
+    background: #ffffff;
+    border: 1px solid #e4e7e2;
+    border-top: 3px solid #006b3c;
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow: 0 3px 12px rgba(22, 27, 24, 0.04);
+}
+.dp-comfort-card.gold-top {
+    border-top-color: #9c7a3c;
+}
+.dp-essentials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
 @media (max-width: 1100px) {
     div[data-testid="stHorizontalBlock"] {
         flex-wrap: wrap !important;
@@ -292,6 +314,39 @@ section[data-testid="stSidebar"] {
         padding: 0.4rem 0.6rem !important;
     }
     .em-arch-frame img { height: 300px; }
+    .dp-comfort-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dp-essentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .stApp .block-container {
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+        padding-top: 1.2rem !important;
+    }
+    .dp-serif { font-size: 1.95rem !important; line-height: 1.12 !important; }
+    .dp-arabic { font-size: 1.08rem !important; }
+    .em-arch-frame { border-radius: 160px 160px 20px 20px; border-width: 4px; }
+    .em-arch-frame img { height: 235px; }
+    .em-arch-badge { bottom: 10px; left: 10px; right: 10px; padding: 9px 12px; border-radius: 12px; }
+    .st-key-dp_gemini_bar {
+        border-radius: 22px !important;
+        padding: 6px 10px !important;
+    }
+    .st-key-dp_gemini_bar div[data-testid="stButton"] > button[kind="primary"] {
+        width: 100% !important;
+        min-height: 2.3rem !important;
+    }
+    div[data-testid="stButton"] > button {
+        min-height: 2.45rem !important;
+        font-size: 0.82rem !important;
+    }
+    .dp-comfort-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .dp-comfort-card { padding: 11px 12px; }
+    .dp-essentials-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+    .dp-comfort-grid { grid-template-columns: 1fr; }
+    .dp-serif { font-size: 1.7rem !important; }
 }
 
 /* Cards (unified crisp white Pearl & Emerald across all tabs!) */
@@ -1012,8 +1067,8 @@ with tab_main_ask:
     with hero_l:
         st.markdown(f"""
         <div class='dp-arabic'>أهلاً بك في الإمارات</div>
-        <h1 class='dp-serif' style='font-size:2.6rem; line-height:1.1; color:#14261c; margin:0 0 10px 0;'>Welcome to <span style='color:#00732f;'>the UAE.</span></h1>
-        <p style='font-size:1rem; color:#4a5d51; line-height:1.65; margin:0 0 16px 0; max-width:50ch;'>Your personal AI concierge for all seven Emirates. {_hero_info['lead']}</p>
+        <h1 class='dp-serif' style='font-size:2.6rem; line-height:1.1; color:#161b18; margin:0 0 10px 0;'>Welcome to <span style='color:#006b3c;'>the UAE.</span></h1>
+        <p style='font-size:1rem; color:#525d56; line-height:1.65; margin:0 0 16px 0; max-width:50ch;'>Your personal AI concierge for all seven Emirates. {_hero_info['lead']}</p>
         """, unsafe_allow_html=True)
 
         # UNIFIED GEMINI-STYLE SINGLE-PILL "Ask DubaiPulse" BAR (Input + Mic + Ask inside one capsule!)
@@ -1040,8 +1095,8 @@ with tab_main_ask:
         # Gentle living conversation example (only when input is empty so screen feels warm & inviting!)
         if not (query_val or "").strip():
             st.markdown("""
-            <div style='background:rgba(255,255,255,0.78); border:1px solid #e3d6b8; border-left:4px solid #a87818; border-radius:14px; padding:10px 14px; margin:8px 0 12px 0; font-size:0.83rem; color:#2b3e32; line-height:1.5;'>
-              <span style='color:#a87818; font-weight:700;'>Try asking:</span> <em>"I landed in Dubai with 14 hours"</em> · <em>"Grand Mosque to Yas Mall"</em> · <em>"Can I drive with an Indian licence?"</em> · <em>"Where can I have Karak tea?"</em>
+            <div style='background:#ffffff; border:1px solid #e4e7e2; border-left:3px solid #9c7a3c; border-radius:14px; padding:10px 14px; margin:8px 0 12px 0; font-size:0.83rem; color:#334039; line-height:1.5;'>
+              <span style='color:#9c7a3c; font-weight:700;'>Try asking:</span> <em>"I landed in Dubai with 14 hours"</em> · <em>"Grand Mosque to Yas Mall"</em> · <em>"Can I drive with an Indian licence?"</em> · <em>"Where can I have Karak tea?"</em>
             </div>
             """, unsafe_allow_html=True)
 
@@ -1055,39 +1110,16 @@ with tab_main_ask:
             use_container_width=True,
         )
 
-        # Clean 7-Emirate Selector (United Since 1971)
-        st.markdown("<div style='font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#a87818; margin:12px 0 6px 0;'>★ United Since 1971 — Choose an Emirate</div>", unsafe_allow_html=True)
-        em_names = list(HERO_EMIRATES.keys())
-        em_r1 = st.columns(4)
-        for idx, em_n in enumerate(em_names[:4]):
-            with em_r1[idx]:
-                st.button(em_n, key=f"hero_em_{idx}", type=("primary" if em_n == _hero_em else "secondary"), on_click=_select_hero_emirate, args=(em_n,), use_container_width=True)
-        em_r2 = st.columns(3)
-        for idx, em_n in enumerate(em_names[4:]):
-            with em_r2[idx]:
-                st.button(em_n, key=f"hero_em_{idx+4}", type=("primary" if em_n == _hero_em else "secondary"), on_click=_select_hero_emirate, args=(em_n,), use_container_width=True)
-
-        # Step 2: Already inside the UAE (point-to-point route + language)
-        st.markdown("<div style='height:6px;'></div>", unsafe_allow_html=True)
-        st.button(
-            "📍 Already in the UAE? Starting Point → Destination & Language",
-            key="drawer_btn_route",
-            type=("primary" if st.session_state.get("home_drawer") == "route" else "secondary"),
-            on_click=_toggle_home_drawer,
-            args=("route",),
-            use_container_width=True,
-        )
-
     with hero_r:
         st.markdown(f"""
         <div class='em-arch-frame'>
           <img src='{_hero_info["img"]}' alt='{_hero_em}'>
           <div class='em-arch-badge'>
             <div>
-              <strong style='font-family:"Playfair Display",Georgia,serif; font-size:1.05rem; display:block; color:#14261c;'>{_hero_info["landmark"]}</strong>
-              <small style='font-size:0.78rem; color:#4f6055;'>{_hero_em} · {_hero_wx['temp_c']}°C · {_hero_wx.get('condition') or 'Clear sky'}</small>
+              <strong style='font-family:"Playfair Display",Georgia,serif; font-size:1.05rem; display:block; color:#161b18;'>{_hero_info["landmark"]}</strong>
+              <small style='font-size:0.78rem; color:#525d56;'>{_hero_em} · {_hero_wx['temp_c']}°C · {_hero_wx.get('condition') or 'Clear sky'}</small>
             </div>
-            <span style='color:#00732f; font-weight:800; font-size:0.8rem;'>Live</span>
+            <span style='color:#006b3c; font-weight:800; font-size:0.8rem;'>Live</span>
           </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1096,7 +1128,7 @@ with tab_main_ask:
 
     if _active_drawer == "vfs":
         with st.container(border=True):
-            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>✈️ Book Your Travel to UAE — Check Visa, Flights & Stays (All 7 Emirates)</div>", unsafe_allow_html=True)
+            st.markdown("<div style='font-weight:700; color:#006b3c; margin-bottom:8px;'>✈️ Book Your Travel to UAE — Check Visa, Flights & Stays (All 7 Emirates)</div>", unsafe_allow_html=True)
             fc1, fc2, fc3 = st.columns(3)
             with fc1:
                 _fly_from = st.selectbox(
@@ -1153,20 +1185,52 @@ with tab_main_ask:
                 _date_str = _fly_date.strftime("%Y-%m-%d")
                 from agent_engine import _get_uae_visa_note as _vfs_visa_fn
                 import re as _vfs_re
-                _v_note = _vfs_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#00732f; font-weight:700;'>\1</a>", _vfs_visa_fn(_from_country).replace("**", "").replace("*", "")).replace("\n", "<br/>")
+                _v_note = _vfs_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#006b3c; font-weight:700;'>\1</a>", _vfs_visa_fn(_from_country).replace("**", "").replace("*", "")).replace("\n", "<br/>")
                 _gf_q = urllib.parse.quote_plus(f"Flights from {_from_country} to {_dest_code} on {_date_str} {_fly_cabin} for {_fly_pax} passengers in {home_currency}")
                 _gf_url = f"https://www.google.com/travel/flights?q={_gf_q}"
                 _bk_url = f"https://www.booking.com/searchresults.html?ss={urllib.parse.quote_plus(_stay_em + ', United Arab Emirates')}&checkin={_date_str}&group_adults={int(_fly_pax)}&selected_currency={home_currency}"
                 st.markdown(f"""
-                <div style='background:#ffffff; border:1.5px solid #dfd1b0; border-left:4px solid #00732f; border-radius:14px; padding:14px 16px; margin-top:8px; color:#14261c; font-size:0.86rem; line-height:1.6;'>
-                  <strong style='color:#00732f;'>Step 1 — Visa Check ({_from_country} → UAE):</strong><br/>{_v_note}<br/><br/>
-                  <strong style='color:#a87818;'>Step 2 — Live Flights ({_fly_pax} × {_fly_cabin} · {_date_str} · {home_currency}):</strong><br/>
-                  <a href='{_gf_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>✈️ Search Live Prices on Google Flights ↗</a><br/><br/>
-                  <strong style='color:#00732f;'>Step 3 — Stays &amp; Hotels in {_stay_em} ({home_currency}):</strong><br/>
-                  <a href='{_bk_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>🏨 Browse Hotels in {_stay_em} on Booking.com ↗</a>
+                <div style='background:#ffffff; border:1px solid #e4e7e2; border-left:4px solid #006b3c; border-radius:14px; padding:14px 16px; margin-top:8px; color:#161b18; font-size:0.86rem; line-height:1.6;'>
+                  <strong style='color:#006b3c;'>Step 1 — Visa Check ({_from_country} → UAE):</strong><br/>{_v_note}<br/><br/>
+                  <strong style='color:#9c7a3c;'>Step 2 — Live Flights ({_fly_pax} × {_fly_cabin} · {_date_str} · {home_currency}):</strong><br/>
+                  <a href='{_gf_url}' target='_blank' style='color:#006b3c; font-weight:700; text-decoration:underline;'>✈️ Search Live Prices on Google Flights ↗</a><br/><br/>
+                  <strong style='color:#006b3c;'>Step 3 — Stays &amp; Hotels in {_stay_em} ({home_currency}):</strong><br/>
+                  <a href='{_bk_url}' target='_blank' style='color:#006b3c; font-weight:700; text-decoration:underline;'>🏨 Browse Hotels in {_stay_em} on Booking.com ↗</a>
                   <div style='color:#64748b; font-size:0.74rem; margin-top:6px;'>Note: Live ticket &amp; hotel inventory opens directly on Google Flights &amp; Booking.com in {home_currency} (no fake prices shown).</div>
                 </div>
                 """, unsafe_allow_html=True)
+
+    # Always-visible Essential 60-Second Comfort Guide (aligned right below Book Your Travel to UAE!)
+    st.markdown("<div style='font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#9c7a3c; margin:16px 0 8px 0;'>🌴 Before You Come to the UAE — Essential 60-Second Comfort Guide</div>", unsafe_allow_html=True)
+    st.markdown("""
+    <div class='dp-comfort-grid'>
+      <div class='dp-comfort-card'><strong style='color:#006b3c; font-size:0.86rem;'>📶 SIM &amp; Calling</strong><div style='color:#525d56; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Free tourist SIM at immigration. Use <strong>BOTIM, Zoom, or Meet</strong> for voice calls.</div></div>
+      <div class='dp-comfort-card'><strong style='color:#006b3c; font-size:0.86rem;'>🚇 Getting Around</strong><div style='color:#525d56; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Dubai: <strong>Silver Nol Card</strong>. Abu Dhabi: <strong>Hafilat Card</strong> or Careem/Uber.</div></div>
+      <div class='dp-comfort-card gold-top'><strong style='color:#9c7a3c; font-size:0.86rem;'>👗 What to Wear</strong><div style='color:#525d56; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Casual holiday wear at malls &amp; beaches; cover shoulders &amp; knees inside mosques.</div></div>
+      <div class='dp-comfort-card gold-top'><strong style='color:#9c7a3c; font-size:0.86rem;'>💳 Money &amp; Help</strong><div style='color:#525d56; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Cards work everywhere. Water ~AED 1–2 at groceries. Tourist Police: <strong>901</strong> (SOS: <strong>999</strong>).</div></div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # CENTERED "United Since 1971 — Choose an Emirate" band (clean & symmetrical across desktop & mobile!)
+    st.markdown("<div style='text-align:center; font-size:0.74rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#9c7a3c; margin:20px 0 8px 0;'>★ United Since 1971 — Choose an Emirate ★</div>", unsafe_allow_html=True)
+    em_names = list(HERO_EMIRATES.keys())
+    em_all_cols = st.columns(7, gap="small")
+    for idx, em_n in enumerate(em_names):
+        with em_all_cols[idx]:
+            st.button(em_n, key=f"hero_em_{idx}", type=("primary" if em_n == _hero_em else "secondary"), on_click=_select_hero_emirate, args=(em_n,), use_container_width=True)
+
+    # Centered "Already in the UAE?" button neatly beneath the 7 Emirates
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+    _rt_l, _rt_m, _rt_r = st.columns([1.0, 2.2, 1.0])
+    with _rt_m:
+        st.button(
+            "📍 Already in the UAE? Starting Point → Destination & Language",
+            key="drawer_btn_route",
+            type=("primary" if st.session_state.get("home_drawer") == "route" else "secondary"),
+            on_click=_toggle_home_drawer,
+            args=("route",),
+            use_container_width=True,
+        )
 
     # Keep route/language state always initialized even when drawer is closed
     saved_orig = st.session_state.get("copilot_origin_choice", all_place_names[0])
@@ -1178,7 +1242,7 @@ with tab_main_ask:
 
     if _active_drawer == "route":
         with st.container(border=True):
-            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>📍 Already in the UAE? Pick Starting Point → Destination & Language</div>", unsafe_allow_html=True)
+            st.markdown("<div style='font-weight:700; color:#006b3c; margin-bottom:8px;'>📍 Already in the UAE? Pick Starting Point → Destination & Language</div>", unsafe_allow_html=True)
             c_o, c_d, c_l = st.columns([1.4, 1.4, 1.0])
             with c_o:
                 picked_origin = st.selectbox(
@@ -1202,18 +1266,6 @@ with tab_main_ask:
         picked_origin = saved_orig if saved_orig in all_place_names else all_place_names[0]
         picked_dest = st.session_state.get("copilot_dest_choice", default_dest)
         active_lang = saved_lang if saved_lang in lang_keys else "en"
-
-    # Always-visible Essential 60-Second Comfort Guide (important before visiting the UAE!)
-    st.markdown("<div style='font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#a87818; margin:16px 0 8px 0;'>🌴 Before You Come to the UAE — Essential 60-Second Comfort Guide</div>", unsafe_allow_html=True)
-    nc1, nc2, nc3, nc4 = st.columns(4, gap="small")
-    with nc1:
-        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #00732f; border-radius:12px; padding:12px; height:100%;'><strong style='color:#00732f; font-size:0.86rem;'>📶 SIM & Calling</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Free tourist SIM at immigration. Use <strong>BOTIM, Zoom, or Meet</strong> for voice calls.</div></div>", unsafe_allow_html=True)
-    with nc2:
-        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #00732f; border-radius:12px; padding:12px; height:100%;'><strong style='color:#00732f; font-size:0.86rem;'>🚇 Getting Around</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Dubai: <strong>Silver Nol Card</strong>. Abu Dhabi: <strong>Hafilat Card</strong> or Careem/Uber.</div></div>", unsafe_allow_html=True)
-    with nc3:
-        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #a87818; border-radius:12px; padding:12px; height:100%;'><strong style='color:#a87818; font-size:0.86rem;'>👗 What to Wear</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Casual holiday wear at malls & beaches; cover shoulders & knees inside mosques.</div></div>", unsafe_allow_html=True)
-    with nc4:
-        st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-top:3px solid #a87818; border-radius:12px; padding:12px; height:100%;'><strong style='color:#a87818; font-size:0.86rem;'>💳 Money & Help</strong><div style='color:#4a5d51; font-size:0.8rem; margin-top:4px; line-height:1.45;'>Cards work everywhere. Water ~AED 1–2 at groceries. Tourist Police: <strong>901</strong> (SOS: <strong>999</strong>).</div></div>", unsafe_allow_html=True)
 
     # Process query: if user typed a question/custom place use it; otherwise use selected Going To destination
     typed_q = query_val.strip() if query_val else ""
