@@ -1015,30 +1015,71 @@ with tab_main_ask:
     _hr = _dt_now.now().hour
     _greet_word = "Good morning" if _hr < 12 else ("Good afternoon" if _hr < 17 else "Good evening")
 
-    # Voice callback (autoplays spoken reply right after speaking!)
+    # Voice callback — auto-detects ANY spoken language via Gemini audio when live, else selected-language Google STT!
     def _on_voice_input_recorded():
         aud = st.session_state.get("copilot_voice_mic")
-        if aud is not None:
+        if aud is None:
+            return
+        cur_lang = st.session_state.get("copilot_lang_selector") or st.session_state.get("copilot_lang", "en")
+        lang_map = {
+            "ar": "ar-AE", "hi": "hi-IN", "ml": "ml-IN", "ru": "ru-RU",
+            "zh": "zh-CN", "fr": "fr-FR", "tl": "fil-PH", "en": "en-US"
+        }
+        spoken_txt = ""
+        wav_bytes = aud.getvalue()
+
+        # 1) Primary (auto-detects ANY language!): Gemini multimodal audio transcription when API key is live
+        _g_key = (st.session_state.get("gemini_api_key_input") or os.environ.get("GEMINI_API_KEY", "")).strip()
+        if not _g_key:
+            try:
+                _g_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+            except Exception:
+                _g_key = ""
+        if _g_key:
+            try:
+                import base64 as _vb64, urllib.request as _vreq, urllib.parse as _vp, json as _vj
+                _b64_wav = _vb64.b64encode(wav_bytes).decode("ascii")
+                _v_payload = _vj.dumps({
+                    "contents": [{
+                        "parts": [
+                            {"text": "Transcribe this spoken audio accurately in the exact language spoken (e.g., English, Hindi, Malayalam, Arabic, Urdu, Tamil, Russian, Chinese, French, Tagalog). Return ONLY the transcribed text, nothing else."},
+                            {"inline_data": {"mime_type": "audio/wav", "data": _b64_wav}},
+                        ]
+                    }]
+                }).encode("utf-8")
+                _v_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={_vp.quote(_g_key)}"
+                _req = _vreq.Request(_v_url, data=_v_payload, headers={"Content-Type": "application/json"}, method="POST")
+                with _vreq.urlopen(_req, timeout=10) as _resp:
+                    _data = _vj.loads(_resp.read().decode("utf-8"))
+                    _cands = _data.get("candidates") or []
+                    if _cands:
+                        _parts = (_cands[0].get("content") or {}).get("parts") or []
+                        if _parts:
+                            spoken_txt = (_parts[0].get("text") or "").strip().strip('"').strip("'")
+            except Exception:
+                spoken_txt = ""
+
+        # 2) Fallback: Google Speech Recognition in the selected language
+        if not spoken_txt:
             try:
                 import speech_recognition as sr
                 rec = sr.Recognizer()
-                with sr.AudioFile(io.BytesIO(aud.getvalue())) as src_f:
+                with sr.AudioFile(io.BytesIO(wav_bytes)) as src_f:
                     audio_data = rec.record(src_f)
-                    cur_lang = st.session_state.get("copilot_lang", "en")
-                    lang_map = {
-                        "ar": "ar-AE", "hi": "hi-IN", "ml": "ml-IN", "ru": "ru-RU",
-                        "zh": "zh-CN", "fr": "fr-FR", "tl": "fil-PH", "en": "en-US"
-                    }
                     spoken_txt = rec.recognize_google(audio_data, language=lang_map.get(cur_lang, "en-US"))
-                    if spoken_txt:
-                        st.session_state["copilot_query"] = spoken_txt
-                        st.session_state["copilot_text_input"] = spoken_txt
-                        st.session_state["voice_autoplay_reply"] = True
-                        st.session_state["voice_status_msg"] = f"Heard: \"{spoken_txt}\""
-                    else:
-                        st.session_state["voice_status_msg"] = "Couldn't catch that — try speaking a little closer to the mic."
             except Exception:
-                st.session_state["voice_status_msg"] = "Voice couldn't hear clearly (check internet & mic permission) — please try again or type."
+                spoken_txt = ""
+
+        if spoken_txt:
+            _det_l = detect_tourist_language(spoken_txt)
+            if _det_l and _det_l != "en":
+                st.session_state["copilot_lang"] = _det_l
+            st.session_state["copilot_query"] = spoken_txt
+            st.session_state["copilot_text_input"] = spoken_txt
+            st.session_state["voice_autoplay_reply"] = True
+            st.session_state["voice_status_msg"] = f"Heard: \"{spoken_txt}\""
+        else:
+            st.session_state["voice_status_msg"] = "Voice couldn't hear clearly (check internet & mic permission) — please try again or type."
 
     def _select_hero_emirate(em_name):
         st.session_state["hero_emirate_focus"] = em_name
