@@ -742,7 +742,7 @@ with st.sidebar:
     ).strip()
     active_gemini_key = _user_gem_key or _env_gem_key or _secret_gem_key
     if active_gemini_key:
-        st.caption("🟢 Live Gemini 2.0 Flash connected (grounded with live UAE data).")
+        st.caption("🟢 Live Gemini AI connected (grounded with live UAE data).")
     else:
         st.caption("⚪ Using verified local UAE data + zero-key web fallback. Add a free key above to unlock live Gemini AI.")
     show_judge_trace = st.checkbox("🔎 Show AI 5-Step Trace (For Judges)", value=False, key="sidebar_show_trace")

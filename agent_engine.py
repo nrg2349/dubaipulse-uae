@@ -2530,39 +2530,41 @@ def _external_live_fallback(query, lang="en", api_key_override=None):
     """
     api_key = (api_key_override or os.environ.get("GEMINI_API_KEY", "")).strip()
     if api_key:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={urllib.parse.quote(api_key)}"
-            uae_ctx = _build_live_uae_context_brief()
-            prompt = (
-                "You are DubaiPulse, a friendly, practical, zero-hallucination UAE travel companion covering all 7 Emirates. "
-                f"{uae_ctx}\n"
-                "Answer this visitor question accurately, concisely (3-5 short sentences or bullet points), in plain language. "
-                "If a specific live ticket price, opening hour, or temporary closure is uncertain, say so clearly "
-                "and advise checking the official UAE venue website or u.ae. "
-                "Never invent addresses, phone numbers, or visa rules. "
-                f"Respond in language code '{lang}'. Question: {query}"
-            )
-            payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                text = (
-                    data.get("candidates", [{}])[0]
-                    .get("content", {})
-                    .get("parts", [{}])[0]
-                    .get("text", "")
-                    .strip()
-                )
-                if text:
-                    return {
-                        "answer": text,
-                        "source_label": "Gemini 2.0 Flash Live AI (Grounded with DubaiPulse UAE Data)",
-                        "source_type": "LIVE_LLM_FALLBACK",
-                        "is_verified": False,
-                        "url": "",
-                    }
-        except Exception:
-            pass
+        uae_ctx = _build_live_uae_context_brief()
+        prompt = (
+            "You are DubaiPulse, a friendly, practical, zero-hallucination UAE travel companion covering all 7 Emirates. "
+            f"{uae_ctx}\n"
+            "Answer this visitor question accurately, concisely (3-5 short sentences or bullet points), in plain language. "
+            "If a specific live ticket price, opening hour, or temporary closure is uncertain, say so clearly "
+            "and advise checking the official UAE venue website or u.ae. "
+            "Never invent addresses, phone numbers, or visa rules. "
+            f"Respond in language code '{lang}'. Question: {query}"
+        )
+        payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+        # Try active current Gemini Flash models in order (gemini-2.0-flash was retired June 2026)
+        for model_name in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+                req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    text = (
+                        data.get("candidates", [{}])[0]
+                        .get("content", {})
+                        .get("parts", [{}])[0]
+                        .get("text", "")
+                        .strip()
+                    )
+                    if text:
+                        return {
+                            "answer": text,
+                            "source_label": f"Gemini Live AI ({model_name}, grounded with DubaiPulse UAE Data)",
+                            "source_type": "LIVE_LLM_FALLBACK",
+                            "is_verified": False,
+                            "url": "",
+                        }
+            except Exception:
+                continue
 
     # Zero-key live fallback 1: DuckDuckGo Instant Answer API
     try:
