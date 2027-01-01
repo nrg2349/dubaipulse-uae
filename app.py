@@ -230,6 +230,52 @@ section[data-testid="stSidebar"] {
 }
 .dp-serif { font-family: 'Playfair Display', Georgia, serif; }
 .dp-arabic { font-family: 'Cairo', sans-serif; color: #a87818; font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+
+/* Unified Gemini-style single-pill Ask DubaiPulse bar */
+.st-key-dp_gemini_bar {
+    background: #ffffff !important;
+    border: 1.5px solid #dfd1b0 !important;
+    border-radius: 999px !important;
+    padding: 4px 6px 4px 16px !important;
+    box-shadow: 0 8px 24px rgba(20, 38, 28, 0.08) !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+    margin-bottom: 4px !important;
+}
+.st-key-dp_gemini_bar:focus-within {
+    border-color: #00732f !important;
+    box-shadow: 0 10px 28px rgba(0, 115, 47, 0.14) !important;
+}
+.st-key-dp_gemini_bar div[data-testid="stHorizontalBlock"] {
+    align-items: center !important;
+    gap: 0.25rem !important;
+}
+.st-key-dp_gemini_bar div[data-baseweb="input"] > div,
+.st-key-dp_gemini_bar div[data-baseweb="base-input"] > input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 2px !important;
+    font-size: 0.96rem !important;
+}
+.st-key-dp_gemini_bar [data-testid="stAudioInput"] > div,
+.st-key-dp_gemini_bar [data-testid="stAudioInput"] section {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 4px !important;
+    min-height: 2.3rem !important;
+}
+.st-key-dp_gemini_bar div[data-testid="stButton"] > button[kind="primary"] {
+    background: linear-gradient(135deg, #00732f, #005824) !important;
+    min-height: 2.35rem !important;
+    padding: 0.3rem 1.05rem !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 12px rgba(0, 115, 47, 0.25) !important;
+    white-space: nowrap !important;
+}
+.st-key-dp_gemini_bar div[data-testid="stButton"] > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #008a38, #00662a) !important;
+}
 @media (max-width: 1100px) {
     div[data-testid="stHorizontalBlock"] {
         flex-wrap: wrap !important;
@@ -952,21 +998,22 @@ with tab_main_ask:
         <p style='font-size:1rem; color:#4a5d51; line-height:1.65; margin:0 0 16px 0; max-width:50ch;'>Your personal AI concierge for all seven Emirates. {_hero_info['lead']}</p>
         """, unsafe_allow_html=True)
 
-        # INLINE Ask + Mic + Ask Button (ZERO hidden dropdown!)
+        # UNIFIED GEMINI-STYLE SINGLE-PILL "Ask DubaiPulse" BAR (Input + Mic + Ask inside one capsule!)
         if "copilot_text_input" not in st.session_state:
             st.session_state["copilot_text_input"] = ""
-        bar_q, bar_mic, bar_go = st.columns([3.4, 1.35, 0.95], gap="small")
-        with bar_q:
-            query_val = st.text_input(
-                "Ask or speak",
-                key="copilot_text_input",
-                label_visibility="collapsed",
-                placeholder="Type or speak your next question...",
-            )
-        with bar_mic:
-            st.audio_input("Speak", key="copilot_voice_mic", label_visibility="collapsed", on_change=_on_voice_input_recorded)
-        with bar_go:
-            ask_btn = st.button("Ask", type="primary", use_container_width=True, key="ask_copilot_btn")
+        with st.container(key="dp_gemini_bar"):
+            bar_q, bar_mic, bar_go = st.columns([3.5, 1.3, 0.85], gap="small")
+            with bar_q:
+                query_val = st.text_input(
+                    "Ask DubaiPulse",
+                    key="copilot_text_input",
+                    label_visibility="collapsed",
+                    placeholder="Ask DubaiPulse",
+                )
+            with bar_mic:
+                st.audio_input("Speak", key="copilot_voice_mic", label_visibility="collapsed", on_change=_on_voice_input_recorded)
+            with bar_go:
+                ask_btn = st.button("Ask", type="primary", use_container_width=True, key="ask_copilot_btn")
 
         _v_msg = st.session_state.pop("voice_status_msg", None)
         if _v_msg:
