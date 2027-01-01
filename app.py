@@ -1355,14 +1355,13 @@ with tab_main_ask:
     if typed_q and not direct_ans and search_result.get("source_type") == "NOT_FOUND":
         direct_ans = search_result.get("answer")
     elif (typed_q or _route_requested) and not direct_ans:
-        price_note = "Free entry" if spot.get("price_aed", 0) == 0 else f"AED {spot.get('price_aed', 0)} (~{convert_aed(float(spot.get('price_aed', 0)), home_currency, rate_mode):,.2f} {home_currency})"
+        price_note = "Free entry" if spot.get("price_aed", 0) == 0 else f"AED {spot.get('price_aed', 0)}"
         taxi_aed_s = float(transit.get("taxi_fare_aed", 20))
-        taxi_home_s = convert_aed(taxi_aed_s, home_currency, rate_mode)
         _dc_raw = comp.get("dress_code")
-        _dc_txt = _dc_raw.get("women", "Normal modest holiday wear is welcome") if isinstance(_dc_raw, dict) else (_dc_raw or "Normal modest holiday wear is welcome")
+        _dc_txt = (_dc_raw.get("women", "Normal modest holiday wear is welcome") if isinstance(_dc_raw, dict) else (_dc_raw or "Normal modest holiday wear is welcome")).rstrip(".")
         direct_ans = (
             f"For **{spot['name']}** ({spot['emirate']}): Entry is **{price_note}**. "
-            f"From **{picked_origin}**, it's **{transit.get('distance_km', 5)} km** (~{transit.get('drive_mins', 12)} mins by taxi for ~AED {taxi_aed_s:,.0f} / ~{taxi_home_s:,.2f} {home_currency}, or ~AED {transit.get('metro_fare_aed', 5)} by Metro). "
+            f"From **{picked_origin}**, it's **{transit.get('distance_km', 5)} km** (~{transit.get('drive_mins', 12)} mins by taxi for ~AED {taxi_aed_s:,.0f}, or ~AED {transit.get('metro_fare_aed', 5)} by Metro). "
             f"Weather check: {weather.get('temp_c', 26)}°C — {_dc_txt}."
         )
     
@@ -1431,27 +1430,25 @@ with tab_main_ask:
             f"<div style='margin-top:10px; background:#f3ead6; border:1px solid #dfd1b0; border-radius:10px; padding:8px 12px; font-size:0.8rem; color:#2b3e32;'>{_tip_html}</div>"
             if _tip_html else ""
         )
-        st.markdown(f"""
-        <div style='background:#ffffff; border:1.5px solid #dfd1b0; border-top:4px solid {_badge_col}; border-radius:18px; padding:20px 22px; margin-top:16px; margin-bottom:10px; box-shadow:0 12px 30px rgba(20,38,28,0.08);'>
-            <div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;'>
-                <div style='display:flex; align-items:center; gap:12px;'>
-                    <span style='font-size:1.5rem; background:#f3ead6; border:1px solid #dfd1b0; border-radius:50%; width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center;'>🇦🇪</span>
-                    <div>
-                        <h3 style='margin:0; font-family:"Playfair Display",Georgia,serif; color:#14261c; font-size:1.3rem; font-weight:700;'>DubaiPulse Concierge Answer</h3>
-                        <span style='color:#526358; font-size:0.82rem;'>You asked: <em>"{active_query}"</em> ({assist_res.get("lang", "en").upper()})</span>
-                    </div>
-                </div>
-                <span style='background:#fbf6ea; color:{_badge_col}; border:1px solid {_badge_col}; border-radius:99px; padding:4px 12px; font-size:0.72rem; font-weight:700;'>{_badge_txt}</span>
-            </div>
-            <div style='background:#fbf6ea; border-left:4px solid {_badge_col}; padding:14px 18px; border-radius:10px;'>
-                <p style='color:#14261c; font-size:1.02rem; line-height:1.68; margin:0; font-weight:500;'>{_ans_html}</p>
-            </div>
-            {_signpost_block}
-            <div style='margin-top:10px; font-size:0.78rem; color:#526358;'>
-                <strong style='color:#1f3327;'>Source:</strong> {_src_label} &nbsp;•&nbsp; <strong style='color:#1f3327;'>Freshness:</strong> {_freshness}{_link_html}
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        _card_html = (
+            f"<div style='background:#ffffff; border:1px solid #e4e7e2; border-top:4px solid {_badge_col}; border-radius:18px; padding:20px 22px; margin-top:16px; margin-bottom:10px; box-shadow:0 10px 26px rgba(22,27,24,0.06);'>"
+            f"<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;'>"
+            f"<div style='display:flex; align-items:center; gap:12px;'>"
+            f"<span style='font-size:1.45rem; background:#f4f5f2; border:1px solid #e4e7e2; border-radius:50%; width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center;'>🇦🇪</span>"
+            f"<div><h3 style='margin:0; font-family:\"Playfair Display\",Georgia,serif; color:#161b18; font-size:1.28rem; font-weight:700;'>DubaiPulse Concierge Answer</h3>"
+            f"<span style='color:#525d56; font-size:0.82rem;'>You asked: <em>\"{active_query}\"</em> ({assist_res.get('lang', 'en').upper()})</span></div>"
+            f"</div>"
+            f"<span style='background:#fafaf8; color:{_badge_col}; border:1px solid {_badge_col}; border-radius:99px; padding:4px 12px; font-size:0.72rem; font-weight:700;'>{_badge_txt}</span>"
+            f"</div>"
+            f"<div style='background:#fafaf8; border-left:4px solid {_badge_col}; padding:14px 18px; border-radius:10px;'>"
+            f"<p style='color:#161b18; font-size:1.0rem; line-height:1.68; margin:0; font-weight:500;'>{_ans_html}</p>"
+            f"</div>"
+            f"{_signpost_block}"
+            f"<div style='margin-top:10px; font-size:0.78rem; color:#525d56;'>"
+            f"<strong style='color:#1f2a24;'>Source:</strong> {_src_label} &nbsp;•&nbsp; <strong style='color:#1f2a24;'>Freshness:</strong> {_freshness}{_link_html}"
+            f"</div></div>"
+        )
+        st.markdown(_card_html, unsafe_allow_html=True)
         _fu_opts = search_result.get("follow_up_options") or []
         if _fu_opts:
             def _pick_followup(choice_text):
