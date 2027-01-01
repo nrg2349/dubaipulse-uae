@@ -347,51 +347,56 @@ section[data-testid="stSidebar"] {
 .badge-tier-prem { background: #f5f2eb; color: #6e5420; border: 1px solid #dfd3b8; }
 .badge-free      { background: #eef6f1; color: #006b3c; border: 1px solid #b5d8c5; font-weight:700; }
 
-/* Banners */
+/* Banners (high-contrast crisp light theme — WCAG AA+) */
 .banner-danger {
-    background: linear-gradient(90deg, rgba(239, 68, 68, 0.15) 0%, rgba(185, 28, 28, 0.1) 100%);
-    border-left: 4px solid #ef4444;
-    border-radius: 8px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #b91c1c;
+    border-radius: 10px;
     padding: 12px 16px;
     margin: 8px 0;
-    color: #fca5a5;
+    color: #7f1d1d;
     font-weight: 500;
 }
 .banner-warning {
-    background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, rgba(180, 83, 9, 0.1) 100%);
-    border-left: 4px solid #f59e0b;
-    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #b45309;
+    border-radius: 10px;
     padding: 12px 16px;
     margin: 8px 0;
-    color: #fcd34d;
+    color: #78350f;
     font-weight: 500;
 }
 .banner-info {
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, rgba(14, 116, 144, 0.1) 100%);
-    border-left: 4px solid #06b6d4;
-    border-radius: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 10px;
     padding: 12px 16px;
     margin: 8px 0;
-    color: #a5f3fc;
+    color: #1e3a8a;
     font-weight: 500;
 }
 .banner-success {
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.1) 100%);
-    border-left: 4px solid #10b981;
-    border-radius: 8px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-left: 4px solid #006b3c;
+    border-radius: 10px;
     padding: 12px 16px;
     margin: 8px 0;
-    color: #6ee7b7;
+    color: #064e3b;
     font-weight: 500;
 }
 
 /* Stat metric */
 .stat-box {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: #ffffff;
+    border: 1px solid #e4e7e2;
     border-radius: 12px;
     padding: 12px 16px;
     text-align: center;
+    color: #161b18;
 }
 .stat-val { font-size: 1.6rem; font-weight: 800; color: #38bdf8; }
 .stat-lbl { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
