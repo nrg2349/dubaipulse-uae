@@ -793,22 +793,6 @@ elif selected_emirate == "Abu Dhabi":
     </div>
     """, unsafe_allow_html=True)
 
-# Collapsible Live Gov Updates (keeps first screen calm and uncluttered)
-with st.expander(f"📰 Today's UAE Updates, Offers & Advisories ({len(LIVE_TICKER_FEEDS)} live items)", expanded=False):
-    ticker_cols = st.columns(len(LIVE_TICKER_FEEDS))
-    for idx, feed in enumerate(LIVE_TICKER_FEEDS):
-        with ticker_cols[idx]:
-            st.markdown(f"""
-            <div style='background:rgba(30,41,59,0.7); border:1px solid rgba(148,163,184,0.15); border-radius:8px; padding:8px 10px; font-size:0.78rem; height:100%;'>
-                <div style='display:flex; justify-content:space-between; margin-bottom:3px;'>
-                    <span style='font-size:0.68rem; color:#94a3b8;'>{feed['timestamp']}</span>
-                    <span>{feed['badge']}</span>
-                </div>
-                <strong style='color:#f8fafc; font-size:0.75rem;'>{feed['source']}</strong>
-                <div style='color:#cbd5e1; font-size:0.72rem; margin-top:3px; line-height:1.25;'>{feed['text']}</div>
-            </div>
-            """, unsafe_allow_html=True)
-
 # ─────────────────────────────────────────────
 # MAIN NAVIGATION TABS
 # ─────────────────────────────────────────────
@@ -1016,119 +1000,168 @@ with tab_main_ask:
         </div>
         """, unsafe_allow_html=True)
 
-    # Clean collapsed Visa + Flights + Stays planner right on the home page (zero clutter on cold open!)
-    with st.expander("✈️ Planning to Fly In? Check Visa, Flights & Stays (All 7 Emirates)", expanded=False):
-        fc1, fc2, fc3 = st.columns(3)
-        with fc1:
-            _fly_from = st.selectbox(
-                "Flying From (Country / Hub):",
-                [
-                    "India (DEL / BOM / COK / BLR)",
-                    "Philippines (MNL)",
-                    "Pakistan (KHI / LHE / ISB)",
-                    "United Kingdom (LHR / MAN)",
-                    "United States (JFK / ORD / SFO)",
-                    "Canada (YYZ)",
-                    "Germany (FRA / MUC)",
-                    "France (CDG)",
-                    "Saudi Arabia (RUH / JED)",
-                    "Qatar (DOH)",
-                    "Kuwait (KWI)",
-                    "Oman (MCT)",
-                    "Bahrain (BAH)",
-                    "Egypt (CAI)",
-                    "Bangladesh (DAC)",
-                    "Nepal (KTM)",
-                    "Sri Lanka (CMB)",
-                    "Russia (SVO)",
-                    "Singapore (SIN)",
-                    "Malaysia (KUL)",
-                    "Australia (SYD / MEL)",
-                    "Japan (HND / NRT)",
-                    "China (PVG / PEK)",
-                ],
-                key="home_fly_from",
-            )
-            _fly_date = st.date_input("Travel Date:", key="home_fly_date")
-        with fc2:
-            _fly_to = st.selectbox(
-                "Flying To (UAE Airport):",
-                ["Dubai (DXB)", "Abu Dhabi (AUH)", "Sharjah (SHJ)", "Ras Al Khaimah (RKT)"],
-                key="home_fly_to",
-            )
-            _fly_cabin = st.selectbox(
-                "Cabin Class:",
-                ["Economy", "Premium Economy", "Business", "First"],
-                key="home_fly_cabin",
-            )
-        with fc3:
-            _fly_pax = st.number_input("Travelers:", min_value=1, max_value=9, value=1, step=1, key="home_fly_pax")
-            _stay_em = st.selectbox(
-                "Hotel / Stay Emirate:",
-                ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"],
-                key="home_stay_em",
-            )
-        if st.button("🛂 Check Visa, Flights & Stays", type="primary", use_container_width=True, key="home_vfs_btn"):
-            _from_country = _fly_from.split(" (")[0]
-            _dest_code = _fly_to.split("(")[-1].rstrip(")")
-            _date_str = _fly_date.strftime("%Y-%m-%d")
-            from agent_engine import _get_uae_visa_note as _vfs_visa_fn
-            import re as _vfs_re
-            _v_note = _vfs_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#00732f; font-weight:700;'>\1</a>", _vfs_visa_fn(_from_country).replace("**", "").replace("*", "")).replace("\n", "<br/>")
-            _gf_q = urllib.parse.quote_plus(f"Flights from {_from_country} to {_dest_code} on {_date_str} {_fly_cabin} for {_fly_pax} passengers in {home_currency}")
-            _gf_url = f"https://www.google.com/travel/flights?q={_gf_q}"
-            _bk_url = f"https://www.booking.com/searchresults.html?ss={urllib.parse.quote_plus(_stay_em + ', United Arab Emirates')}&checkin={_date_str}&group_adults={int(_fly_pax)}&selected_currency={home_currency}"
-            st.markdown(f"""
-            <div style='background:#ffffff; border:1.5px solid #dfd1b0; border-left:4px solid #00732f; border-radius:14px; padding:14px 16px; margin-top:8px; color:#14261c; font-size:0.86rem; line-height:1.6;'>
-              <strong style='color:#00732f;'>Step 1 — Visa Check ({_from_country} → UAE):</strong><br/>{_v_note}<br/><br/>
-              <strong style='color:#a87818;'>Step 2 — Live Flights ({_fly_pax} × {_fly_cabin} · {_date_str} · {home_currency}):</strong><br/>
-              <a href='{_gf_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>✈️ Search Live Prices on Google Flights ↗</a><br/><br/>
-              <strong style='color:#00732f;'>Step 3 — Stays &amp; Hotels in {_stay_em} ({home_currency}):</strong><br/>
-              <a href='{_bk_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>🏨 Browse Hotels in {_stay_em} on Booking.com ↗</a>
-              <div style='color:#64748b; font-size:0.74rem; margin-top:6px;'>Note: Live ticket &amp; hotel inventory opens directly on Google Flights &amp; Booking.com in {home_currency} (no fake prices shown).</div>
-            </div>
-            """, unsafe_allow_html=True)
+    # Clean 3-button travel quick-drawer bar (opens full-width panel below — zero stacked clutter!)
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+    if "home_drawer" not in st.session_state:
+        st.session_state["home_drawer"] = None
 
-    # Tucked neatly below the hero (nothing deleted, zero visual noise!)
-    with st.expander("🧭 Pick a Specific Starting Point → Destination, or Switch Language", expanded=False):
-        c_o, c_d, c_l = st.columns([1.4, 1.4, 1.0])
-        with c_o:
-            saved_orig = st.session_state.get("copilot_origin_choice", all_place_names[0])
-            picked_origin = st.selectbox(
-                "📍 Starting From:",
-                all_place_names,
-                index=all_place_names.index(saved_orig) if saved_orig in all_place_names else 0,
-                key="copilot_origin_choice"
-            )
-        with c_d:
-            default_dest = "Burj Khalifa (At The Top)" if "Burj Khalifa (At The Top)" in dest_place_names else dest_place_names[0]
-            if st.session_state.get("copilot_dest_choice") not in dest_place_names:
-                st.session_state["copilot_dest_choice"] = default_dest
-            picked_dest = st.selectbox("🎯 Going To:", dest_place_names, key="copilot_dest_choice")
-        with c_l:
-            lang_keys = list(SUPPORTED_LANGUAGES.keys())
-            saved_lang = st.session_state.get("copilot_lang", "en")
-            active_lang = st.selectbox(
-                "🌐 Language:",
-                lang_keys,
-                index=lang_keys.index(saved_lang) if saved_lang in lang_keys else 0,
-                format_func=lambda k: f"{SUPPORTED_LANGUAGES[k]['flag']} {SUPPORTED_LANGUAGES[k]['name']}",
-                key="copilot_lang_selector"
-            )
-            st.session_state["copilot_lang"] = active_lang
+    def _toggle_home_drawer(name):
+        st.session_state["home_drawer"] = None if st.session_state.get("home_drawer") == name else name
 
-    # Auto-open Comfort Guide when user asks/types a question (keeps initial landing calm!)
+    dr_c1, dr_c2, dr_c3 = st.columns(3, gap="small")
+    with dr_c1:
+        st.button(
+            "✈️ Visa, Flights & Stays",
+            key="drawer_btn_vfs",
+            type=("primary" if st.session_state.get("home_drawer") == "vfs" else "secondary"),
+            on_click=_toggle_home_drawer,
+            args=("vfs",),
+            use_container_width=True,
+        )
+    with dr_c2:
+        st.button(
+            "🧭 Route & Language",
+            key="drawer_btn_route",
+            type=("primary" if st.session_state.get("home_drawer") == "route" else "secondary"),
+            on_click=_toggle_home_drawer,
+            args=("route",),
+            use_container_width=True,
+        )
+    with dr_c3:
+        st.button(
+            "🌴 60s Comfort Guide",
+            key="drawer_btn_guide",
+            type=("primary" if st.session_state.get("home_drawer") == "guide" else "secondary"),
+            on_click=_toggle_home_drawer,
+            args=("guide",),
+            use_container_width=True,
+        )
+
+    _active_drawer = st.session_state.get("home_drawer")
+
+    if _active_drawer == "vfs":
+        with st.container(border=True):
+            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>✈️ Check Visa, Flights & Stays (All 7 Emirates)</div>", unsafe_allow_html=True)
+            fc1, fc2, fc3 = st.columns(3)
+            with fc1:
+                _fly_from = st.selectbox(
+                    "Flying From (Country / Hub):",
+                    [
+                        "India (DEL / BOM / COK / BLR)",
+                        "Philippines (MNL)",
+                        "Pakistan (KHI / LHE / ISB)",
+                        "United Kingdom (LHR / MAN)",
+                        "United States (JFK / ORD / SFO)",
+                        "Canada (YYZ)",
+                        "Germany (FRA / MUC)",
+                        "France (CDG)",
+                        "Saudi Arabia (RUH / JED)",
+                        "Qatar (DOH)",
+                        "Kuwait (KWI)",
+                        "Oman (MCT)",
+                        "Bahrain (BAH)",
+                        "Egypt (CAI)",
+                        "Bangladesh (DAC)",
+                        "Nepal (KTM)",
+                        "Sri Lanka (CMB)",
+                        "Russia (SVO)",
+                        "Singapore (SIN)",
+                        "Malaysia (KUL)",
+                        "Australia (SYD / MEL)",
+                        "Japan (HND / NRT)",
+                        "China (PVG / PEK)",
+                    ],
+                    key="home_fly_from",
+                )
+                _fly_date = st.date_input("Travel Date:", key="home_fly_date")
+            with fc2:
+                _fly_to = st.selectbox(
+                    "Flying To (UAE Airport):",
+                    ["Dubai (DXB)", "Abu Dhabi (AUH)", "Sharjah (SHJ)", "Ras Al Khaimah (RKT)"],
+                    key="home_fly_to",
+                )
+                _fly_cabin = st.selectbox(
+                    "Cabin Class:",
+                    ["Economy", "Premium Economy", "Business", "First"],
+                    key="home_fly_cabin",
+                )
+            with fc3:
+                _fly_pax = st.number_input("Travelers:", min_value=1, max_value=9, value=1, step=1, key="home_fly_pax")
+                _stay_em = st.selectbox(
+                    "Hotel / Stay Emirate:",
+                    ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"],
+                    key="home_stay_em",
+                )
+            if st.button("🛂 Check Visa, Flights & Stays", type="primary", use_container_width=True, key="home_vfs_btn"):
+                _from_country = _fly_from.split(" (")[0]
+                _dest_code = _fly_to.split("(")[-1].rstrip(")")
+                _date_str = _fly_date.strftime("%Y-%m-%d")
+                from agent_engine import _get_uae_visa_note as _vfs_visa_fn
+                import re as _vfs_re
+                _v_note = _vfs_re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"<a href='\2' target='_blank' style='color:#00732f; font-weight:700;'>\1</a>", _vfs_visa_fn(_from_country).replace("**", "").replace("*", "")).replace("\n", "<br/>")
+                _gf_q = urllib.parse.quote_plus(f"Flights from {_from_country} to {_dest_code} on {_date_str} {_fly_cabin} for {_fly_pax} passengers in {home_currency}")
+                _gf_url = f"https://www.google.com/travel/flights?q={_gf_q}"
+                _bk_url = f"https://www.booking.com/searchresults.html?ss={urllib.parse.quote_plus(_stay_em + ', United Arab Emirates')}&checkin={_date_str}&group_adults={int(_fly_pax)}&selected_currency={home_currency}"
+                st.markdown(f"""
+                <div style='background:#ffffff; border:1.5px solid #dfd1b0; border-left:4px solid #00732f; border-radius:14px; padding:14px 16px; margin-top:8px; color:#14261c; font-size:0.86rem; line-height:1.6;'>
+                  <strong style='color:#00732f;'>Step 1 — Visa Check ({_from_country} → UAE):</strong><br/>{_v_note}<br/><br/>
+                  <strong style='color:#a87818;'>Step 2 — Live Flights ({_fly_pax} × {_fly_cabin} · {_date_str} · {home_currency}):</strong><br/>
+                  <a href='{_gf_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>✈️ Search Live Prices on Google Flights ↗</a><br/><br/>
+                  <strong style='color:#00732f;'>Step 3 — Stays &amp; Hotels in {_stay_em} ({home_currency}):</strong><br/>
+                  <a href='{_bk_url}' target='_blank' style='color:#00732f; font-weight:700; text-decoration:underline;'>🏨 Browse Hotels in {_stay_em} on Booking.com ↗</a>
+                  <div style='color:#64748b; font-size:0.74rem; margin-top:6px;'>Note: Live ticket &amp; hotel inventory opens directly on Google Flights &amp; Booking.com in {home_currency} (no fake prices shown).</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+    # Keep route/language state always initialized even when drawer is closed
+    saved_orig = st.session_state.get("copilot_origin_choice", all_place_names[0])
+    default_dest = "Burj Khalifa (At The Top)" if "Burj Khalifa (At The Top)" in dest_place_names else dest_place_names[0]
+    if st.session_state.get("copilot_dest_choice") not in dest_place_names:
+        st.session_state["copilot_dest_choice"] = default_dest
+    lang_keys = list(SUPPORTED_LANGUAGES.keys())
+    saved_lang = st.session_state.get("copilot_lang", "en")
+
+    if _active_drawer == "route":
+        with st.container(border=True):
+            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>🧭 Pick a Specific Starting Point → Destination, or Switch Language</div>", unsafe_allow_html=True)
+            c_o, c_d, c_l = st.columns([1.4, 1.4, 1.0])
+            with c_o:
+                picked_origin = st.selectbox(
+                    "📍 Starting From:",
+                    all_place_names,
+                    index=all_place_names.index(saved_orig) if saved_orig in all_place_names else 0,
+                    key="copilot_origin_choice"
+                )
+            with c_d:
+                picked_dest = st.selectbox("🎯 Going To:", dest_place_names, key="copilot_dest_choice")
+            with c_l:
+                active_lang = st.selectbox(
+                    "🌐 Language:",
+                    lang_keys,
+                    index=lang_keys.index(saved_lang) if saved_lang in lang_keys else 0,
+                    format_func=lambda k: f"{SUPPORTED_LANGUAGES[k]['flag']} {SUPPORTED_LANGUAGES[k]['name']}",
+                    key="copilot_lang_selector"
+                )
+                st.session_state["copilot_lang"] = active_lang
+    else:
+        picked_origin = saved_orig if saved_orig in all_place_names else all_place_names[0]
+        picked_dest = st.session_state.get("copilot_dest_choice", default_dest)
+        active_lang = saved_lang if saved_lang in lang_keys else "en"
+
+    # Auto-open Comfort Guide when user clicks the pill OR types a question (keeps initial landing calm!)
     _typed_preview = (query_val or "").strip()
-    with st.expander("🌴 First Time in the UAE? Your 60-Second Comfort Guide", expanded=bool(_typed_preview)):
-        nc1, nc2, nc3, nc4 = st.columns(4)
-        with nc1:
-            st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>📶 SIM & Calling</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Free tourist SIM at immigration. Use <strong>BOTIM, Zoom, or Meet</strong> for voice calls.</div></div>", unsafe_allow_html=True)
-        with nc2:
-            st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>🚇 Getting Around</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Dubai: <strong>Silver Nol Card</strong>. Abu Dhabi: <strong>Hafilat Card</strong> or Careem/Uber.</div></div>", unsafe_allow_html=True)
-        with nc3:
-            st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>👗 What to Wear</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Casual holiday wear at malls & beaches; cover shoulders & knees inside mosques.</div></div>", unsafe_allow_html=True)
-        with nc4:
-            st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>💳 Money & Help</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Cards work everywhere. Water ~AED 1–2 at groceries. Tourist Police: <strong>901</strong> (SOS: <strong>999</strong>).</div></div>", unsafe_allow_html=True)
+    if _active_drawer == "guide" or bool(_typed_preview):
+        with st.container(border=True):
+            st.markdown("<div style='font-weight:700; color:#00732f; margin-bottom:8px;'>🌴 First Time in the UAE? Your 60-Second Comfort Guide</div>", unsafe_allow_html=True)
+            nc1, nc2, nc3, nc4 = st.columns(4)
+            with nc1:
+                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>📶 SIM & Calling</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Free tourist SIM at immigration. Use <strong>BOTIM, Zoom, or Meet</strong> for voice calls.</div></div>", unsafe_allow_html=True)
+            with nc2:
+                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>🚇 Getting Around</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Dubai: <strong>Silver Nol Card</strong>. Abu Dhabi: <strong>Hafilat Card</strong> or Careem/Uber.</div></div>", unsafe_allow_html=True)
+            with nc3:
+                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>👗 What to Wear</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Casual holiday wear at malls & beaches; cover shoulders & knees inside mosques.</div></div>", unsafe_allow_html=True)
+            with nc4:
+                st.markdown("<div style='background:#fff; border:1px solid #e3d6b8; border-radius:12px; padding:12px;'><strong style='color:#00732f;'>💳 Money & Help</strong><div style='color:#4a5d51; font-size:0.82rem; margin-top:4px;'>Cards work everywhere. Water ~AED 1–2 at groceries. Tourist Police: <strong>901</strong> (SOS: <strong>999</strong>).</div></div>", unsafe_allow_html=True)
 
     # Process query: if user typed a question/custom place use it; otherwise use selected Going To destination
     typed_q = query_val.strip() if query_val else ""
