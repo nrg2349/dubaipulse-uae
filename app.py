@@ -1251,6 +1251,7 @@ with tab_main_ask:
     # clicks Ask with a specific landmark/route (NOT on cold open, and NOT on trip/visa/IDP/safety Q&A!)
     _src_low_chk = (search_result.get("source_label") or "").lower()
     _hide_default_landmark = (not typed_q and not ask_btn) or (bool(typed_q) and any(_k in _src_low_chk for _k in (
+        "gemini", "live web", "wikipedia", "duckduckgo",
         "trip planner", "layover guide", "international flight", "driving licence",
         "customs", "scam", "cybercrime", "verified booking", "help & reporting",
         "statutory", "local guide", "no verified source", "open-meteo", "exchangerate",

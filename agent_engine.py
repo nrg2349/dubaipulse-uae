@@ -2541,12 +2541,12 @@ def _external_live_fallback(query, lang="en", api_key_override=None):
             f"Respond in language code '{lang}'. Question: {query}"
         )
         payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-        # Try active current Gemini Flash models in order (gemini-2.0-flash was retired June 2026)
-        for model_name in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"):
+        # Put fastest verified model FIRST (gemini-3.1-flash-lite responded fastest live!)
+        for model_name in ("gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
                 req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=10) as resp:
+                with urllib.request.urlopen(req, timeout=7) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     text = (
                         data.get("candidates", [{}])[0]
